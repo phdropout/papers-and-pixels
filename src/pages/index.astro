@@ -4,6 +4,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const tools = [
   {
+    title: "Data Viewer",
+    description:
+      "Open CSV, Excel, Parquet, and JSON files of any size. Sort, search, summarize, and export.",
+    href: "/data-viewer/",
+    icon: "M3 5h18v14H3z M3 10h18 M3 15h18 M9 5v14",
+    badge: "New",
+    featured: true,
+  },
+  {
     title: "Image Tools",
     description:
       "Resize, compress, and convert images in one browser-based workspace.",
@@ -56,19 +65,19 @@ const tools = [
 ---
 
 <BaseLayout
-  title="Image, PDF & Creative Tools"
-  description="Resize and convert images, merge and highlight PDFs, color starter pages, browse photos and videos, and set countdowns with Papers & Pixels."
+  title="Image, PDF, Data & Creative Tools"
+  description="Resize and convert images, merge and highlight PDFs, explore CSV, Excel and Parquet data, color starter pages, browse photos and videos, and set countdowns with Papers & Pixels."
 >
   <section class="hero">
     <div class="container">
-      <p class="eyebrow">Everyday essentials</p>
+      <p class="eyebrow"><span class="logo-mark" aria-hidden="true"></span> Everyday essentials</p>
 
       <h1>
-        Your workspace for documents and images.
+        Your workspace for documents, images, <em>and data.</em>
       </h1>
 
       <p class="hero-description">
-        Prepare images, put documents in order, and focus on the details.
+        Prepare images, put documents in order, and explore spreadsheets and data files.
         Practical tools for the work in front of you.
       </p>
 
@@ -81,20 +90,21 @@ const tools = [
   <section class="tools-section" id="tools">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow">Tools</p>
-
-        <h2>
-          Choose your next task
-        </h2>
+        <div>
+          <p class="eyebrow">Tools</p>
+          <h2>Choose your next task</h2>
+        </div>
+        <p class="section-note">{tools.length} tools, ready when you are</p>
       </div>
 
       <div class="tool-grid">
         {
           tools.map((tool) => (
-            <a class="tool-card" href={sitePath(tool.href)}>
+            <a class={tool.featured ? "tool-card is-featured" : "tool-card"} href={sitePath(tool.href)}>
               <span class="tool-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={tool.icon} /></svg>
               </span>
+              {tool.badge && <span class="tool-badge">{tool.badge}</span>}
               <h3>{tool.title}</h3>
 
               <p>{tool.description}</p>

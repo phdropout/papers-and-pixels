@@ -4,10 +4,11 @@ import { SITE_NAME } from "../site.js";
 ---
 
 <InformationLayout title="Privacy Policy" description={`How ${SITE_NAME} handles your files, browser preferences, and visits.`} eyebrow="Your privacy">
-  <p>Last updated: <time datetime="2026-10-30">October 30, 2026</time></p>
+  <p>Last updated: <time datetime="2026-11-14">November 14, 2026</time></p>
   <section>
     <h2>Files you choose</h2>
-    <p>The current image, PDF, and media tools process files locally in your browser. We do not upload their contents to our servers. This includes images, PDFs, videos, and embedded metadata read by the tools.</p>
+    <p>The current image, PDF, media, and data tools process files locally in your browser. We do not upload their contents to our servers. This includes images, PDFs, videos, data files, and embedded metadata read by the tools.</p>
+    <p>The Data Viewer uses DuckDB, an open-source database that runs in your browser. The first time you open a Parquet or JSON file, your browser downloads the matching DuckDB reader from <code>extensions.duckdb.org</code>. That request is an ordinary download from DuckDB's servers and does not include your file or its contents.</p>
     <p>When you choose a folder, the media viewer uses the selected files and their relative folder paths to build the gallery. It does not scan other folders on your device. File names, previews, and metadata are used to display and process your selection, rather than sent to us.</p>
   </section>
   <section>

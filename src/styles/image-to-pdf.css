@@ -40,7 +40,7 @@
 .itp-card-dragging { opacity: 0.45; }
 .itp-page-number { display: block; margin-bottom: 12px; color: var(--itp-muted); font-size: 0.72rem; font-weight: 600; }
 .itp-paper-frame { --itp-preview-height: 190px; height: var(--itp-preview-height); display: flex; align-items: center; justify-content: center; }
-.itp-paper { position: relative; width: min(100%, calc(var(--itp-preview-height) * var(--itp-ratio))); flex-shrink: 0; background: #fff; box-shadow: 0 2px 8px #18333e18; overflow: hidden; }
+.itp-paper { position: relative; width: min(100%, calc(var(--itp-preview-height) * var(--itp-ratio))); flex-shrink: 0; background: #fff; box-shadow: 0 2px 8px #1a120a1f; overflow: hidden; }
 .itp-paper img { position: absolute; top: 50%; left: 50%; max-width: none; object-fit: fill; }
 .itp-image-name { margin: 14px 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; font-weight: 500; }
 .itp-card-actions { display: flex; justify-content: space-between; gap: 4px; }

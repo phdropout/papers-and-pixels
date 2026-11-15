@@ -1,11 +1,15 @@
 ---
 import { sitePath } from "../scripts/site-path.js";
 import { SITE_NAME } from "../site.js";
+
+// Accent the ampersand in the brand name without changing the accessible name.
+const [brandStart, brandEnd] = SITE_NAME.includes("&") ? SITE_NAME.split(/\s*&\s*/, 2) : [SITE_NAME, ""];
 ---
 <header class="site-header">
     <div class="container header-inner">
-    <a href={sitePath("/")} class="logo">
-        {SITE_NAME}
+    <a href={sitePath("/")} class="logo" aria-label={`${SITE_NAME} home`}>
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span aria-hidden="true">{brandStart}{brandEnd && <> <span class="logo-amp">&amp;</span> {brandEnd}</>}</span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">

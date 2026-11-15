@@ -1,0 +1,162 @@
+---
+import UsefulDetails from "./UsefulDetails.astro";
+import HowToUse from "./HowToUse.astro";
+import { ACCEPT } from "../scripts/data-viewer-core.js";
+import "../styles/data-viewer.css";
+---
+
+<section class="dv-page">
+  <div class="container dv-container">
+    <header class="dv-intro">
+      <p class="eyebrow">Data files</p>
+      <h1>Data Viewer</h1>
+      <p>Open CSV, Excel, Parquet, and JSON files, from a few rows to many millions. Sort, search, summarize, and export what you need.</p>
+    </header>
+
+    <div class="dv-tool" data-data-viewer>
+      <input data-file type="file" accept={ACCEPT} hidden />
+
+      <div class="dv-upload" data-upload>
+        <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h36v30H6z M6 18h36 M6 27h36 M18 9v30 M30 9v30" /></svg>
+        <h2>Open a data file</h2>
+        <p>Drop a file here, or choose one from your device.</p>
+        <div class="dv-upload-actions">
+          <button class="dv-primary" data-choose type="button">Choose file <span aria-hidden="true">↑</span></button>
+          <button class="dv-secondary" data-sample type="button">Try 1 million sample rows</button>
+        </div>
+        <ul class="dv-formats" aria-label="Supported formats">
+          <li>CSV</li><li>TSV</li><li>Excel</li><li>Parquet</li><li>JSON</li><li>NDJSON</li><li>ODS</li><li>.gz</li>
+        </ul>
+      </div>
+
+      <div class="dv-loading" data-loading hidden>
+        <span class="dv-spinner" aria-hidden="true"></span>
+        <div>
+          <p class="dv-loading-title" data-loading-title>Opening your file</p>
+          <p class="dv-loading-detail" data-loading-detail></p>
+        </div>
+        <button class="dv-secondary" data-cancel type="button">Cancel</button>
+      </div>
+
+      <div class="dv-workspace" data-workspace hidden>
+        <div class="dv-file-bar">
+          <div class="dv-file-copy">
+            <p class="dv-label" data-format></p>
+            <h2 data-file-name></h2>
+            <ul class="dv-facts" data-facts aria-label="File details"></ul>
+          </div>
+          <div class="dv-file-actions">
+            <label class="dv-sheet" data-sheet-wrap hidden>
+              <span>Sheet</span>
+              <select data-sheet></select>
+            </label>
+            <button class="dv-secondary dv-fullscreen" data-fullscreen type="button" aria-pressed="false">
+              <svg class="dv-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" /></svg>
+              <svg class="dv-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" /></svg>
+              <span data-fullscreen-label>Full screen</span>
+            </button>
+            <button class="dv-secondary dv-open-another" data-choose type="button">Open <span class="dv-wide-only">another </span>file</button>
+          </div>
+        </div>
+        <p class="dv-notice" data-notice role="note" hidden></p>
+
+        <div class="dv-tabs" role="tablist" aria-label="Data views">
+          <button role="tab" id="dv-tab-table" aria-controls="dv-panel-table" aria-selected="true" data-tab="table" type="button">Table</button>
+          <button role="tab" id="dv-tab-columns" aria-controls="dv-panel-columns" aria-selected="false" tabindex="-1" data-tab="columns" type="button">Columns</button>
+          <button role="tab" id="dv-tab-sql" aria-controls="dv-panel-sql" aria-selected="false" tabindex="-1" data-tab="sql" type="button">SQL</button>
+        </div>
+
+        <section class="dv-panel" id="dv-panel-table" role="tabpanel" aria-labelledby="dv-tab-table" data-panel="table">
+          <div class="dv-toolbar">
+            <label class="dv-search">
+              <span class="sr-only">Search all columns</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+              <input data-search type="search" placeholder="Search all columns" autocomplete="off" spellcheck="false" />
+            </label>
+            <p class="dv-range" data-range></p>
+            <p class="sr-only" data-count aria-live="polite"></p>
+          </div>
+          <div class="dv-grid-wrap" data-grid-wrap tabindex="0" aria-label="Data table. Scroll to see more rows and columns.">
+            <table class="dv-grid" data-grid>
+              <thead data-head></thead>
+              <tbody data-body></tbody>
+            </table>
+            <p class="dv-empty" data-empty hidden>No rows match your search.</p>
+          </div>
+          <div class="dv-cell" data-cell hidden>
+            <div class="dv-cell-heading">
+              <p data-cell-label></p>
+              <button class="dv-text" data-cell-close type="button">Close</button>
+            </div>
+            <pre data-cell-value></pre>
+          </div>
+        </section>
+
+        <section class="dv-panel" id="dv-panel-columns" role="tabpanel" aria-labelledby="dv-tab-columns" data-panel="columns" hidden>
+          <p class="dv-help">Types, ranges, distinct values, and missing values for every column. Distinct counts are close estimates.</p>
+          <div class="dv-grid-wrap dv-summary-wrap" tabindex="0" aria-label="Column summary">
+            <table class="dv-grid dv-summary">
+              <thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Min</th><th scope="col">Max</th><th scope="col">Mean</th><th scope="col" class="dv-num">Distinct</th><th scope="col" class="dv-num">Missing</th></tr></thead>
+              <tbody data-summary></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dv-panel" id="dv-panel-sql" role="tabpanel" aria-labelledby="dv-tab-sql" data-panel="sql" hidden>
+          <label class="dv-sql-label" for="dv-sql">Query your data as the table <code>data</code></label>
+          <textarea id="dv-sql" class="dv-sql" data-sql rows="5" spellcheck="false" autocomplete="off">SELECT *
+FROM data
+LIMIT 100</textarea>
+          <div class="dv-sql-actions">
+            <button class="dv-primary" data-run type="button">Run query <kbd>Ctrl ↵</kbd></button>
+            <p class="dv-help" data-sql-status aria-live="polite"></p>
+          </div>
+          <div class="dv-grid-wrap" data-sql-wrap tabindex="0" aria-label="Query result" hidden>
+            <table class="dv-grid">
+              <thead data-sql-head></thead>
+              <tbody data-sql-body></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="dv-export">
+          <p data-export-summary>Export the rows in the current view.</p>
+          <div class="dv-export-buttons">
+            <button class="dv-secondary" data-export="csv" type="button">Download CSV</button>
+            <button class="dv-primary" data-export="parquet" type="button">Download Parquet <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+      </div>
+
+      <p class="dv-status" data-status role="status" aria-live="polite"></p>
+      <p class="dv-error" data-error role="alert" hidden></p>
+      <noscript><p>Enable JavaScript to open data files in your browser.</p></noscript>
+    </div>
+
+    <HowToUse steps={[
+      {
+        title: "Open a data file",
+        description: "Choose or drop a CSV, Excel, Parquet, or JSON file. For a workbook, pick the sheet you want to view.",
+      },
+      {
+        title: "Explore the rows",
+        description: "Search every column at once, select a heading to sort, and scroll through every row. Use full screen for more room. The Columns tab summarizes each column.",
+      },
+      {
+        title: "Query and export",
+        description: "Ask more detailed questions with SQL, then download the current view as CSV or as a compact Parquet file.",
+      },
+    ]} />
+    <UsefulDetails>
+      <details><summary>Are my files uploaded anywhere?</summary><p>No. Your file is read and queried on your device, and exports are created there too. The first time you open a Parquet or JSON file, your browser downloads the matching reader from DuckDB, the open-source database that powers this tool. Your data is never sent with that request.</p></details>
+      <details><summary>How large a file can I open?</summary><p>CSV and Parquet files can be several gigabytes. Smaller text files are copied into memory so scrolling, sorting, and searching are quick; very large ones are read directly from the file as you scroll. Excel files are unpacked in full, so they work best below about 200 MB. For larger spreadsheets, save them as CSV first.</p></details>
+      <details><summary>Why convert large files to Parquet?</summary><p>Parquet stores data by column and compresses it, so files are often five to ten times smaller than CSV and much faster to open, sort, and search. Open your CSV here, choose “Download Parquet,” and use the Parquet file from then on.</p></details>
+      <details><summary>Why do some columns show up as text?</summary><p>When a column mixes values, such as numbers with a few words, the whole column is read as text so nothing is lost. You can still sort and search it, or convert values in the SQL tab, for example <code>SELECT TRY_CAST(amount AS DOUBLE) FROM data</code>.</p></details>
+      <details><summary>What can I do in the SQL tab?</summary><p>Your file is available as a table named <code>data</code>. Filter, group, and join with standard SQL, for example <code>SELECT region, sum(quantity) FROM data GROUP BY region</code>. The result shows up to 1,000 rows, and the export buttons download every row of the latest query.</p></details>
+      <details><summary>How do I move around a very large table?</summary><p>Scroll with your mouse, trackpad, or arrow keys, or drag the scrollbar to jump anywhere in the file. Rows load as they come into view. Use Page Up, Page Down, Home, and End when the table has focus. To find specific rows quickly, search, sort a column, or filter with SQL.</p></details>
+      <details><summary>Which formats are supported?</summary><p>CSV, TSV, and other delimited text (also compressed as .gz), Parquet, JSON and newline-delimited JSON, Excel (.xlsx, .xlsm, .xlsb, .xls), and OpenDocument spreadsheets (.ods).</p></details>
+    </UsefulDetails>
+  </div>
+</section>
+
+<script src="../scripts/data-viewer.js"></script>

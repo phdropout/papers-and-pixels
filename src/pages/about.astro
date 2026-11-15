@@ -7,12 +7,13 @@ import InformationLayout from "../layouts/InformationLayout.astro";
 <InformationLayout title="About" description="Discover Papers & Pixels: a collection of tools for images, PDFs, coloring, local media, and everyday tasks, built to work in your browser.">
   <section>
     <h2>Small tasks should feel simple</h2>
-    <p>{SITE_NAME} brings practical utilities together in one place. Resize an image, prepare a PDF, set a countdown, or browse a folder of photos and videos without installing a separate app.</p>
+    <p>{SITE_NAME} brings practical utilities together in one place. Resize an image, prepare a PDF, explore a spreadsheet, set a countdown, or browse a folder of photos and videos without installing a separate app.</p>
     <p>The aim is a calm workspace: clear controls, readable previews, and room to focus on what you came to do.</p>
   </section>
   <section>
     <h2>What you can do here</h2>
     <ul>
+      <li><a href={sitePath("/data-viewer/")}>Data Viewer</a> — open large CSV, Excel, Parquet, and JSON files, then sort, search, query, and export.</li>
       <li><a href={sitePath("/image-tools/")}>Image Tools</a> — resize, compress, convert, and inspect image metadata.</li>
       <li><a href={sitePath("/image-to-pdf/")}>Image to PDF</a> — arrange images and turn them into a PDF.</li>
       <li><a href={sitePath("/merge-pdf/")}>Merge PDF</a> — select, reorder, and combine pages from PDFs.</li>

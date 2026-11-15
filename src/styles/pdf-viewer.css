@@ -45,7 +45,7 @@
 .pv-text-layer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; user-select: text; -webkit-user-select: text; }
 .pv-text-layer > :not(.markedContent), .pv-text-layer .markedContent span:not(.markedContent) { --font-height: 0; --scale-x: 1; --rotate: 0deg; font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
 .pv-text-layer .markedContent { display: contents; }
-.pv-text-layer ::selection { background: #0f766e55; color: transparent; }
+.pv-text-layer ::selection { background: #f9731659; color: transparent; }
 .pv-brush-surface { display: none; position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
 .pv-sheet[data-tool="brush"] .pv-brush-surface { display: block; }
 .pv-sheet[data-tool="brush"] .pv-text-layer { pointer-events: none; user-select: none; }

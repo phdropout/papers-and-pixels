@@ -17,7 +17,7 @@
 .mp-upload p { color: var(--mp-muted); margin: 0 0 24px; }
 .mp-upload .mp-limits { font-size: 0.78rem; margin: 18px 0 0; }
 .mp-primary, .mp-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 44px; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
-.mp-primary { border: 1px solid var(--mp-accent); background: var(--site-button); color: var(--site-button-text); }
+.mp-primary { border: 1px solid var(--site-button); background: var(--site-button); color: var(--site-button-text); }
 .mp-primary:hover:not(:disabled) { background: var(--site-button-hover); }
 .mp-secondary { border: 1px solid var(--site-border-strong); background: var(--site-surface); color: var(--mp-accent); }
 .mp-secondary:hover:not(:disabled) { background: var(--site-tint); }
@@ -44,8 +44,8 @@
 .mp-expand-page { position: absolute; bottom: 6px; right: 6px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--site-border-strong); border-radius: 7px; background: var(--site-surface); color: var(--mp-accent); font-size: 1.35rem !important; box-shadow: 0 1px 5px var(--site-shadow); cursor: pointer; }
 .mp-expand-page:hover:not(:disabled) { background: var(--site-tint); border-color: var(--mp-accent); }
 .mp-page-dialog { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
-.mp-page-dialog::backdrop { background: #10202ac4; backdrop-filter: blur(3px); }
-.mp-dialog-status { position: absolute; z-index: 1; top: 20px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 40px); margin: 0; padding: 10px 16px; border-radius: 8px; background: #10202ac4; color: #fff; font-size: 0.85rem; text-align: center; pointer-events: none; }
+.mp-page-dialog::backdrop { background: var(--site-overlay); backdrop-filter: blur(3px); }
+.mp-dialog-status { position: absolute; z-index: 1; top: 20px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 40px); margin: 0; padding: 10px 16px; border-radius: 8px; background: var(--site-overlay); color: #fff; font-size: 0.85rem; text-align: center; pointer-events: none; }
 .mp-dialog-status:empty { display: none; }
 .mp-expanded-stage { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: auto; padding: 32px; overscroll-behavior: contain; }
 .mp-expanded-stage canvas { display: block; flex-shrink: 0; margin: auto; background: #fff; box-shadow: 0 8px 40px #0006; }
