@@ -7,8 +7,8 @@ import Footer from "../components/Footer.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import "../styles/global.css";
 import themeScript from "../scripts/theme.js?raw";
-import bodyFont from "../assets/fonts/dm-sans-latin.woff2?url";
-import headingFont from "../assets/fonts/manrope-latin.woff2?url";
+import bodyFont from "../assets/fonts/figtree-latin.woff2?url";
+import headingFont from "../assets/fonts/bricolage-grotesque-latin.woff2?url";
 
 interface Props {
     title: string;
@@ -17,7 +17,7 @@ interface Props {
 
 const {
     title,
-    description = "Tools for working with documents, images, media, and everyday tasks.",
+    description = "Daily puzzles and games, plus simple tools for images, PDFs, and data.",
 } = Astro.props;
 const pageTitle = `${title} | ${SITE_NAME}`;
 const canonical = canonicalUrl(Astro.url.pathname, Astro.site?.href, import.meta.env.BASE_URL);

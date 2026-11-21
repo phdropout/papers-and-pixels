@@ -1,64 +1,72 @@
 /* Google Fonts, served locally. Licenses are in public/fonts/. */
 @font-face {
-  font-family: "DM Sans";
-  src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+  font-family: "Figtree";
+  src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 300 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Manrope";
-  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 500 800;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Ink & Ember: paper-white and near-black, with an ember-orange accent. */
+/* Saffron Studio: warm paper and charcoal, with a saffron highlight. */
 :root {
   color-scheme: light;
-  --site-accent: #c2410c;
-  --site-ember: #f97316;
-  --site-ink: #141312;
-  --site-muted: #5c5650;
-  --site-border: #e6e2db;
-  --site-border-strong: #c8c1b6;
-  --site-background: #f7f5f1;
-  --site-surface: #fffefc;
-  --site-surface-soft: #f2efe9;
-  --site-tint: #fcefe4;
-  --site-preview: #efece6;
-  --site-checker: #e6e2db;
-  --site-track: #e7e2da;
-  --site-button: #161514;
-  --site-button-text: #fffdf9;
-  --site-button-hover: #c2410c;
+  --site-accent: #8a5a00;
+  --site-ember: #e0a100;
+  --site-saffron: #f5c244;
+  --site-saffron-ink: #1b1a17;
+  --site-ink: #1b1a17;
+  --site-muted: #625e55;
+  --site-border: #ebe6da;
+  --site-border-strong: #d3cbb8;
+  --site-background: #faf8f3;
+  --site-surface: #ffffff;
+  --site-surface-soft: #f5f1e7;
+  --site-tint: #fdf1cf;
+  --site-tint-strong: #f6dc8e;
+  --site-preview: #f3efe4;
+  --site-checker: #ebe6da;
+  --site-track: #ebe5d6;
+  --site-button: #1b1a17;
+  --site-button-text: #ffffff;
+  --site-button-hover: #8a5a00;
   --site-warning: #9a5b00;
   --site-error: #b42318;
   --site-error-bg: #fff1ef;
-  --site-success-bg: #f1f6ee;
-  --site-shadow: #1a120a17;
+  --site-success: #2f5d2a;
+  --site-success-bg: #e8f1e4;
+  --site-shadow: #2a200a1c;
   --site-overlay: #0c0b0ac4;
-  --site-selection: #f973162e;
-  --site-icon-bg: #161514;
-  --site-icon-ink: #fb923c;
-  /* The header and homepage hero stay dark in both themes. */
-  --site-night: #0d0c0b;
-  --site-night-2: #1b1917;
-  --site-night-ink: #f5f2ec;
-  --site-night-muted: #b3aca3;
-  --site-night-border: #2a2724;
-  --site-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235c5650' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  /* Categorical tints for puzzle regions; mixed with the surface, so they suit both themes. */
+  --site-selection: #f5c24466;
+  --site-icon-bg: #fdf1cf;
+  --site-icon-ink: #8a5a00;
+  /* Raised dark panels, such as the lead card on the homepage. */
+  --site-night: #1b1a17;
+  --site-night-2: #26241f;
+  --site-night-ink: #faf6ea;
+  --site-night-muted: #b4ad9c;
+  --site-night-border: #2c2a24;
+  --site-night-cell: #faf6ea;
+  --site-night-cell-ink: #1b1a17;
+  --site-night-line: #c9c1ad;
+  --site-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23625e55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   /* Number colors for Mines; each passes contrast on the light surface. */
   --puzzle-count-1: #2f6fb3;
   --puzzle-count-2: #2e7d4f;
   --puzzle-count-3: #b4432b;
   --puzzle-count-4: #6a3fa0;
   --puzzle-count-5: #8a5a00;
+  /* Categorical tints for puzzle regions; mixed with the surface, so they suit both themes. */
   --puzzle-region-0: #f4a261;
   --puzzle-region-1: #e9c46a;
   --puzzle-region-2: #8ab17d;
@@ -69,8 +77,8 @@
   --puzzle-region-7: #c08457;
   --puzzle-region-8: #94a3b8;
   --puzzle-region-9: #d4a5c9;
-  --site-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --site-font-heading: "Manrope", "DM Sans", system-ui, sans-serif;
+  --site-font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-font-heading: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   font-family: var(--site-font-body);
 
   color: var(--site-ink);
@@ -87,34 +95,42 @@
   --puzzle-count-3: #f08a73;
   --puzzle-count-4: #b897ea;
   --puzzle-count-5: #e0b35c;
-  --site-accent: #fb923c;
-  --site-ember: #fb923c;
-  --site-ink: #f3f0ea;
-  --site-muted: #aaa39a;
-  --site-border: #2a2826;
-  --site-border-strong: #45413c;
-  --site-background: #0f0e0d;
-  --site-surface: #171615;
-  --site-surface-soft: #1c1b19;
-  --site-tint: #2b1c11;
-  --site-preview: #131211;
-  --site-checker: #24221f;
-  --site-track: #34312d;
-  --site-button: #f3f0ea;
-  --site-button-text: #141312;
-  --site-button-hover: #fb923c;
+  --site-accent: #f5c244;
+  --site-ember: #f5c244;
+  --site-ink: #f3efe4;
+  --site-muted: #a9a291;
+  --site-border: #2c2a24;
+  --site-border-strong: #48443a;
+  --site-background: #12110e;
+  --site-surface: #1b1a16;
+  --site-surface-soft: #211f1a;
+  --site-tint: #33290f;
+  --site-tint-strong: #574515;
+  --site-preview: #161512;
+  --site-checker: #26241f;
+  --site-track: #34312a;
+  --site-button: #f5c244;
+  --site-button-text: #12110e;
+  --site-button-hover: #ffd66b;
   --site-warning: #f5c56e;
   --site-error: #fca5a5;
   --site-error-bg: #3a1d1d;
-  --site-success-bg: #1b2a1c;
-  --site-shadow: #00000059;
+  --site-success: #a3d49b;
+  --site-success-bg: #1d2b1b;
+  --site-shadow: #00000066;
   --site-overlay: #050505d1;
-  --site-selection: #fb923c40;
-  --site-icon-bg: #24221f;
-  --site-icon-ink: #fb923c;
-  --site-night: #080807;
-  --site-night-2: #141312;
-  --site-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23aaa39a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --site-selection: #f5c24440;
+  --site-icon-bg: #2e2716;
+  --site-icon-ink: #f5c244;
+  --site-night: #26231c;
+  --site-night-2: #2e2a22;
+  --site-night-ink: #f3efe4;
+  --site-night-muted: #b4ad9c;
+  --site-night-border: #3d382d;
+  --site-night-cell: #1b1a16;
+  --site-night-cell-ink: #f3efe4;
+  --site-night-line: #4a463b;
+  --site-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23a9a291' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 ::selection {
@@ -142,7 +158,8 @@ a {
 
 h1, h2, h3, .logo {
   font-family: var(--site-font-heading);
-  font-weight: 650;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 button, input, select, textarea {
@@ -158,18 +175,18 @@ h1, h2, h3 {
   margin: 0 auto;
 }
 
-/* Header: a dark band in both themes, matching the homepage hero. */
+/* Header: sits on the page background, with a thin rule below. */
 
 .site-header {
   position: relative;
   z-index: 2;
-  background: var(--site-night);
-  color: var(--site-night-ink);
-  border-bottom: 1px solid var(--site-night-border);
+  background: var(--site-background);
+  color: var(--site-ink);
+  border-bottom: 1px solid var(--site-border);
 }
 
 .header-inner {
-  min-height: 68px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -181,34 +198,31 @@ h1, h2, h3 {
   align-items: center;
   gap: 10px;
   white-space: nowrap;
-  font-size: 1.1rem;
-  font-weight: 750;
+  font-size: 1.3rem;
+  font-weight: 800;
   letter-spacing: -0.035em;
   text-decoration: none;
-  color: var(--site-night-ink);
+  color: var(--site-ink);
 }
 
+/* A small saffron tile, like a game piece. */
 .logo-mark {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: linear-gradient(135deg, #fdba74, #ea580c);
-  box-shadow: 0 0 18px -2px #f9731699;
-  transform: rotate(45deg);
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--site-saffron);
+  box-shadow: inset 0 0 0 1.5px var(--site-saffron-ink);
+  background-image: radial-gradient(circle at 50% 50%, var(--site-saffron-ink) 0 2.5px, transparent 3px);
 }
 
 .logo-amp {
-  color: #fb923c;
+  color: var(--site-accent);
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
-}
-
-.site-header :is(a, button):focus-visible {
-  outline-color: #fb923c;
+  gap: 26px;
 }
 
 .theme-toggle {
@@ -219,13 +233,14 @@ h1, h2, h3 {
   padding: 0;
   flex-shrink: 0;
   border: 0;
+  border-radius: 12px;
   background: transparent;
-  color: var(--site-night-muted);
+  color: var(--site-muted);
   cursor: pointer;
-  transition: color 150ms ease, transform 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
-.theme-toggle:hover { color: #fb923c; transform: rotate(-12deg); }
+.theme-toggle:hover { color: var(--site-ink); background: var(--site-surface-soft); }
 .theme-sun { display: none; }
 [data-theme="dark"] .theme-sun { display: block; }
 [data-theme="dark"] .theme-moon { display: none; }
@@ -244,44 +259,14 @@ h1, h2, h3 {
 
 .main-nav a {
   text-decoration: none;
-  color: var(--site-night-muted);
+  font-weight: 500;
+  color: var(--site-muted);
   transition: color 150ms ease;
 }
 
-.main-nav a:hover {
-  color: var(--site-night-ink);
-}
-
-/* Hero: black fades into paper, with a soft ember glow. */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 104px 0 200px;
-  color: var(--site-night-ink);
-  background:
-    radial-gradient(60% 70% at 85% 0%, #f9731633, transparent 70%),
-    radial-gradient(40% 50% at 8% 30%, #fdba7414, transparent 70%),
-    linear-gradient(180deg, var(--site-night) 0%, var(--site-night-2) 70%, var(--site-background) 100%);
-}
-
-/* A faint pixel grid that fades out before the content area. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(#ffffff0d 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
-}
-
-.hero .container {
-  max-width: 820px;
-  text-align: center;
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--site-ink);
 }
 
 .eyebrow {
@@ -291,222 +276,6 @@ h1, h2, h3 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--site-accent);
-}
-
-.hero .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 22px;
-  padding: 6px 12px;
-  border: 1px solid #ffffff1f;
-  border-radius: 999px;
-  background: #ffffff0a;
-  color: #fdba74;
-}
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 6.4vw, 4.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-}
-
-.hero h1 em {
-  font-style: normal;
-  background: linear-gradient(100deg, #fed7aa 0%, #fb923c 45%, #ea580c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-description {
-  max-width: 560px;
-  margin: 24px auto 34px;
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: var(--site-night-muted);
-}
-
-.primary-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
-  background: var(--site-button);
-  color: var(--site-button-text);
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
-}
-
-.primary-button:hover {
-  background: var(--site-button-hover);
-}
-
-.hero .primary-button {
-  background: #fb923c;
-  color: #141312;
-  box-shadow: 0 10px 30px -10px #f97316aa;
-}
-
-.hero .primary-button:hover {
-  background: #fdba74;
-  transform: translateY(-1px);
-}
-
-.hero .primary-button:focus-visible {
-  outline-color: #fdba74;
-}
-
-/* Tools */
-
-.tools-section {
-  padding: 8px 0 96px;
-  background: var(--site-background);
-}
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  letter-spacing: -0.03em;
-}
-
-.section-heading .section-note {
-  margin: 0 0 6px;
-  color: var(--site-muted);
-  font-size: 0.9rem;
-}
-
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-/* Puzzles sit in their own section, two across. */
-.puzzles-section {
-  padding-top: 0;
-}
-
-.tool-card {
-  position: relative;
-  min-height: 220px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  background: var(--site-surface);
-  border: 1px solid var(--site-border);
-  border-radius: 18px;
-  text-decoration: none;
-  overflow: hidden;
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-/* A thin ember edge appears on hover. */
-.tool-card::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--site-ember), transparent);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.tool-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--site-border-strong);
-  box-shadow: 0 18px 40px -22px var(--site-shadow);
-}
-
-.tool-card:hover::after {
-  opacity: 1;
-}
-
-/* The featured card borrows the hero's dark band. */
-.tool-card.is-featured {
-  grid-column: span 2;
-  border-color: var(--site-night-border);
-  color: var(--site-night-ink);
-  background:
-    radial-gradient(70% 120% at 100% 0%, #f9731633, transparent 60%),
-    linear-gradient(135deg, var(--site-night) 0%, var(--site-night-2) 100%);
-}
-
-.tool-card.is-featured p {
-  max-width: 460px;
-  color: var(--site-night-muted);
-}
-
-.tool-card.is-featured .tool-icon {
-  background: #ffffff10;
-}
-
-.tool-card.is-featured .tool-link,
-.tool-card.is-featured .tool-badge {
-  color: #fdba74;
-}
-
-.tool-card.is-featured .tool-badge {
-  background: #f973162b;
-}
-
-.tool-card.is-featured:focus-visible {
-  outline-color: var(--site-ember);
-}
-
-.tool-card h3 {
-  margin: 0 0 12px;
-  font-size: 1.25rem;
-}
-
-.tool-card p {
-  margin: 0;
-  color: var(--site-muted);
-}
-
-.tool-badge {
-  position: absolute;
-  top: 28px;
-  right: 24px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--site-tint);
-  color: var(--site-accent);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.tool-link {
-  color: var(--site-accent);
-  margin-top: auto;
-  padding-top: 24px;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.tool-link span {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.tool-card:hover .tool-link span {
-  transform: translateX(3px);
 }
 
 /* Footer */
@@ -519,18 +288,6 @@ h1, h2, h3 {
 
 .site-footer p {
   margin: 4px 0;
-}
-
-.tool-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 24px;
-  border-radius: 13px;
-  background: var(--site-icon-bg);
-  color: var(--site-icon-ink);
-  box-shadow: inset 0 0 0 1px #ffffff14;
 }
 
 /* Shared FAQ pattern for every tool. */
@@ -591,23 +348,10 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tool-card, .tool-card::after, .tool-link span, .primary-button { transition: none; }
-  .tool-card:hover, .tool-card:hover .tool-link span, .hero .primary-button:hover { transform: none; }
   .theme-toggle { transition: none; }
-  .theme-toggle:hover { transform: none; }
 }
 
 /* Responsive */
-
-@media (max-width: 800px) {
-  .tool-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hero {
-    padding: 88px 0 170px;
-  }
-}
 
 @media (max-width: 560px) {
   .container {
@@ -620,38 +364,14 @@ h1, h2, h3 {
   }
 
   .main-nav {
-    gap: 10px;
+    gap: 14px;
   }
 
   .logo {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   .main-nav a {
-    font-size: 0.85rem;
-  }
-
-  .tool-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tool-card.is-featured {
-    grid-column: auto;
-  }
-
-  .hero {
-    padding: 64px 0 140px;
-  }
-
-  .section-heading {
-    display: block;
-  }
-
-  .section-heading .section-note {
-    margin-top: 8px;
-  }
-
-  .tools-section {
-    padding: 0 0 80px;
+    font-size: 0.9rem;
   }
 }

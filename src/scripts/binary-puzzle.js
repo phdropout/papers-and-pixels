@@ -263,5 +263,7 @@ function setUp(root) {
   el.showTimer.addEventListener("change", () => showTimer(el.showTimer.checked));
   window.addEventListener("pagehide", persist);
 
-  if (!restore()) start(chosenSize);
+  // Links from the homepage end in #today: open today's puzzle unless it is already in progress.
+  const wantsToday = location.hash === "#today" && loadSaved(STORAGE_KEY)?.daily !== todayKey();
+  if (wantsToday || !restore()) start(chosenSize, wantsToday);
 }

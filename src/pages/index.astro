@@ -1,167 +1,143 @@
 ---
 import { sitePath } from "../scripts/site-path.js";
+import { artFor } from "../scripts/game-art.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/home.css";
 
 const tools = [
-  {
-    title: "Data Viewer",
-    description:
-      "Open CSV, Excel, Parquet, and JSON files of any size. Sort, search, summarize, and export.",
-    href: "/data-viewer/",
-    icon: "M3 5h18v14H3z M3 10h18 M3 15h18 M9 5v14",
-    badge: "New",
-    featured: true,
-  },
-  {
-    title: "Image Tools",
-    description:
-      "Resize, compress, and convert images in one browser-based workspace.",
-    href: "/image-tools/",
-    icon: "M4 4h16v16H4z M8 16l4-5 4 5 2-2 2 2 M8 8h.01",
-  },
-  {
-    title: "Countdown Timer",
-    description:
-      "Set a countdown for focused work, presentations, meetings, or events.",
-    href: "/countdown-timer/",
-    icon: "M9 3h6 M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14 M12 10v4l2 2 M17 6l2-2",
-  },
-  {
-    title: "Image to PDF",
-    description:
-      "Turn one or more images into a downloadable PDF.",
-    href: "/image-to-pdf/",
-    icon: "M14 3H6v18h12V7l-4-4z M14 3v5h4 M9 12h6 M9 16h6",
-  },
-  {
-    title: "Merge PDF",
-    description:
-      "Choose, arrange, and combine PDF pages into one document.",
-    href: "/merge-pdf/",
-    icon: "M4 3h6v7H4z M14 3h6v7h-6z M7 10v4h10v-4 M12 14v7 M9 18l3 3 3-3",
-  },
-  {
-    title: "PDF Viewer",
-    description:
-      "Read PDFs, highlight text, and mark scanned pages with a highlighter brush.",
-    href: "/pdf-viewer/",
-    icon: "M14 3H6v18h12V7l-4-4z M14 3v5h4 M9 12h6 M9 16h4",
-  },
-  {
-    title: "Coloring Studio",
-    description:
-      "Color a starter page or your own image with brushes, palettes, and an eraser.",
-    href: "/coloring-studio/",
-    icon: "M14 3l7 7-10 10H4v-7L14 3z M11 6l7 7 M4 20h17",
-  },
-  {
-    title: "Photo & Video Viewer",
-    description:
-      "Browse photos and videos by folder, with fullscreen viewing and slideshows.",
-    href: "/media-viewer/",
-    icon: "M3 5h18v14H3z M8 10h.01 M4 17l5-5 4 4 M15 9l4 3-4 3z",
-  },
+  { title: "Data Viewer", description: "Open huge CSV, Excel, Parquet, and JSON files", href: "/data-viewer/", icon: "M3 5h18v14H3z M3 10h18 M3 15h18 M9 5v14" },
+  { title: "Image Tools", description: "Resize, compress, and convert images", href: "/image-tools/", icon: "M4 4h16v16H4z M8 16l4-5 4 5 2-2 2 2 M8 8h.01" },
+  { title: "Merge PDF", description: "Combine PDFs and arrange their pages", href: "/merge-pdf/", icon: "M4 3h6v7H4z M14 3h6v7h-6z M7 10v4h10v-4 M12 14v7 M9 18l3 3 3-3" },
+  { title: "PDF Viewer", description: "Read, search, and highlight PDFs", href: "/pdf-viewer/", icon: "M14 3H6v18h12V7l-4-4z M14 3v5h4 M9 12h6 M9 16h4" },
+  { title: "Image to PDF", description: "Turn photos and scans into one PDF", href: "/image-to-pdf/", icon: "M14 3H6v18h12V7l-4-4z M14 3v5h4 M9 12h6 M9 16h6" },
+  { title: "Photo & Video Viewer", description: "Browse folders with slideshows", href: "/media-viewer/", icon: "M3 5h18v14H3z M8 10h.01 M4 17l5-5 4 4 M15 9l4 3-4 3z" },
+  { title: "Coloring Studio", description: "Color pages with brushes and palettes", href: "/coloring-studio/", icon: "M14 3l7 7-10 10H4v-7L14 3z M11 6l7 7 M4 20h17" },
+  { title: "Countdown Timer", description: "A calm timer for focus and meetings", href: "/countdown-timer/", icon: "M9 3h6 M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14 M12 10v4l2 2 M17 6l2-2" },
 ];
 
-const puzzles = [
-  { title: "Sudoku", description: "Fill the grid with 1 to 9 in every row, column, and box. Notes, undo, and a daily puzzle.", href: "/sudoku/", icon: "M4 4h16v16H4z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16", featured: true },
-  { title: "Star Battle", description: "One star per row, column, and region, with no two stars touching.", href: "/star-battle/", icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" },
-  { title: "Binary Puzzle", description: "Fill a grid with two symbols using three simple rules.", href: "/binary-puzzle/", icon: "M8 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M16 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M16 5v6 M8 13v6" },
-  { title: "Nonogram", description: "Use number clues to fill cells and reveal a hidden picture.", href: "/nonogram/", icon: "M4 4h16v16H4z M4 10h16 M10 4v16 M13 13h4v4h-4z" },
-  { title: "Kakuro", description: "A crossword of numbers: runs of digits that add up to their clues.", href: "/kakuro/", icon: "M4 4h16v16H4z M4 4l6 6 M10 4v16 M4 10h16" },
-  { title: "Calcudoku", description: "Fill a grid where every cage meets its sum, difference, product, or quotient.", href: "/calcudoku/", icon: "M4 4h16v16H4z M12 4v16 M4 12h16 M6 8h3 M15 7v3 M13.5 8.5h3 M6.5 15.5l2 2 M8.5 15.5l-2 2" },
-  { title: "Bridges", description: "Connect the islands with the right number of bridges, all joined up.", href: "/bridges/", icon: "M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 5h8 M8 7h8 M6 8v8" },
-  { title: "Light Up", description: "Place bulbs so every white cell is lit and no bulb shines on another.", href: "/light-up/", icon: "M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V17h5v-1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z M10 20h4" },
-  { title: "Mines", description: "Clear the board using the numbers. Every board can be solved without guessing.", href: "/mines/", icon: "M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 3v3 M12 18v3 M3 12h3 M18 12h3" },
-  { title: "Sliding Puzzle", description: "Slide the numbered tiles into the gap until they are back in order.", href: "/sliding-puzzle/", icon: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z" },
-  { title: "Flip Grid", description: "Each tap flips a tile and its neighbors. Switch every tile off.", href: "/flip-grid/", icon: "M4 4h16v16H4z M12 4v16 M4 12h16 M7 7h2v2H7z M15 15h2v2h-2z" },
+// Categories for the filter chips. New kinds of games (board, arcade, cards) add a row here.
+const categories = [
+  { key: "number", label: "Number" },
+  { key: "logic", label: "Logic" },
+  { key: "quick", label: "Quick play" },
 ];
+
+const games = [
+  { id: "sudoku", title: "Sudoku", blurb: "Classic 9×9 with notes", category: "number", storageKey: "papers-pixels-sudoku-v1" },
+  { id: "kakuro", title: "Kakuro", blurb: "A crossword of sums", category: "number", storageKey: "papers-pixels-kakuro-v1" },
+  { id: "calcudoku", title: "Calcudoku", blurb: "Cages of arithmetic", category: "number", storageKey: "papers-pixels-calcudoku-v1" },
+  { id: "nonogram", title: "Nonogram", blurb: "Reveal a hidden picture", category: "logic", storageKey: "papers-pixels-nonogram-v1" },
+  { id: "star-battle", title: "Star Battle", blurb: "Stars in every region", category: "logic", storageKey: "papers-pixels-star-battle-v1" },
+  { id: "binary-puzzle", title: "Binary Puzzle", blurb: "Two symbols, three rules", category: "logic", storageKey: "papers-pixels-binary-v1" },
+  { id: "bridges", title: "Bridges", blurb: "Join every island", category: "logic", storageKey: "papers-pixels-bridges-v1" },
+  { id: "light-up", title: "Light Up", blurb: "Light every white cell", category: "logic", storageKey: "papers-pixels-light-up-v1" },
+  { id: "mines", title: "Mines", blurb: "Clear the board, no guessing", category: "quick", storageKey: "papers-pixels-mines-v1" },
+  { id: "sliding-puzzle", title: "Sliding Puzzle", blurb: "Put the tiles in order", category: "quick", storageKey: "papers-pixels-sliding-v1" },
+  { id: "flip-grid", title: "Flip Grid", blurb: "Switch every tile off", category: "quick", storageKey: "papers-pixels-flip-grid-v1" },
+];
+const categoryLabel = Object.fromEntries(categories.map((c) => [c.key, c.label]));
+
+// Without JavaScript, the first three games stand in for today's picks.
+const defaultToday = ["sudoku", "nonogram", "mines"];
 ---
 
 <BaseLayout
-  title="Image, PDF, Data & Creative Tools, Plus Puzzles"
-  description="Resize and convert images, merge and highlight PDFs, explore CSV, Excel and Parquet data, color starter pages, browse photos and videos, set countdowns, and play Sudoku, Nonogram, Kakuro, and other logic puzzles with Papers & Pixels."
+  title="Daily Puzzles, Games & Everyday Tools"
+  description="Play a new Sudoku, Nonogram, Kakuro, Star Battle, Mines, and more every day, and use simple tools to resize images, merge PDFs, and open large CSV, Excel, and Parquet files."
 >
-  <section class="hero">
+  <section class="home-today" aria-labelledby="today-title">
     <div class="container">
-      <p class="eyebrow"><span class="logo-mark" aria-hidden="true"></span> Everyday essentials</p>
+      <div class="today-head">
+        <div>
+          <p class="today-date" data-today-date>A new set every day</p>
+          <h1 id="today-title">Today’s <span class="today-mark">games</span></h1>
+        </div>
+        <a class="text-link" href="#play">All {games.length} games <span aria-hidden="true">→</span></a>
+      </div>
 
-      <h1>
-        Your workspace for documents, images, <em>and data.</em>
-      </h1>
-
-      <p class="hero-description">
-        Prepare images, put documents in order, and explore spreadsheets and data files.
-        Practical tools for the work in front of you.
-      </p>
-
-      <a href="#tools" class="primary-button">
-        Browse tools <span aria-hidden="true">→</span>
-      </a>
+      <div class="today-list" data-today-list>
+        {
+          games.map((game) => (
+            <a
+              class:list={["today-card", { "is-lead": game.id === defaultToday[0] }]}
+              href={sitePath(`/${game.id}/#today`)}
+              data-today-card={game.id}
+              data-storage-key={game.storageKey}
+              hidden={!defaultToday.includes(game.id)}
+              style={defaultToday.includes(game.id) ? `order:${defaultToday.indexOf(game.id)}` : undefined}
+            >
+              <span class="today-text">
+                <span class="today-name">{game.title}</span>
+                <span class="today-blurb">{game.blurb}</span>
+                <span class="status-pill is-go" data-status>Play today’s puzzle</span>
+              </span>
+              <span class="today-art" set:html={artFor(game.id)} />
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="tools-section" id="tools">
+  <section class="home-play" id="play" aria-labelledby="play-title">
     <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Tools</p>
-          <h2>Choose your next task</h2>
+      <div class="home-heading">
+        <h2 id="play-title">Play</h2>
+        <div class="chips" role="group" aria-label="Show games by kind" data-chips hidden>
+          <button type="button" aria-pressed="true" data-filter="all">All <span>{games.length}</span></button>
+          {categories.map((c) => (
+            <button type="button" aria-pressed="false" data-filter={c.key}>{c.label} <span>{games.filter((g) => g.category === c.key).length}</span></button>
+          ))}
         </div>
-        <p class="section-note">{tools.length} tools, ready when you are</p>
       </div>
 
-      <div class="tool-grid">
+      <ul class="game-grid" role="list">
+        {
+          games.map((game) => (
+            <li data-category={game.category} class:list={{ "is-featured": game.id === "sudoku" }}>
+              <a class="game-card" href={sitePath(`/${game.id}/`)}>
+                <span class="game-pic" set:html={artFor(game.id)} />
+                <span class="game-text">
+                  <span class="game-name">{game.title}</span>
+                  <span class="game-blurb">{game.blurb}</span>
+                </span>
+                <span class="game-kind">{categoryLabel[game.category]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-tools" id="tools" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="home-heading">
+        <h2 id="tools-title">Tools</h2>
+        <p class="home-note">For images, PDFs, and data</p>
+      </div>
+      <ul class="tool-strip" role="list">
         {
           tools.map((tool) => (
-            <a class={tool.featured ? "tool-card is-featured" : "tool-card"} href={sitePath(tool.href)}>
-              <span class="tool-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={tool.icon} /></svg>
-              </span>
-              {tool.badge && <span class="tool-badge">{tool.badge}</span>}
-              <h3>{tool.title}</h3>
-
-              <p>{tool.description}</p>
-
-              <span class="tool-link">
-                Open tool <span aria-hidden="true">→</span>
-              </span>
-            </a>
+            <li>
+              <a class="tool-chip" href={sitePath(tool.href)}>
+                <span class="tool-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={tool.icon} /></svg>
+                </span>
+                <span class="tool-chip-text">
+                  <span class="tool-chip-name">{tool.title}</span>
+                  <span class="tool-chip-blurb">{tool.description}</span>
+                </span>
+              </a>
+            </li>
           ))
         }
-      </div>
-
-    </div>
-  </section>
-
-  <section class="tools-section puzzles-section" id="puzzles">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Puzzles</p>
-          <h2>Take a short break</h2>
-        </div>
-        <p class="section-note">{puzzles.length} puzzles, each with a new daily challenge</p>
-      </div>
-
-      <div class="tool-grid">
-        {
-          puzzles.map((puzzle) => (
-            <a class={puzzle.featured ? "tool-card is-featured" : "tool-card"} href={sitePath(puzzle.href)}>
-              <span class="tool-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={puzzle.icon} /></svg>
-              </span>
-              <h3>{puzzle.title}</h3>
-
-              <p>{puzzle.description}</p>
-
-              <span class="tool-link">
-                Play <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          ))
-        }
-      </div>
+      </ul>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { initHome } from "../scripts/home.js";
+  initHome(document);
+</script>
