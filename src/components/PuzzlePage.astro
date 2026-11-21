@@ -1,0 +1,84 @@
+---
+// The shared page for puzzle games run by src/scripts/puzzle-runner.js.
+// Each game page passes its name, levels, and rules, and adds its own script.
+import UsefulDetails from "./UsefulDetails.astro";
+import HowToUse from "./HowToUse.astro";
+import "../styles/puzzles.css";
+
+interface Props {
+  id: string;
+  title: string;
+  intro: string;
+  levels: { key: string; label: string }[];
+  defaultLevel: string;
+  levelsLabel?: string;
+  boardLabel: string;
+  boardClass: string;
+  keysId: string;
+  mistakes?: boolean;
+  undoLabel?: string;
+  steps: { title: string; description: string }[];
+}
+const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boardLabel, boardClass, keysId, mistakes = true, undoLabel = "Undo", steps } = Astro.props;
+---
+
+<section class="pz-page">
+  <div class="container pz-container">
+    <header class="pz-intro">
+      <p class="eyebrow">Puzzles</p>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </header>
+
+    <div class="pz-tool" data-puzzle={id}>
+      <div class="pz-toolbar">
+        <div class="pz-levels" role="group" aria-label={levelsLabel}>
+          {levels.map((level) => (
+            <button type="button" data-level={level.key} aria-pressed={level.key === defaultLevel ? "true" : "false"}>{level.label}</button>
+          ))}
+        </div>
+        <div class="pz-toolbar-actions">
+          <button class="pz-primary" type="button" data-new>New puzzle</button>
+          <button class="pz-secondary" type="button" data-daily>Today’s puzzle</button>
+        </div>
+        <p class="pz-clock" data-clock-wrap hidden><span>Time</span> <strong data-clock aria-label="Time on this puzzle">0:00</strong></p>
+      </div>
+
+      <div class="pz-play">
+        <div class="pz-board-wrap">
+          <p class="pz-label" data-label>Preparing a puzzle…</p>
+          <div class={boardClass} role="group" aria-label={boardLabel} aria-describedby={keysId} data-board></div>
+        </div>
+
+        <div class="pz-side">
+          <slot name="side" />
+          <div class="pz-side-row">
+            <button class="pz-secondary" type="button" data-undo disabled>{undoLabel}</button>
+            <button class="pz-secondary" type="button" data-restart>Start over</button>
+          </div>
+          {mistakes && <label class="pz-toggle"><input type="checkbox" data-mistakes /> Highlight mistakes</label>}
+          <label class="pz-toggle"><input type="checkbox" data-show-timer /> Show timer <span class="pz-toggle-note">starts on your first move</span></label>
+          <p class="pz-keys" id={keysId}><slot name="keys" /></p>
+        </div>
+      </div>
+
+      <p class="pz-status" data-status role="status" aria-live="polite"></p>
+      <div class="pz-solved" data-solved hidden>
+        <div>
+          <h2 data-solved-title>Puzzle solved</h2>
+          <p data-solved-detail></p>
+        </div>
+        <button class="pz-primary" type="button" data-new>Play another</button>
+      </div>
+      <noscript><p>Enable JavaScript to play {title}.</p></noscript>
+    </div>
+
+    <HowToUse steps={steps} />
+    <UsefulDetails>
+      <slot name="faq" />
+      <details><summary>What is today’s puzzle?</summary><p>A new puzzle for each level every day. Everyone gets the same one, so you can compare with friends. It changes at midnight on your device.</p></details>
+      <details><summary>Is there a timer?</summary><p>Only if you want one. Turn on Show timer to see how long a puzzle takes. It starts with your first move, pauses while the page is in the background, and your choice applies to every puzzle.</p></details>
+      <details><summary>Will I lose my progress if I close the page?</summary><p>No. Your current puzzle is saved in this browser, so you can pick up where you left off. Clearing your browser’s site data removes it.</p></details>
+    </UsefulDetails>
+  </div>
+</section>

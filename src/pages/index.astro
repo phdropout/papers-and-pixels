@@ -62,11 +62,25 @@ const tools = [
     icon: "M3 5h18v14H3z M8 10h.01 M4 17l5-5 4 4 M15 9l4 3-4 3z",
   },
 ];
+
+const puzzles = [
+  { title: "Sudoku", description: "Fill the grid with 1 to 9 in every row, column, and box. Notes, undo, and a daily puzzle.", href: "/sudoku/", icon: "M4 4h16v16H4z M4 9.33h16 M4 14.67h16 M9.33 4v16 M14.67 4v16", featured: true },
+  { title: "Star Battle", description: "One star per row, column, and region, with no two stars touching.", href: "/star-battle/", icon: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" },
+  { title: "Binary Puzzle", description: "Fill a grid with two symbols using three simple rules.", href: "/binary-puzzle/", icon: "M8 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M16 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M16 5v6 M8 13v6" },
+  { title: "Nonogram", description: "Use number clues to fill cells and reveal a hidden picture.", href: "/nonogram/", icon: "M4 4h16v16H4z M4 10h16 M10 4v16 M13 13h4v4h-4z" },
+  { title: "Kakuro", description: "A crossword of numbers: runs of digits that add up to their clues.", href: "/kakuro/", icon: "M4 4h16v16H4z M4 4l6 6 M10 4v16 M4 10h16" },
+  { title: "Calcudoku", description: "Fill a grid where every cage meets its sum, difference, product, or quotient.", href: "/calcudoku/", icon: "M4 4h16v16H4z M12 4v16 M4 12h16 M6 8h3 M15 7v3 M13.5 8.5h3 M6.5 15.5l2 2 M8.5 15.5l-2 2" },
+  { title: "Bridges", description: "Connect the islands with the right number of bridges, all joined up.", href: "/bridges/", icon: "M6 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 5h8 M8 7h8 M6 8v8" },
+  { title: "Light Up", description: "Place bulbs so every white cell is lit and no bulb shines on another.", href: "/light-up/", icon: "M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2V17h5v-1c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z M10 20h4" },
+  { title: "Mines", description: "Clear the board using the numbers. Every board can be solved without guessing.", href: "/mines/", icon: "M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 3v3 M12 18v3 M3 12h3 M18 12h3" },
+  { title: "Sliding Puzzle", description: "Slide the numbered tiles into the gap until they are back in order.", href: "/sliding-puzzle/", icon: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z" },
+  { title: "Flip Grid", description: "Each tap flips a tile and its neighbors. Switch every tile off.", href: "/flip-grid/", icon: "M4 4h16v16H4z M12 4v16 M4 12h16 M7 7h2v2H7z M15 15h2v2h-2z" },
+];
 ---
 
 <BaseLayout
-  title="Image, PDF, Data & Creative Tools"
-  description="Resize and convert images, merge and highlight PDFs, explore CSV, Excel and Parquet data, color starter pages, browse photos and videos, and set countdowns with Papers & Pixels."
+  title="Image, PDF, Data & Creative Tools, Plus Puzzles"
+  description="Resize and convert images, merge and highlight PDFs, explore CSV, Excel and Parquet data, color starter pages, browse photos and videos, set countdowns, and play Sudoku, Nonogram, Kakuro, and other logic puzzles with Papers & Pixels."
 >
   <section class="hero">
     <div class="container">
@@ -117,6 +131,37 @@ const tools = [
         }
       </div>
 
+    </div>
+  </section>
+
+  <section class="tools-section puzzles-section" id="puzzles">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Puzzles</p>
+          <h2>Take a short break</h2>
+        </div>
+        <p class="section-note">{puzzles.length} puzzles, each with a new daily challenge</p>
+      </div>
+
+      <div class="tool-grid">
+        {
+          puzzles.map((puzzle) => (
+            <a class={puzzle.featured ? "tool-card is-featured" : "tool-card"} href={sitePath(puzzle.href)}>
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={puzzle.icon} /></svg>
+              </span>
+              <h3>{puzzle.title}</h3>
+
+              <p>{puzzle.description}</p>
+
+              <span class="tool-link">
+                Play <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/kakuro-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Kakuro — Cross Sum Number Puzzles" description="Play Kakuro cross sum puzzles in small, medium, and large grids. Fill each run with digits 1 to 9 that add up to its clue, with no repeats, plus undo and a daily puzzle.">
+  <PuzzlePage
+    id="kakuro"
+    title="Kakuro"
+    intro="Fill each run of white cells with digits that add up to its clue, without repeating a digit."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Kakuro board"
+    boardClass="kk-board"
+    keysId="kakuro-keys"
+    steps={[
+      { title: "Read the clues", description: "A number above the diagonal is the sum of the run to its right. A number below it is the sum of the run beneath." },
+      { title: "Fill the runs", description: "Select a white cell and enter a digit from 1 to 9. Digits never repeat within a run." },
+      { title: "Match every sum", description: "Each across and down run must add up to its clue. Bold digits are given to get you started." },
+    ]}
+  >
+    <Fragment slot="side">
+      <div class="sd-pad" role="group" aria-label="Digits">
+        {Array.from({ length: 9 }, (_, index) => (
+          <button type="button" data-digit={index + 1} aria-label={`Enter ${index + 1}`}><strong>{index + 1}</strong></button>
+        ))}
+      </div>
+      <div class="pz-side-row"><button class="pz-secondary" type="button" data-erase>Erase</button></div>
+    </Fragment>
+    <Fragment slot="keys">Use the arrow keys to move between white cells, <kbd>1</kbd> to <kbd>9</kbd> to enter a digit, and <kbd>Backspace</kbd> to erase.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Where do I start?</summary><p>Look for sums with only one set of digits. Two cells adding to 3 must be 1 and 2; two cells adding to 17 must be 8 and 9. Three cells adding to 6 must be 1, 2, and 3.</p></details>
+      <details><summary>Why are some digits already filled in?</summary><p>A few bold digits are given in some puzzles so that there is exactly one solution. Every puzzle is checked to have one answer.</p></details>
+      <details><summary>What does Highlight mistakes do?</summary><p>It marks every digit that does not match the solution. Repeated digits in a run, and full runs with the wrong total, are always marked.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/kakuro.js"></script>

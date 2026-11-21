@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/flip-grid-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Flip Grid — Switch Every Tile Off" description="Play Flip Grid in 4 × 4, 5 × 5, and 6 × 6 grids. Each tap flips a tile and its neighbors on or off; switch every tile off in as few moves as you can.">
+  <PuzzlePage
+    id="flip-grid"
+    title="Flip Grid"
+    intro="Each tap flips a tile and its neighbors on or off. Switch every tile off."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Flip Grid board"
+    boardClass="pz-grid fg-board"
+    keysId="flip-grid-keys"
+    mistakes={false}
+    steps={[
+      { title: "Tap a tile", description: "It switches on or off, and so do the tiles above, below, left, and right of it." },
+      { title: "Plan your taps", description: "Order does not matter, and tapping a tile twice undoes it, so each tile needs at most one tap." },
+      { title: "Switch them all off", description: "Finish when no tile is lit. Try to use as few moves as you can." },
+    ]}
+  >
+    <Fragment slot="side">
+      <p class="pz-label" data-lit-count></p>
+      <button class="pz-secondary" type="button" data-hint aria-pressed="false">Show a hint</button>
+    </Fragment>
+    <Fragment slot="keys">Use the arrow keys to move between tiles, and <kbd>Space</kbd> or <kbd>Enter</kbd> to flip one.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Can every puzzle be solved?</summary><p>Yes. Each puzzle starts from a grid with every tile off and some tiles flipped, so it can always be undone.</p></details>
+      <details><summary>What does the hint show?</summary><p>It marks a set of tiles that will clear the grid if you tap each one once, taking your earlier taps into account.</p></details>
+      <details><summary>Is there a strategy?</summary><p>Work from the top row down: tap the tile below each lit tile to switch it off. When you reach the bottom, a few lit tiles may remain, and the hint can show which top-row tiles to tap first.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/flip-grid.js"></script>

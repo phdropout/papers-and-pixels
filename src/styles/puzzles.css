@@ -1,0 +1,253 @@
+/* Shared layout and controls for the puzzle games (Sudoku, Binary Puzzle). */
+.pz-page { padding: 64px 0 90px; background: var(--site-background); color: var(--site-ink); }
+.pz-page [hidden] { display: none !important; }
+/* No added weight, so each board's own type sizes win. */
+:where(.pz-page) :where(button, select) { font: inherit; }
+.pz-page button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pz-page button:disabled { opacity: 0.45; cursor: not-allowed; }
+.pz-container { width: min(1120px, calc(100% - 40px)); }
+.pz-intro { max-width: 680px; margin: 0 auto 32px; text-align: center; }
+.pz-intro h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 6vw, 3.6rem); line-height: 1.1; letter-spacing: -0.04em; }
+.pz-intro > p:not(.eyebrow) { margin: 0; color: var(--site-muted); font-size: 1.05rem; }
+
+.pz-tool { padding: 24px; border: 1px solid var(--site-border); border-radius: 20px; background: var(--site-surface); box-shadow: 0 12px 40px -24px var(--site-shadow); }
+
+/* Toolbar: level, new puzzle, today's puzzle, and the clock. */
+.pz-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 20px; }
+.pz-toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pz-levels { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--site-border); border-radius: 999px; background: var(--site-surface-soft); }
+.pz-levels button { min-height: 38px; padding: 6px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--site-muted); font-size: 0.88rem; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+.pz-levels button:hover { color: var(--site-ink); }
+.pz-levels button[aria-pressed="true"] { background: var(--site-button); color: var(--site-button-text); }
+.pz-clock { display: flex; align-items: baseline; gap: 8px; color: var(--site-muted); font-size: 0.9rem; }
+.pz-clock strong { color: var(--site-ink); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+
+.pz-primary, .pz-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.pz-primary { border: 1px solid var(--site-button); background: var(--site-button); color: var(--site-button-text); }
+.pz-primary:hover:not(:disabled) { border-color: var(--site-button-hover); background: var(--site-button-hover); }
+.pz-secondary { border: 1px solid var(--site-border-strong); background: var(--site-surface); color: var(--site-ink); }
+.pz-secondary:hover:not(:disabled) { border-color: var(--site-accent); color: var(--site-accent); }
+.pz-secondary[aria-pressed="true"] { border-color: var(--site-accent); background: var(--site-tint); color: var(--site-accent); }
+
+/* Board beside its controls. */
+.pz-play { display: grid; grid-template-columns: minmax(0, 560px) minmax(220px, 1fr); gap: 32px; align-items: start; }
+.pz-board-wrap { min-width: 0; }
+.pz-label { margin: 0 0 10px; color: var(--site-muted); font-size: 0.85rem; }
+.pz-side { display: grid; gap: 18px; }
+.pz-side-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pz-side-row > button { flex: 1 1 auto; }
+.pz-toggle { display: flex; align-items: center; gap: 10px; color: var(--site-ink); font-size: 0.9rem; cursor: pointer; }
+.pz-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--site-accent); }
+.pz-toggle-note { color: var(--site-muted); font-size: 0.8rem; }
+.pz-rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--site-muted); font-size: 0.88rem; line-height: 1.6; }
+.pz-rules li { padding-left: 14px; border-left: 2px solid var(--site-border); }
+.pz-keys { margin: 0; color: var(--site-muted); font-size: 0.8rem; line-height: 1.7; }
+.pz-keys kbd { padding: 1px 6px; border: 1px solid var(--site-border-strong); border-radius: 5px; font: inherit; font-size: 0.75rem; color: var(--site-ink); }
+
+/* Status and the solved message. */
+.pz-status { min-height: 1.5em; margin: 14px 0 0; color: var(--site-muted); font-size: 0.88rem; }
+.pz-solved { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 20px; padding: 18px 20px; border: 1px solid var(--site-border); border-radius: 14px; background: var(--site-success-bg); }
+.pz-solved h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.pz-solved p { margin: 0; color: var(--site-muted); font-size: 0.88rem; }
+
+/* Shared cell states. */
+.pz-cell { position: relative; display: grid; place-items: center; min-width: 0; padding: 0; border: 0; background: var(--site-surface); color: var(--site-ink); font-variant-numeric: tabular-nums; transition: background-color 0.12s ease; }
+.pz-cell:focus-visible { outline: 3px solid var(--site-accent); outline-offset: -3px; z-index: 1; }
+.pz-cell.is-peer { background: var(--site-surface-soft); }
+.pz-cell.is-selected { background: var(--site-tint); box-shadow: inset 0 0 0 2px var(--site-accent); }
+.pz-cell.is-wrong { background: var(--site-error-bg); color: var(--site-error); }
+.pz-cell.is-wrong.is-selected { box-shadow: inset 0 0 0 2px var(--site-error); }
+
+/* Sudoku board: nine boxes drawn with heavier lines. */
+.sd-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); aspect-ratio: 1; border: 2px solid var(--site-ink); border-radius: 10px; overflow: hidden; background: var(--site-surface); }
+.sd-board .pz-cell { font-size: clamp(1.1rem, 4.2vw, 1.75rem); font-weight: 500; }
+.sd-board .pz-cell.is-given { font-weight: 700; }
+.sd-board .pz-cell.is-entry { color: var(--site-accent); }
+.sd-board .pz-cell.is-same:not(.is-selected) { background: color-mix(in srgb, var(--site-tint) 70%, var(--site-surface)); }
+.sd-board .pz-cell.is-wrong { color: var(--site-error); }
+/* Thin lines between cells, heavy lines around each 3 × 3 box. */
+.sd-board .pz-cell { border-right: 1px solid var(--site-border-strong); border-bottom: 1px solid var(--site-border-strong); }
+.sd-board .pz-cell[data-col="8"] { border-right: 0; }
+.sd-board .pz-cell[data-row="8"] { border-bottom: 0; }
+.sd-board .pz-cell[data-col="2"], .sd-board .pz-cell[data-col="5"] { border-right: 2px solid var(--site-ink); }
+.sd-board .pz-cell[data-row="2"], .sd-board .pz-cell[data-row="5"] { border-bottom: 2px solid var(--site-ink); }
+.sd-notes { position: absolute; inset: 3px; display: grid; grid-template-columns: repeat(3, 1fr); color: var(--site-muted); font-size: clamp(0.5rem, 1.6vw, 0.7rem); font-weight: 600; line-height: 1; }
+.sd-notes span { display: grid; place-items: center; }
+
+/* Number pad: digits with how many are left to place. */
+.sd-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sd-pad button { display: grid; gap: 2px; place-items: center; min-height: 56px; padding: 6px; border: 1px solid var(--site-border-strong); border-radius: 12px; background: var(--site-surface); color: var(--site-ink); transition: background-color 0.15s ease, border-color 0.15s ease; }
+.sd-pad button:hover:not(:disabled) { border-color: var(--site-accent); background: var(--site-tint); }
+.sd-pad strong { font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.sd-pad span { color: var(--site-muted); font-size: 0.7rem; }
+
+/* Binary board: filled and open circles. */
+.bn-board { display: grid; grid-template-columns: repeat(var(--size, 8), minmax(0, 1fr)); aspect-ratio: 1; gap: 4px; padding: 4px; border: 1px solid var(--site-border-strong); border-radius: 12px; background: var(--site-surface-soft); }
+.bn-board .pz-cell { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--site-border); }
+.bn-board .pz-cell.is-given { background: var(--site-surface-soft); box-shadow: inset 0 0 0 1px var(--site-border-strong); cursor: default; }
+.bn-board .pz-cell.is-selected { box-shadow: inset 0 0 0 2px var(--site-accent); }
+.bn-board .pz-cell.is-wrong { box-shadow: inset 0 0 0 2px var(--site-error); }
+.bn-board svg { width: 62%; height: 62%; overflow: visible; }
+.bn-filled { fill: currentColor; }
+.bn-open { fill: none; stroke: currentColor; stroke-width: 2.6; }
+.bn-board .pz-cell.is-entry { color: var(--site-accent); }
+.bn-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; color: var(--site-muted); font-size: 0.85rem; }
+.bn-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.bn-legend svg { width: 18px; height: 18px; color: var(--site-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-cell, .pz-levels button, .pz-primary, .pz-secondary, .sd-pad button { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .pz-play { grid-template-columns: minmax(0, 1fr); }
+  .pz-board-wrap { max-width: 560px; width: 100%; margin-inline: auto; }
+  .pz-side { max-width: 560px; width: 100%; margin-inline: auto; }
+  .sd-pad { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+  .sd-pad button { min-height: 52px; padding: 4px 0; border-radius: 10px; }
+  .sd-left-word { display: none; }
+}
+
+@media (max-width: 560px) {
+  .pz-page { padding: 44px 0 64px; }
+  .pz-container { width: calc(100% - 28px); }
+  .pz-tool { padding: 12px; border-radius: 16px; }
+  .pz-toolbar { gap: 10px; }
+  .pz-levels { width: 100%; }
+  .pz-levels button { flex: 1; padding-inline: 8px; }
+  .pz-toolbar-actions { width: 100%; }
+  .pz-toolbar-actions > button { flex: 1; }
+  .bn-board { gap: 3px; padding: 3px; }
+}
+
+/* ---- Shared square grid for the newer puzzles -------------------------- */
+.pz-grid { display: grid; grid-template-columns: repeat(var(--size, 8), minmax(0, 1fr)); grid-template-rows: repeat(var(--size, 8), minmax(0, 1fr)); aspect-ratio: 1; border: 2px solid var(--site-ink); border-radius: 10px; overflow: hidden; background: var(--site-surface); }
+.pz-grid > .pz-cell { border-right: 1px solid var(--site-border); border-bottom: 1px solid var(--site-border); }
+.pz-icon { width: 62%; height: 62%; overflow: visible; }
+.pz-star { fill: currentColor; }
+.pz-mark { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; opacity: 0.55; }
+.pz-dot { fill: currentColor; opacity: 0.5; }
+.pz-bulb { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.pz-mine { fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.pz-flag { fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---- Star Battle: tinted regions with heavy borders between them -------- */
+.sb-board { --tint: 34%; }
+.sb-board > .pz-cell { color: var(--site-ink); }
+.sb-board > .pz-cell.edge-right { border-right: 2px solid var(--site-ink); }
+.sb-board > .pz-cell.edge-bottom { border-bottom: 2px solid var(--site-ink); }
+.sb-board > .pz-cell[data-region="0"] { background: color-mix(in srgb, var(--puzzle-region-0) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="1"] { background: color-mix(in srgb, var(--puzzle-region-1) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="2"] { background: color-mix(in srgb, var(--puzzle-region-2) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="3"] { background: color-mix(in srgb, var(--puzzle-region-3) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="4"] { background: color-mix(in srgb, var(--puzzle-region-4) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="5"] { background: color-mix(in srgb, var(--puzzle-region-5) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="6"] { background: color-mix(in srgb, var(--puzzle-region-6) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="7"] { background: color-mix(in srgb, var(--puzzle-region-7) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="8"] { background: color-mix(in srgb, var(--puzzle-region-8) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell[data-region="9"] { background: color-mix(in srgb, var(--puzzle-region-9) var(--tint), var(--site-surface)); }
+.sb-board > .pz-cell.is-selected { box-shadow: inset 0 0 0 3px var(--site-accent); }
+.sb-board > .pz-cell.is-wrong { color: var(--site-error); box-shadow: inset 0 0 0 3px var(--site-error); }
+[data-theme="dark"] .sb-board { --tint: 26%; }
+
+/* ---- Nonogram: clues and cells share one grid of equal squares --------- */
+.ng-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); aspect-ratio: var(--cols) / var(--rows); width: 100%; touch-action: none; user-select: none; }
+.ng-clue { display: flex; gap: 2px; color: var(--site-ink); font-size: clamp(0.6rem, 1.9vw, 0.9rem); font-weight: 600; font-variant-numeric: tabular-nums; transition: opacity 0.15s ease; }
+.ng-col-clue { flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 4px; }
+.ng-row-clue { justify-content: flex-end; align-items: center; gap: 0.45em; padding-right: 6px; }
+.ng-clue.is-done { color: var(--site-muted); opacity: 0.55; }
+.ng-cell { border-right: 1px solid var(--site-border-strong); border-bottom: 1px solid var(--site-border-strong); background: var(--site-surface); color: var(--site-muted); }
+.ng-cell.is-filled { background: var(--site-ink); }
+.ng-cell.ng-line-right { border-right: 2px solid var(--site-ink); }
+.ng-cell.ng-line-bottom { border-bottom: 2px solid var(--site-ink); }
+.ng-cell.ng-edge-left { border-left: 2px solid var(--site-ink); }
+.ng-cell.ng-edge-top { border-top: 2px solid var(--site-ink); }
+.ng-cell.ng-edge-right { border-right: 2px solid var(--site-ink); }
+.ng-cell.ng-edge-bottom { border-bottom: 2px solid var(--site-ink); }
+.ng-cell.is-selected { box-shadow: inset 0 0 0 2px var(--site-accent); }
+.ng-cell.is-wrong { background: var(--site-error-bg); box-shadow: inset 0 0 0 2px var(--site-error); }
+.ng-cell.is-wrong.is-filled { background: var(--site-error); }
+.ng-modes { width: fit-content; }
+
+/* ---- Kakuro: clue cells split by a diagonal ---------------------------- */
+.kk-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); aspect-ratio: var(--cols) / var(--rows); gap: 2px; padding: 2px; border-radius: 10px; background: var(--site-ink); }
+.kk-black { position: relative; background: var(--site-surface-soft); border-radius: 2px; }
+.kk-black.has-clue { background: linear-gradient(to top right, var(--site-surface-soft) calc(50% - 1px), var(--site-border-strong) calc(50% - 1px), var(--site-border-strong) calc(50% + 1px), var(--site-surface-soft) calc(50% + 1px)); }
+.kk-black span { position: absolute; color: var(--site-ink); font-size: clamp(0.55rem, 1.6vw, 0.8rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.kk-across { top: 12%; right: 12%; }
+.kk-down { bottom: 12%; left: 12%; }
+.kk-cell { border-radius: 2px; font-size: clamp(1rem, 3.6vw, 1.6rem); font-weight: 500; }
+.kk-cell.is-given { font-weight: 800; }
+.kk-cell.is-entry { color: var(--site-accent); }
+.kk-cell.is-selected { box-shadow: inset 0 0 0 2px var(--site-accent); background: var(--site-tint); }
+
+/* ---- Calcudoku: cages outlined in heavy lines --------------------------- */
+.cd-board > .cd-cell { align-items: center; }
+.cd-board > .cd-cell.edge-right { border-right: 2px solid var(--site-ink); }
+.cd-board > .cd-cell.edge-bottom { border-bottom: 2px solid var(--site-ink); }
+.cd-label { position: absolute; top: 4%; left: 6%; color: var(--site-ink); font-size: clamp(0.55rem, 1.7vw, 0.8rem); font-weight: 700; line-height: 1; white-space: nowrap; }
+.cd-value { font-size: clamp(1.1rem, 4.5vw, 1.9rem); font-weight: 500; color: var(--site-accent); }
+.cd-board > .cd-cell.is-selected { background: var(--site-tint); box-shadow: inset 0 0 0 2px var(--site-accent); }
+.cd-board > .cd-cell.is-wrong .cd-value { color: var(--site-error); }
+
+/* ---- Bridges: islands over a layer of bridge lines --------------------- */
+.br-board { position: relative; display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); grid-template-rows: repeat(var(--size), minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid var(--site-border-strong); border-radius: 12px; background-color: var(--site-surface); background-image: radial-gradient(circle, var(--site-border-strong) 1px, transparent 1.5px); background-size: calc(100% / var(--size)) calc(100% / var(--size)); background-position: center; }
+.br-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.br-layer line { stroke: var(--site-ink); stroke-width: 0.07; stroke-linecap: round; }
+.br-layer line.is-wrong { stroke: var(--site-error); }
+.br-island { position: relative; z-index: 1; display: grid; place-items: center; width: 78%; height: 78%; margin: auto; padding: 0; border: 2px solid var(--site-ink); border-radius: 50%; background: var(--site-surface); color: var(--site-ink); font-size: clamp(0.8rem, 2.6vw, 1.25rem); font-weight: 700; transition: background-color 0.12s ease; }
+.br-island:hover { background: var(--site-tint); }
+.br-island:focus-visible { outline: 3px solid var(--site-accent); outline-offset: 2px; }
+.br-island.is-done { border-color: var(--site-border-strong); color: var(--site-muted); background: var(--site-surface-soft); }
+.br-island.is-anchor { background: var(--site-accent); border-color: var(--site-accent); color: var(--site-button-text); }
+.br-island.is-wrong { border-color: var(--site-error); background: var(--site-error-bg); color: var(--site-error); }
+
+/* ---- Light Up: black walls, warm lit cells ---------------------------- */
+.lu-board > .lu-black { background: var(--site-ink); color: var(--site-surface); font-size: clamp(0.9rem, 3vw, 1.35rem); font-weight: 700; }
+.lu-board > .lu-black.is-met { color: color-mix(in srgb, var(--site-surface) 45%, var(--site-ink)); }
+.lu-board > .lu-black.is-wrong { color: var(--site-error); background: var(--site-ink); box-shadow: inset 0 0 0 3px var(--site-error); }
+.lu-board > .lu-white { color: var(--site-ink); }
+.lu-board > .lu-white.is-lit { background: color-mix(in srgb, var(--site-ember) 18%, var(--site-surface)); }
+.lu-board > .lu-white[data-mark="1"] { color: var(--site-accent); }
+.lu-board > .lu-white.is-wrong { color: var(--site-error); background: var(--site-error-bg); }
+.lu-board > .pz-cell.is-selected { box-shadow: inset 0 0 0 3px var(--site-accent); }
+
+/* ---- Sliding Puzzle: tiles glide by transform -------------------------- */
+.sl-board { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--site-surface-soft); border: 1px solid var(--site-border-strong); overflow: hidden; }
+.sl-tile { position: absolute; top: 0; left: 0; width: calc(100% / var(--size)); height: calc(100% / var(--size)); padding: 4px; border: 0; background: transparent; color: var(--site-button-text); font-size: clamp(1.1rem, 5vw, 2rem); font-weight: 700; font-variant-numeric: tabular-nums; transition: transform 0.12s ease; }
+.sl-tile::before { content: ""; position: absolute; inset: 4px; z-index: -1; border-radius: 10px; background: var(--site-button); }
+.sl-tile { isolation: isolate; }
+.sl-tile.is-home::before { background: color-mix(in srgb, var(--site-button) 72%, var(--site-surface)); }
+.sl-tile:hover:not(:disabled)::before { background: var(--site-button-hover); }
+.sl-tile:focus-visible { outline: 3px solid var(--site-accent); outline-offset: -3px; }
+.sl-tile:disabled { opacity: 1; cursor: default; }
+
+/* ---- Mines --------------------------------------------------------------- */
+.mn-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); aspect-ratio: var(--cols) / var(--rows); gap: 2px; padding: 2px; border-radius: 10px; background: var(--site-border-strong); }
+.mn-cell { display: grid; place-items: center; padding: 0; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--site-ink) 14%, var(--site-surface)); color: var(--site-ink); font-size: clamp(0.65rem, 2.3vw, 1.05rem); font-weight: 700; transition: background-color 0.1s ease; }
+.mn-cell:hover:not(.is-open) { background: color-mix(in srgb, var(--site-ink) 22%, var(--site-surface)); }
+.mn-cell.is-open { background: var(--site-surface); cursor: default; }
+.mn-cell[data-count="1"] { color: var(--puzzle-count-1); }
+.mn-cell[data-count="2"] { color: var(--puzzle-count-2); }
+.mn-cell[data-count="3"] { color: var(--puzzle-count-3); }
+.mn-cell[data-count="4"] { color: var(--puzzle-count-4); }
+.mn-cell[data-count="5"], .mn-cell[data-count="6"], .mn-cell[data-count="7"], .mn-cell[data-count="8"] { color: var(--puzzle-count-5); }
+.mn-cell.is-flagged { color: var(--site-accent); }
+.mn-cell.is-mine { background: var(--site-surface-soft); color: var(--site-ink); }
+.mn-cell.is-exploded { background: var(--site-error); color: var(--site-surface); }
+.mn-cell.is-wrong-flag { background: var(--site-error-bg); }
+.mn-cell.is-selected { box-shadow: inset 0 0 0 2px var(--site-accent); }
+.mn-cell:focus-visible { outline: 3px solid var(--site-accent); outline-offset: -2px; z-index: 1; }
+.mn-cell .pz-icon { width: 70%; height: 70%; }
+
+/* ---- Flip Grid ------------------------------------------------------------ */
+.fg-board { gap: 6px; padding: 6px; border: 0; background: var(--site-surface-soft); }
+.fg-board > .fg-cell { border: 0; border-radius: 10px; background: color-mix(in srgb, var(--site-ink) 12%, var(--site-surface)); transition: background-color 0.15s ease; }
+.fg-board > .fg-cell.is-lit { background: var(--site-ember); }
+.fg-board > .fg-cell.is-hint { box-shadow: inset 0 0 0 3px var(--site-ink); }
+.fg-board > .fg-cell.is-hint::after { content: ""; width: 18%; height: 18%; border-radius: 50%; background: var(--site-ink); }
+.fg-board > .fg-cell.is-selected { box-shadow: inset 0 0 0 3px var(--site-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-tile, .mn-cell, .fg-cell, .ng-clue, .br-island { transition: none; }
+}

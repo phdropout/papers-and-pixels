@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/bridges-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Bridges — Connect the Islands Logic Puzzle" description="Play Bridges, also called Hashi, in small, medium, and large grids. Connect every island with the right number of bridges, without crossings, and link them all together.">
+  <PuzzlePage
+    id="bridges"
+    title="Bridges"
+    intro="Connect the islands with bridges so each has as many bridges as its number, all joined together."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Bridges board"
+    boardClass="br-board"
+    keysId="bridges-keys"
+    mistakes={true}
+    steps={[
+      { title: "Pick two islands", description: "Select an island, then another island in the same row or column, to build a bridge between them." },
+      { title: "Add or remove bridges", description: "Select the same pair again for a double bridge, and once more to remove it. Bridges never cross." },
+      { title: "Join every island", description: "Each island needs exactly its number of bridges, and all islands must connect into one group." },
+    ]}
+  >
+    <ol slot="side" class="pz-rules" aria-label="Rules">
+      <li>Each island has as many bridges as its number.</li>
+      <li>Bridges run straight across a row or column, one or two between a pair.</li>
+      <li>Bridges never cross, and every island connects to all the others.</li>
+    </ol>
+    <Fragment slot="keys">Use the arrow keys to move between islands, and hold <kbd>Shift</kbd> with an arrow key to add, double, or remove a bridge in that direction.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Where do I start?</summary><p>Look at islands with few neighbors. An island showing 4 with only two neighbors needs a double bridge to each. An island showing 1 in a corner with one neighbor must connect to it.</p></details>
+      <details><summary>Is this the same as Hashi?</summary><p>Yes. Bridges is also known as Hashi or Hashiwokakero. The rules are the same.</p></details>
+      <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one way to place the bridges.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/bridges.js"></script>

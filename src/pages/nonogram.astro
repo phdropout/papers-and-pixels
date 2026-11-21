@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/nonogram-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Nonogram — Picture Logic Puzzles" description="Solve nonogram picture puzzles in 5 × 5, 10 × 10, and 15 × 15 grids. Use the number clues to fill cells and reveal a hidden picture, with drag-to-fill and undo.">
+  <PuzzlePage
+    id="nonogram"
+    title="Nonogram"
+    intro="Use the number clues to fill the right cells and reveal a hidden picture."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Nonogram board"
+    boardClass="ng-board"
+    keysId="nonogram-keys"
+    steps={[
+      { title: "Read the clues", description: "Each number is a run of filled cells in that row or column, in order, with at least one gap between runs." },
+      { title: "Fill and mark", description: "Select or drag across cells to fill them. Switch to Mark × to note cells that must stay empty." },
+      { title: "Reveal the picture", description: "A clue fades when its line matches. Fill every line to finish the picture." },
+    ]}
+  >
+    <div slot="side" class="pz-levels ng-modes" role="group" aria-label="What selecting a cell does">
+      <button type="button" data-mode="1" aria-pressed="true">Fill</button>
+      <button type="button" data-mode="2" aria-pressed="false">Mark ×</button>
+    </div>
+    <Fragment slot="keys">Drag to fill several cells at once; right-click marks a cell ×. With the keyboard, use the arrow keys, <kbd>Space</kbd> to fill, <kbd>X</kbd> to mark, and <kbd>Backspace</kbd> to clear.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>How do I read a clue like 3 1?</summary><p>That line has a run of three filled cells, then at least one empty cell, then a single filled cell. A 0 means the whole line is empty.</p></details>
+      <details><summary>Where do I start?</summary><p>Start with big clues. In a 10-cell line, a run of 8 must cover the middle six cells wherever it sits. Fill those, then use the columns to learn more.</p></details>
+      <details><summary>Will I ever need to guess?</summary><p>No. Every puzzle can be solved one row or column at a time using only its clue and the cells you already know, and each has exactly one picture.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/nonogram.js"></script>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/calcudoku-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Calcudoku — Math Cage Number Puzzles" description="Play Calcudoku math puzzles in 4 × 4, 6 × 6, and 7 × 7 grids. Fill rows and columns with each number once while every cage meets its sum, difference, product, or quotient.">
+  <PuzzlePage
+    id="calcudoku"
+    title="Calcudoku"
+    intro="Fill the grid so each row and column has every number once, and every cage hits its target."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Calcudoku board"
+    boardClass="pz-grid cd-board"
+    keysId="calcudoku-keys"
+    steps={[
+      { title: "Choose a grid", description: "A 4 × 4 grid uses the numbers 1 to 4; a 6 × 6 grid uses 1 to 6, and so on." },
+      { title: "Work out each cage", description: "Each outlined cage shows a target and an operation. Its numbers must combine to that target." },
+      { title: "Complete every line", description: "Each row and column needs every number exactly once. Numbers may repeat inside a cage if they sit in different rows and columns." },
+    ]}
+  >
+    <Fragment slot="side">
+      <div class="sd-pad" role="group" aria-label="Numbers">
+        {Array.from({ length: 9 }, (_, index) => (
+          <button type="button" data-digit={index + 1} aria-label={`Enter ${index + 1}`}><strong>{index + 1}</strong></button>
+        ))}
+      </div>
+      <div class="pz-side-row"><button class="pz-secondary" type="button" data-erase>Erase</button></div>
+    </Fragment>
+    <Fragment slot="keys">Use the arrow keys to move, the number keys to enter, and <kbd>Backspace</kbd> to erase.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>How do subtraction and division cages work?</summary><p>They always have two cells. Take the larger number and subtract or divide by the smaller one: a cage marked 2− could hold 3 and 1, or 6 and 4, in either order.</p></details>
+      <details><summary>Where do I start?</summary><p>Single-cell cages are free answers. Then look for cages with few possibilities, such as 2÷ in a 4 × 4 grid (1 and 2, or 2 and 4) or a large product like 20× (4 and 5).</p></details>
+      <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one solution.</p></details>
+      <details><summary>Is this the same as KenKen?</summary><p>It follows the same kind of rules. Calcudoku is the general name for this style of arithmetic grid puzzle.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/calcudoku.js"></script>

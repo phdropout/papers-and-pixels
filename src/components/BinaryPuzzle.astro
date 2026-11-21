@@ -1,0 +1,92 @@
+---
+import UsefulDetails from "./UsefulDetails.astro";
+import HowToUse from "./HowToUse.astro";
+import { SIZES } from "../scripts/binary-core.js";
+import "../styles/puzzles.css";
+---
+
+<section class="pz-page">
+  <div class="container pz-container">
+    <header class="pz-intro">
+      <p class="eyebrow">Puzzles</p>
+      <h1>Binary Puzzle</h1>
+      <p>Fill the grid with filled and open circles by following three simple rules.</p>
+    </header>
+
+    <div class="pz-tool" data-binary-puzzle>
+      <div class="pz-toolbar">
+        <div class="pz-levels" role="group" aria-label="Grid size">
+          {Object.entries(SIZES).map(([size, info]) => (
+            <button type="button" data-size={size} aria-pressed={size === "8" ? "true" : "false"}>{info.label}</button>
+          ))}
+        </div>
+        <div class="pz-toolbar-actions">
+          <button class="pz-primary" type="button" data-new>New puzzle</button>
+          <button class="pz-secondary" type="button" data-daily>Today’s puzzle</button>
+        </div>
+        <p class="pz-clock" data-clock-wrap hidden><span>Time</span> <strong data-clock aria-label="Time on this puzzle">0:00</strong></p>
+      </div>
+
+      <div class="pz-play">
+        <div class="pz-board-wrap">
+          <p class="pz-label" data-label>Preparing a puzzle…</p>
+          <div class="bn-board" role="group" aria-label="Binary puzzle board" aria-describedby="binary-keys" data-board></div>
+        </div>
+
+        <div class="pz-side">
+          <ul class="bn-legend" aria-label="Symbols">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="bn-filled" cx="12" cy="12" r="10" /></svg> Filled</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="bn-open" cx="12" cy="12" r="9" /></svg> Open</li>
+          </ul>
+          <ol class="pz-rules" aria-label="Rules">
+            <li>No more than two of the same symbol next to each other in a row or column.</li>
+            <li>Each row and column has as many filled circles as open ones.</li>
+            <li>No two rows are the same, and no two columns are the same.</li>
+          </ol>
+          <div class="pz-side-row">
+            <button class="pz-secondary" type="button" data-undo disabled>Undo</button>
+            <button class="pz-secondary" type="button" data-restart>Start over</button>
+          </div>
+          <label class="pz-toggle"><input type="checkbox" data-mistakes /> Highlight mistakes</label>
+          <label class="pz-toggle"><input type="checkbox" data-show-timer /> Show timer <span class="pz-toggle-note">starts on your first move</span></label>
+          <p class="pz-keys" id="binary-keys">Select a cell to cycle through filled, open, and empty. With the keyboard, use the arrow keys, <kbd>1</kbd> for filled, <kbd>0</kbd> for open, and <kbd>Backspace</kbd> to clear.</p>
+        </div>
+      </div>
+
+      <p class="pz-status" data-status role="status" aria-live="polite"></p>
+      <div class="pz-solved" data-solved hidden>
+        <div>
+          <h2>Puzzle solved</h2>
+          <p data-solved-detail></p>
+        </div>
+        <button class="pz-primary" type="button" data-new>Play another</button>
+      </div>
+      <noscript><p>Enable JavaScript to play the Binary Puzzle.</p></noscript>
+    </div>
+
+    <HowToUse steps={[
+      {
+        title: "Choose a grid",
+        description: "Start with 6 × 6 to learn the rules, or try 8 × 8 and 10 × 10 for a longer puzzle.",
+      },
+      {
+        title: "Fill each cell",
+        description: "Select a cell to place a filled circle, again for an open one, and once more to clear it.",
+      },
+      {
+        title: "Follow the three rules",
+        description: "Avoid three in a line, balance every row and column, and keep every row and column different.",
+      },
+    ]} />
+    <UsefulDetails>
+      <details><summary>Where do I start?</summary><p>Look for two matching circles side by side: the cells on either end must be the other symbol. Two matching circles with one gap between them also force the gap. When a row has all of one symbol it needs, the rest of that row is the other symbol.</p></details>
+      <details><summary>Will I ever need to guess?</summary><p>No. Every puzzle has exactly one solution, and you can reach it using only the three tips above. Larger grids take more steps, not more guesswork.</p></details>
+      <details><summary>Is this the same as Takuzu or Binairo?</summary><p>Yes. This puzzle is also known as Takuzu, Binairo, or binary Sudoku. Some versions use 0 and 1 instead of filled and open circles; the rules are the same.</p></details>
+      <details><summary>Is there a timer?</summary><p>Only if you want one. Turn on Show timer to see how long a puzzle takes. It starts with your first move, pauses while the page is in the background, and your choice applies to every puzzle.</p></details>
+      <details><summary>What is today’s puzzle?</summary><p>A new puzzle for each grid size every day. Everyone gets the same one, and it changes at midnight on your device.</p></details>
+      <details><summary>Will I lose my progress if I close the page?</summary><p>No. Your current puzzle and time are saved in this browser, so you can pick up where you left off. Clearing your browser’s site data removes them.</p></details>
+    </UsefulDetails>
+  </div>
+</section>
+
+<script src="../scripts/binary-puzzle.js"></script>

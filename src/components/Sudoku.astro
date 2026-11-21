@@ -1,0 +1,96 @@
+---
+import UsefulDetails from "./UsefulDetails.astro";
+import HowToUse from "./HowToUse.astro";
+import { DIFFICULTIES } from "../scripts/sudoku-core.js";
+import "../styles/puzzles.css";
+
+const cells = Array.from({ length: 81 }, (_, index) => ({ index, row: Math.floor(index / 9), col: index % 9 }));
+---
+
+<section class="pz-page">
+  <div class="container pz-container">
+    <header class="pz-intro">
+      <p class="eyebrow">Puzzles</p>
+      <h1>Sudoku</h1>
+      <p>Fill the grid so every row, column, and box holds the numbers 1 to 9 once.</p>
+    </header>
+
+    <div class="pz-tool" data-sudoku>
+      <div class="pz-toolbar">
+        <div class="pz-levels" role="group" aria-label="Difficulty">
+          {Object.entries(DIFFICULTIES).map(([key, level]) => (
+            <button type="button" data-level={key} aria-pressed={key === "medium" ? "true" : "false"}>{level.label}</button>
+          ))}
+        </div>
+        <div class="pz-toolbar-actions">
+          <button class="pz-primary" type="button" data-new>New puzzle</button>
+          <button class="pz-secondary" type="button" data-daily>Today’s puzzle</button>
+        </div>
+        <p class="pz-clock" data-clock-wrap hidden><span>Time</span> <strong data-clock aria-label="Time on this puzzle">0:00</strong></p>
+      </div>
+
+      <div class="pz-play">
+        <div class="pz-board-wrap">
+          <p class="pz-label" data-label>Preparing a puzzle…</p>
+          <div class="sd-board" role="group" aria-label="Sudoku board" aria-describedby="sudoku-keys" data-board>
+            {cells.map((cell) => (
+              <button class="pz-cell" type="button" data-cell={cell.index} data-row={cell.row} data-col={cell.col} tabindex={cell.index === 0 ? "0" : "-1"} aria-label={`Row ${cell.row + 1}, column ${cell.col + 1}, empty`}></button>
+            ))}
+          </div>
+        </div>
+
+        <div class="pz-side">
+          <div class="sd-pad" role="group" aria-label="Numbers">
+            {Array.from({ length: 9 }, (_, index) => (
+              <button type="button" data-number={index + 1} aria-label={`Enter ${index + 1}`}><strong>{index + 1}</strong><span data-left={index + 1}>9<span class="sd-left-word"> left</span></span></button>
+            ))}
+          </div>
+          <div class="pz-side-row">
+            <button class="pz-secondary" type="button" data-notes aria-pressed="false">Notes</button>
+            <button class="pz-secondary" type="button" data-erase>Erase</button>
+            <button class="pz-secondary" type="button" data-undo disabled>Undo</button>
+          </div>
+          <label class="pz-toggle"><input type="checkbox" data-mistakes /> Highlight mistakes</label>
+          <label class="pz-toggle"><input type="checkbox" data-show-timer /> Show timer <span class="pz-toggle-note">starts on your first move</span></label>
+          <button class="pz-secondary" type="button" data-restart>Start this puzzle over</button>
+          <p class="pz-keys" id="sudoku-keys">Use the arrow keys to move, <kbd>1</kbd> to <kbd>9</kbd> to enter a number, <kbd>N</kbd> for notes, and <kbd>Backspace</kbd> to erase.</p>
+        </div>
+      </div>
+
+      <p class="pz-status" data-status role="status" aria-live="polite"></p>
+      <div class="pz-solved" data-solved hidden>
+        <div>
+          <h2>Puzzle solved</h2>
+          <p data-solved-detail></p>
+        </div>
+        <button class="pz-primary" type="button" data-new>Play another</button>
+      </div>
+      <noscript><p>Enable JavaScript to play Sudoku.</p></noscript>
+    </div>
+
+    <HowToUse steps={[
+      {
+        title: "Pick a level",
+        description: "Choose Easy, Medium, or Hard, then start a new puzzle or play today’s puzzle.",
+      },
+      {
+        title: "Fill the empty cells",
+        description: "Select a cell and enter a number. Each row, column, and 3 × 3 box needs 1 to 9 exactly once.",
+      },
+      {
+        title: "Use notes when unsure",
+        description: "Turn on Notes to jot down possible numbers. They clear themselves as you place answers nearby.",
+      },
+    ]} />
+    <UsefulDetails>
+      <details><summary>Can every puzzle be solved without guessing?</summary><p>Every puzzle has exactly one solution. Easy and Medium puzzles can be solved by spotting the one number that fits a cell, or the one cell where a number fits. Hard puzzles need a few more advanced techniques, such as pairs of candidates.</p></details>
+      <details><summary>What is today’s puzzle?</summary><p>A new puzzle for each level every day. Everyone gets the same one, so you can compare times with friends. It changes at midnight on your device.</p></details>
+      <details><summary>Will I lose my progress if I close the page?</summary><p>No. Your current puzzle, notes, and time are saved in this browser, so you can pick up where you left off. Clearing your browser’s site data removes them.</p></details>
+      <details><summary>How do notes work?</summary><p>With Notes on, numbers you enter appear as small pencil marks instead of answers. Placing an answer removes that number from the notes in the same row, column, and box.</p></details>
+      <details><summary>Is there a timer?</summary><p>Only if you want one. Turn on Show timer to see how long a puzzle takes. It starts with your first move, pauses while the page is in the background, and your choice applies to every puzzle.</p></details>
+      <details><summary>What does Highlight mistakes do?</summary><p>It marks every number that does not match the solution, so you can correct it. Numbers that repeat in a row, column, or box are always marked, even with this option off.</p></details>
+    </UsefulDetails>
+  </div>
+</section>
+
+<script src="../scripts/sudoku.js"></script>

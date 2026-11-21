@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/light-up-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Light Up — Place Bulbs to Light the Grid" description="Play Light Up, also called Akari, in 7 × 7, 10 × 10, and 12 × 12 grids. Place bulbs so every white cell is lit, no bulb shines on another, and numbered cells touch the right count.">
+  <PuzzlePage
+    id="light-up"
+    title="Light Up"
+    intro="Place bulbs so every white cell is lit, without any bulb shining on another."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Light Up board"
+    boardClass="pz-grid lu-board"
+    keysId="light-up-keys"
+    steps={[
+      { title: "Place a bulb", description: "Select a white cell to place a bulb. It lights its row and column until a black cell blocks it." },
+      { title: "Mark where bulbs cannot go", description: "Select the cell again to leave a dot instead, and once more to clear it." },
+      { title: "Light every cell", description: "Every white cell must be lit, bulbs never light each other, and numbers count the bulbs touching that black cell." },
+    ]}
+  >
+    <ol slot="side" class="pz-rules" aria-label="Rules">
+      <li>Every white cell is lit by at least one bulb.</li>
+      <li>A bulb lights its row and column until a black cell, and no bulb may light another.</li>
+      <li>A number shows how many bulbs touch that black cell, above, below, left, and right.</li>
+    </ol>
+    <Fragment slot="keys">Select a cell to cycle through bulb, dot, and empty. With the keyboard, use the arrow keys, <kbd>B</kbd> for a bulb, <kbd>D</kbd> for a dot, and <kbd>Backspace</kbd> to clear.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Where do I start?</summary><p>A 4 has bulbs on all four sides, and a 0 has none, so dot the cells beside it. A 3 against the edge of the grid also tells you exactly where its bulbs go.</p></details>
+      <details><summary>Is this the same as Akari?</summary><p>Yes. Light Up is also known as Akari. The rules are the same.</p></details>
+      <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one way to place the bulbs.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/light-up.js"></script>

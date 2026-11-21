@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/mines-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Mines — Logic Puzzle with No Guessing" description="Play Mines on small, medium, and large boards that can always be cleared by logic, never by guessing. Reveal every safe cell using the numbers, and flag the mines.">
+  <PuzzlePage
+    id="mines"
+    title="Mines"
+    intro="Reveal every safe cell using the numbers. Every board can be cleared without guessing."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Board size"
+    boardLabel="Mines board"
+    boardClass="mn-board"
+    keysId="mines-keys"
+    mistakes={false}
+    steps={[
+      { title: "Start from the open area", description: "Each board begins with a safe area already revealed. The numbers count mines in the eight surrounding cells." },
+      { title: "Flag and reveal", description: "Flag cells that must hide mines, and reveal the ones that must be safe. Use Flag mode on a touch screen, or right-click." },
+      { title: "Clear the board", description: "Reveal every cell without a mine to win. If you hit a mine, Undo takes the move back." },
+    ]}
+  >
+    <div slot="side" class="pz-levels ng-modes" role="group" aria-label="What selecting a cell does">
+      <button type="button" data-mode="reveal" aria-pressed="true">Reveal</button>
+      <button type="button" data-mode="flag" aria-pressed="false">Flag</button>
+    </div>
+    <Fragment slot="keys">Right-click or press and hold to flag. Select a number whose mines are all flagged to reveal its other neighbors. With the keyboard, use the arrow keys, <kbd>Space</kbd> to reveal, and <kbd>F</kbd> to flag.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Will I ever have to guess?</summary><p>No. Every board is checked so that the numbers always tell you a safe next move, starting from the open area.</p></details>
+      <details><summary>What does a number mean?</summary><p>It counts the mines in the eight cells around it, including the diagonals. A cell with no number has no mines next to it.</p></details>
+      <details><summary>Where do I start?</summary><p>Look for a 1 touching only one hidden cell: that cell is a mine. Once a number has all its mines flagged, every other hidden cell around it is safe.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/mines.js"></script>

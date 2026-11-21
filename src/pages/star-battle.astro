@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/star-battle-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Star Battle — Place One Star per Row, Column & Region" description="Play Star Battle logic puzzles in 6 × 6, 8 × 8, and 10 × 10 grids. Place one star in every row, column, and colored region without stars touching.">
+  <PuzzlePage
+    id="star-battle"
+    title="Star Battle"
+    intro="Place one star in every row, column, and colored region, with no two stars touching."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Star Battle board"
+    boardClass="pz-grid sb-board"
+    keysId="star-battle-keys"
+    steps={[
+      { title: "Choose a grid", description: "Start with 6 × 6 to learn the rules, then move up to 8 × 8 and 10 × 10." },
+      { title: "Rule out cells", description: "Select a cell once to mark it with ×, where a star cannot go. Select it again to place a star." },
+      { title: "Place every star", description: "Finish with exactly one star in each row, column, and region, none touching, even diagonally." },
+    ]}
+  >
+    <ol slot="side" class="pz-rules" aria-label="Rules">
+      <li>Each row and each column has exactly one star.</li>
+      <li>Each colored region has exactly one star.</li>
+      <li>Stars never touch, not even at a corner.</li>
+    </ol>
+    <Fragment slot="keys">Select a cell to cycle through ×, star, and empty. With the keyboard, use the arrow keys, <kbd>S</kbd> for a star, <kbd>X</kbd> to rule out, and <kbd>Backspace</kbd> to clear.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Where do I start?</summary><p>Look for a small region, or one that sits in a single row or column: its star must go there, so you can mark × across the rest of that row or column. Around any star, mark the eight touching cells with ×.</p></details>
+      <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one solution, so careful reasoning always gets you there.</p></details>
+      <details><summary>Is this the same as the Queens puzzle?</summary><p>It follows the same rules as the popular queens-style puzzles: one per row, column, and region, never touching. Star Battle is the classic name for this kind of puzzle.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/star-battle.js"></script>

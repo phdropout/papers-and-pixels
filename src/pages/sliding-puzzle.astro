@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/sliding-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Sliding Puzzle — Put the Numbered Tiles in Order" description="Play the classic sliding tile puzzle in 3 × 3, 4 × 4, and 5 × 5 grids. Slide tiles into the gap to put the numbers in order, with a move counter and undo.">
+  <PuzzlePage
+    id="sliding"
+    title="Sliding Puzzle"
+    intro="Slide the tiles into the gap until every number is back in order."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Grid size"
+    boardLabel="Sliding puzzle board"
+    boardClass="sl-board"
+    keysId="sliding-keys"
+    mistakes={false}
+    steps={[
+      { title: "Choose a grid", description: "Start with 3 × 3, then try 4 × 4, the classic size, or 5 × 5 for a longer game." },
+      { title: "Slide tiles into the gap", description: "Select a tile in the same row or column as the gap to slide it, and any tiles between, into the gap." },
+      { title: "Put the numbers in order", description: "Finish with 1 in the top-left corner, counting across each row, and the gap at the end." },
+    ]}
+  >
+    <p slot="side" class="pz-rules">Tiles already in their final place are shown in a lighter shade.</p>
+    <Fragment slot="keys">The arrow keys slide the tile next to the gap in that direction.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Can every puzzle be solved?</summary><p>Yes. Each puzzle is shuffled by making real moves from the finished order, so it can always be put back.</p></details>
+      <details><summary>What is a good way to solve it?</summary><p>Finish the top row first, then the left column, so the puzzle becomes a smaller one. Repeat until only the last few tiles are left, then circle them into place.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/sliding.js"></script>
