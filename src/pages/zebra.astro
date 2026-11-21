@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/zebra-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Zebra Puzzle — Logic Puzzles with a Scratchpad" description="Play Zebra puzzles, also called Einstein puzzles, with 3, 4, or 5 houses. Use the clues to work out who lives where, with a grid for ruling out options and a scratchpad canvas for linking facts.">
+  <PuzzlePage
+    id="zebra"
+    title="Zebra Puzzle"
+    intro="Use the clues to work out who lives in each house, what they own, and what they like."
+    levels={levels}
+    defaultLevel="medium"
+    levelsLabel="Number of houses"
+    boardLabel="Answer grid"
+    boardClass="zb-board"
+    keysId="zebra-keys"
+    steps={[
+      { title: "Read a clue", description: "Each clue links two things, like a name and a pet, or says where something sits in the row of houses." },
+      { title: "Rule out and place", description: "Select a value in the grid to cross it out of that house. Switch to Place, or press and hold, to put it there for sure." },
+      { title: "Think it through on the scratchpad", description: "Collect facts that belong together in a node, link nodes with next to or left of, and place a whole node into a house once you know where it goes." },
+    ]}
+  >
+    <Fragment slot="side">
+      <div class="pz-levels ng-modes" role="group" aria-label="What selecting a value does">
+        <button type="button" data-mode="out" aria-pressed="true">Rule out</button>
+        <button type="button" data-mode="place" aria-pressed="false">Place</button>
+      </div>
+      <div class="zb-clue-wrap">
+        <h2 class="zb-side-title">Clues</h2>
+        <p class="zb-side-note">Select a clue to tick it off.</p>
+        <ol class="zb-clues" data-clues></ol>
+      </div>
+    </Fragment>
+
+    <section slot="below" class="zs" data-scratch aria-labelledby="zebra-scratch-title">
+      <div class="zs-head">
+        <div>
+          <h2 id="zebra-scratch-title">Scratchpad</h2>
+          <p>Group facts that belong to the same house in a node, then drag nodes around and link them.</p>
+        </div>
+        <div class="zs-actions">
+          <button class="pz-primary" type="button" data-scratch-add>New node</button>
+          <button class="pz-secondary" type="button" data-scratch-clear>Clear</button>
+        </div>
+      </div>
+      <div class="zs-canvas" data-scratch-canvas>
+        <svg class="zs-links" data-scratch-links aria-hidden="true" focusable="false"></svg>
+        <div class="zs-layer" data-scratch-nodes></div>
+        <p class="zs-empty" data-scratch-empty>Add a node to start. For “Ben drinks tea”, put Ben and Tea in the same node.</p>
+      </div>
+      <div class="zs-panel" data-scratch-panel hidden></div>
+      <p class="zs-note" data-scratch-note role="status" aria-live="polite"></p>
+    </section>
+
+    <Fragment slot="keys">Press and hold, or right-click, to place a value. With the keyboard, use the arrow keys, <kbd>Space</kbd> to rule out, and <kbd>Enter</kbd> to place. On the scratchpad, select a node to edit it and use the arrow keys to move it.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Where do I start?</summary><p>Look for clues that say where something is, like the first house or one of the end houses. Then follow clues that share a value with what you already know.</p></details>
+      <details><summary>What is the scratchpad for?</summary><p>For facts you know but cannot place yet. If Ben drinks tea and the tea drinker lives next to the red house, make a node for Ben and Tea, another for Red, and link them with next to. A node holds one value from each category, and each value fits in only one node. The scratchpad never checks your nodes against the answer.</p></details>
+      <details><summary>Is this the same as the Einstein puzzle?</summary><p>Yes. Zebra puzzles are also known as Einstein puzzles or Einstein’s riddle. Every puzzle here is new, with its own names and clues.</p></details>
+      <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle has exactly one answer, and you can reach it by reasoning from the clues, without guessing.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/zebra.js"></script>

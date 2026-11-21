@@ -70,6 +70,7 @@ const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boar
         </div>
         <button class="pz-primary" type="button" data-new>Play another</button>
       </div>
+      <slot name="below" />
       <noscript><p>Enable JavaScript to play {title}.</p></noscript>
     </div>
 

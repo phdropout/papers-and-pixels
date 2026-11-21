@@ -11,7 +11,8 @@
 //   reset(state)         -> clears the player's work for Start over
 //   isSolved(state)      -> true when finished
 //   onClick(event, ctx), onKey(event, ctx) -> input on the board
-// Optional: isLost(state), lostText, solvedText(state), labelText(state), onMount.
+// Optional: isLost(state), lostText, solvedText(state), labelText(state),
+// onContextMenu(event, ctx), onControl(button, ctx) for other buttons in the page.
 import {
   createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, todayKey,
 } from "./puzzle-common.js";
@@ -36,6 +37,8 @@ export function runPuzzle(root, game) {
     get showMistakes() { return Boolean(el.mistakes?.checked); },
     selected: 0,
     commit, announce, render, undo,
+    // Saves side work that is not part of undo, such as notes beside the board.
+    save: () => persist(),
   };
 
   // ---- Lifecycle ----------------------------------------------------------

@@ -272,15 +272,6 @@
   background: var(--site-tint);
 }
 
-.game-grid > .is-featured {
-  grid-column: span 2;
-}
-
-/* The featured card is twice as wide, so its picture keeps the same height. */
-.is-featured .game-pic {
-  aspect-ratio: 8 / 3;
-}
-
 /* The drawing fills the picture box and stays centered at any card width. */
 .game-pic .game-art {
   position: absolute;

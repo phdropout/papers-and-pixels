@@ -167,6 +167,18 @@ export const gameArt = {
     return svg(body);
   },
 
+  zebra() {
+    let body = `<path class="ga-thin" d="M4 52H60"/>`;
+    const houses = [[6, "ga-bg"], [24, "ga-hi"], [42, "ga-bg"]];
+    houses.forEach(([x, cls], i) => {
+      body += `<path class="${cls} ga-tile" d="M${x} 52V30L${x + 8} 21L${x + 16} 30V52Z"/>`;
+      body += `<rect class="ga-ink" x="${x + 5.5}" y="42" width="5" height="10" rx="1"/>`;
+      body += text(x + 8, 34.5, String(i + 1), `ga-text${cls === "ga-hi" ? " ga-on-hi" : ""}`, 7.5);
+    });
+    body += `<path class="ga-line" d="M14 13C22 7 30 7 32 13M32 13C34 7 42 7 50 13" stroke-dasharray="2 2.5"/>`;
+    return svg(body);
+  },
+
   "flip-grid"() {
     const lit = new Set([1, 4, 5, 6, 9, 15]);
     let body = "";
