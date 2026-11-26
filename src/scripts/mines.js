@@ -96,7 +96,7 @@ if (root) {
       const total = state.mines.reduce((sum, value) => sum + value, 0);
       return `${LEVELS[state.level].label}${state.daily ? ", today’s board" : ""}, ${Math.max(0, total - flags)} mines left to flag`;
     },
-    solvedText: (state, time) => `${LEVELS[state.level].label}${state.daily ? ", today’s board," : ""} cleared${time}.`,
+    solvedText: (state, time) => [`${LEVELS[state.level].label} board cleared`, state.daily && "Today’s board", time && `Time ${time}`].filter(Boolean).join(" · "),
     snapshot: (state) => ({ revealed: [...state.revealed], flagged: [...state.flagged], lost: state.lost, exploded: state.exploded }),
     restore: (state, snapshot) => Object.assign(state, snapshot),
     reset: (state) => Object.assign(state, { revealed: [...state.opening], flagged: state.flagged.map(() => 0), lost: false, exploded: -1 }),

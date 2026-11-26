@@ -68,6 +68,32 @@ export function saveProgress(key, value) {
   }
 }
 
+// Switching levels keeps the puzzle you leave, one per level, under "<key>-levels",
+// so coming back to a level picks up where you were.
+const shelfKey = (key) => `${key}-levels`;
+
+export function shelvePuzzle(key, levelKey, state) {
+  if (!state) return;
+  const shelf = loadSaved(shelfKey(key)) || {};
+  shelf[levelKey] = state;
+  saveProgress(shelfKey(key), shelf);
+}
+
+// Takes a level's shelved puzzle off the shelf. Returns null when there is none.
+export function takeShelved(key, levelKey) {
+  const shelf = loadSaved(shelfKey(key)) || {};
+  const state = shelf[levelKey] || null;
+  if (state) {
+    delete shelf[levelKey];
+    saveProgress(shelfKey(key), shelf);
+  }
+  return state && typeof state === "object" ? state : null;
+}
+
+export function shelvedPuzzles(key) {
+  return Object.values(loadSaved(shelfKey(key)) || {}).filter((state) => state && typeof state === "object");
+}
+
 // A capped undo history of plain snapshots.
 export function createHistory(limit = 300) {
   const stack = [];

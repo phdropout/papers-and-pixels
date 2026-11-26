@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRng } from "../src/scripts/puzzle-common.js";
 import {
-  LEVELS, cellIndex, clueText, countSolutions, generatePuzzle, initialDomains, isSettled, isSolved, mistakes, openValues, propagate,
+  LEVELS, cellIndex, clueState, clueText, countSolutions, generatePuzzle, initialDomains, isComplete, isSettled, propagate,
 } from "../src/scripts/zebra-core.js";
 import { addLink, emptyScratch, nodeHolding, removeNode, toggleValue } from "../src/scripts/zebra-scratch.js";
 
@@ -68,30 +68,52 @@ test("daily puzzles match for everyone", () => {
   assert.deepEqual(a, b);
 });
 
-test("the grid settles cells, finds the answer, and spots mistakes", () => {
+test("the grid is complete only when every cell holds the right value", () => {
   const puzzle = generatePuzzle("small", createRng("zebra-grid"));
   const n = puzzle.houses, size = n * puzzle.categories.length;
-  const ruledOut = new Array(size).fill(0);
-  const placed = new Array(size).fill(-1);
-  assert.deepEqual(openValues(n, 0, 0, ruledOut, placed), [0, 1, 2]);
-
-  // Placing a value takes it out of the other houses in that row.
-  placed[cellIndex(n, 0, 0)] = 2;
-  assert.deepEqual(openValues(n, 0, 1, ruledOut, placed), [0, 1]);
-  ruledOut[cellIndex(n, 0, 1)] = 1 << 0;
-  assert.deepEqual(openValues(n, 0, 1, ruledOut, placed), [1]);
-
-  // Placing the whole solution solves it.
   const answer = new Array(size).fill(-1);
   puzzle.solution.forEach((row, cat) => row.forEach((value, house) => { answer[cellIndex(n, cat, house)] = value; }));
-  assert.ok(isSolved(puzzle, new Array(size).fill(0), answer));
-  assert.equal(mistakes(puzzle, new Array(size).fill(0), answer).size, 0);
+  assert.ok(isComplete(puzzle, answer));
+  const missing = [...answer];
+  missing[0] = -1;
+  assert.ok(!isComplete(puzzle, missing));
+});
 
-  // Ruling out the right value is a mistake.
-  const wrong = new Array(size).fill(0);
-  wrong[cellIndex(n, 1, 2)] = 1 << puzzle.solution[1][2];
-  assert.ok(mistakes(puzzle, wrong, new Array(size).fill(-1)).has(cellIndex(n, 1, 2)));
-  assert.ok(!isSolved(puzzle, new Array(size).fill(0), new Array(size).fill(-1)));
+test("clues settle, stay open, or break as the grid fills in", () => {
+  // Three houses, two categories: names (0) and colors (1).
+  const puzzle = { houses: 3, categories: [{ key: "name", values: [0, 1, 2] }, { key: "color", values: [0, 1, 2] }] };
+  const grid = (names, colors) => [...names, ...colors];
+  const empty = grid([-1, -1, -1], [-1, -1, -1]);
+  const same = { type: "same", a: [0, 0], b: [1, 2] };
+  assert.equal(clueState(same, puzzle, empty), "open");
+  assert.equal(clueState(same, puzzle, grid([0, -1, -1], [2, -1, -1])), "done");
+  assert.equal(clueState(same, puzzle, grid([0, -1, -1], [-1, 2, -1])), "broken");
+  assert.equal(clueState(same, puzzle, grid([0, -1, -1], [1, -1, -1])), "broken", "another color already fills that house");
+  assert.equal(clueState(same, puzzle, grid([0, -1, -1], [-1, -1, -1])), "open");
+
+  const left = { type: "leftOf", a: [0, 1], b: [1, 0] };
+  assert.equal(clueState(left, puzzle, grid([-1, 1, -1], [-1, -1, 0])), "done");
+  assert.equal(clueState(left, puzzle, grid([-1, -1, 1], [-1, -1, -1])), "broken", "nothing is right of the last house");
+  assert.equal(clueState(left, puzzle, grid([1, -1, -1], [-1, -1, 0])), "broken");
+
+  const at = { type: "at", a: [1, 1], p: 0 };
+  assert.equal(clueState(at, puzzle, grid([-1, -1, -1], [1, -1, -1])), "done");
+  assert.equal(clueState(at, puzzle, grid([-1, -1, -1], [2, -1, -1])), "broken");
+  assert.equal(clueState({ type: "end", a: [0, 2] }, puzzle, grid([-1, 2, -1], [-1, -1, -1])), "broken");
+  assert.equal(clueState({ type: "nextTo", a: [0, 0], b: [0, 2] }, puzzle, grid([0, 2, -1], [-1, -1, -1])), "done");
+  assert.equal(clueState({ type: "notSame", a: [0, 0], b: [1, 0] }, puzzle, grid([0, -1, -1], [0, -1, -1])), "broken");
+  assert.equal(clueState({ type: "before", a: [0, 0], b: [0, 1] }, puzzle, grid([0, -1, 1], [-1, -1, -1])), "done");
+  assert.equal(clueState({ type: "before", a: [0, 0], b: [0, 1] }, puzzle, grid([1, -1, 0], [-1, -1, -1])), "broken");
+});
+
+test("the real solution settles every clue", () => {
+  for (const level of Object.keys(LEVELS)) {
+    const puzzle = generatePuzzle(level, createRng(`zebra-settle-${level}`));
+    const n = puzzle.houses, size = n * puzzle.categories.length;
+    const answer = new Array(size).fill(-1);
+    puzzle.solution.forEach((row, cat) => row.forEach((value, house) => { answer[cellIndex(n, cat, house)] = value; }));
+    for (const clue of puzzle.clues) assert.equal(clueState(clue, puzzle, answer), "done", JSON.stringify(clue));
+  }
 });
 
 test("scratchpad nodes hold one value per category, and each value once", () => {

@@ -1,4 +1,5 @@
 ---
+import SolvedDialog from "./SolvedDialog.astro";
 import UsefulDetails from "./UsefulDetails.astro";
 import HowToUse from "./HowToUse.astro";
 import { SIZES } from "../scripts/binary-core.js";
@@ -54,13 +55,7 @@ import "../styles/puzzles.css";
       </div>
 
       <p class="pz-status" data-status role="status" aria-live="polite"></p>
-      <div class="pz-solved" data-solved hidden>
-        <div>
-          <h2>Puzzle solved</h2>
-          <p data-solved-detail></p>
-        </div>
-        <button class="pz-primary" type="button" data-new>Play another</button>
-      </div>
+      <SolvedDialog id="binary" />
       <noscript><p>Enable JavaScript to play the Binary Puzzle.</p></noscript>
     </div>
 

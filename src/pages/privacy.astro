@@ -19,7 +19,7 @@ import { SITE_NAME } from "../site.js";
   <section>
     <h2>Browser preferences</h2>
     <p>We use local storage under the key <code>tool-website-theme</code> to remember your choice of light or dark mode. If you have not chosen a theme, the site follows your device preference.</p>
-    <p>Each puzzle game saves your current puzzle, moves, and time (and, for the Zebra puzzle, your scratchpad notes) in local storage under its own key, such as <code>papers-pixels-sudoku-v1</code> or <code>papers-pixels-mines-v1</code>, so you can continue later. Whether you want to see the timer is saved under <code>papers-pixels-puzzle-prefs-v1</code>. This stays in your browser and is not sent to us.</p>
+    <p>Each puzzle game saves your current puzzle, moves, and time (and, for the Zebra puzzle, your scratchpad notes) in local storage under its own key, such as <code>papers-pixels-sudoku-v1</code> or <code>papers-pixels-mines-v1</code>, so you can continue later. When you switch levels, the puzzle you leave is kept under the same key followed by <code>-levels</code>, so you can return to it. Whether you want to see the timer is saved under <code>papers-pixels-puzzle-prefs-v1</code>. Where you left the Zebra scratchpad window, and its size, are saved under <code>papers-pixels-zebra-pad-v1</code>. This stays in your browser and is not sent to us.</p>
     <p>We also store your analytics choice in local storage under <code>papers-and-pixels-analytics-v1</code> for up to 180 days. You can remove saved preferences by clearing this site's browser storage.</p>
   </section>
   <section>

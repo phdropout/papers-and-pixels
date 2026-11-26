@@ -52,7 +52,7 @@ if (root) {
       root.querySelector("[data-lit-count]").textContent = `${left} ${left === 1 ? "tile" : "tiles"} still lit`;
     },
     labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
-    solvedText: (state, time) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle," : ""} cleared in ${state.moves} moves${time ? `,${time}` : ""}.`,
+    solvedText: (state, time) => [`Cleared in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · "),
     snapshot: (state) => ({ lit: [...state.lit], pressed: [...state.pressed], moves: state.moves }),
     restore: (state, snapshot) => Object.assign(state, snapshot),
     reset: (state) => Object.assign(state, { lit: [...state.start], pressed: [], moves: 0 }),

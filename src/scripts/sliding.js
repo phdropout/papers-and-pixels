@@ -57,7 +57,7 @@ if (root) {
       });
     },
     labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
-    solvedText: (state, time) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle," : ""} solved in ${state.moves} moves${time ? `,${time}` : ""}.`,
+    solvedText: (state, time) => [`Solved in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · "),
     snapshot: (state) => ({ tiles: [...state.tiles], moves: state.moves }),
     restore: (state, snapshot) => { state.tiles = snapshot.tiles; state.moves = snapshot.moves; },
     reset: (state) => { state.tiles = [...state.start]; state.moves = 0; },

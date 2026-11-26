@@ -218,42 +218,56 @@ export function clueText(clue, categories, n) {
 }
 
 // ---- Checking the player's grid -----------------------------------------------
-// The grid has one cell per category and house. `ruledOut[cell]` is a bit mask
-// of values the player crossed out, and `placed[cell]` is the value they placed
-// there, or -1.
+// The grid has one cell per category and house. `placed[cell]` is the value the
+// player chose there, or -1.
 
 export const cellIndex = (n, cat, house) => cat * n + house;
 
-// Values still possible in a cell: not crossed out, and not placed elsewhere in the row.
-export function openValues(n, cat, house, ruledOut, placed) {
-  const here = placed[cellIndex(n, cat, house)];
-  if (here >= 0) return [here];
-  const taken = new Set();
-  for (let other = 0; other < n; other++) if (other !== house && placed[cellIndex(n, cat, other)] >= 0) taken.add(placed[cellIndex(n, cat, other)]);
-  const open = [];
-  for (let value = 0; value < n; value++) if (!(ruledOut[cellIndex(n, cat, house)] & (1 << value)) && !taken.has(value)) open.push(value);
-  return open;
+// Whether a clue is already settled by the player's answers ("done"), cannot
+// hold with them ("broken"), or still needs more answers ("open"). This only
+// compares the clue with the grid, never with the solution.
+export function clueState(clue, puzzle, placed) {
+  const n = puzzle.houses;
+  const where = ([cat, value]) => {
+    for (let house = 0; house < n; house++) if (placed[cellIndex(n, cat, house)] === value) return house;
+    return -1;
+  };
+  const holds = (cat, house, value) => {
+    const here = placed[cellIndex(n, cat, house)];
+    return here < 0 || here === value;
+  };
+  const a = where(clue.a);
+  const b = clue.b ? where(clue.b) : -1;
+  const verdict = (ok) => (ok ? "done" : "broken");
+  switch (clue.type) {
+    case "same":
+      if (a >= 0 && b >= 0) return verdict(a === b);
+      if (a >= 0 && !holds(clue.b[0], a, clue.b[1])) return "broken";
+      if (b >= 0 && !holds(clue.a[0], b, clue.a[1])) return "broken";
+      return "open";
+    case "notSame":
+      return a >= 0 && b >= 0 ? verdict(a !== b) : "open";
+    case "leftOf":
+      if (a >= 0 && b >= 0) return verdict(b === a + 1);
+      return a === n - 1 || b === 0 ? "broken" : "open";
+    case "nextTo":
+      return a >= 0 && b >= 0 ? verdict(Math.abs(a - b) === 1) : "open";
+    case "before":
+      if (a >= 0 && b >= 0) return verdict(a < b);
+      return a === n - 1 || b === 0 ? "broken" : "open";
+    case "at":
+      if (a >= 0) return verdict(a === clue.p);
+      return holds(clue.a[0], clue.p, clue.a[1]) ? "open" : "broken";
+    case "notAt":
+      return a >= 0 ? verdict(a !== clue.p) : "open";
+    case "end":
+      return a >= 0 ? verdict(a === 0 || a === n - 1) : "open";
+  }
+  return "open";
 }
 
-// The value a cell settles on, or -1 while it is still open.
-export function cellValue(n, cat, house, ruledOut, placed) {
-  const open = openValues(n, cat, house, ruledOut, placed);
-  return open.length === 1 ? open[0] : -1;
-}
-
-export function isSolved(puzzle, ruledOut, placed) {
-  const { houses: n, categories, solution } = puzzle;
-  return categories.every((_, cat) => solution[cat].every((value, house) => cellValue(n, cat, house, ruledOut, placed) === value));
-}
-
-// Cells where the player has excluded the right value or placed a wrong one.
-export function mistakes(puzzle, ruledOut, placed) {
-  const { houses: n, categories, solution } = puzzle;
-  const wrong = new Set();
-  categories.forEach((_, cat) => {
-    for (let house = 0; house < n; house++) {
-      if (!openValues(n, cat, house, ruledOut, placed).includes(solution[cat][house])) wrong.add(cellIndex(n, cat, house));
-    }
-  });
-  return wrong;
+// True when every cell holds the right value.
+export function isComplete(puzzle, placed) {
+  const n = puzzle.houses;
+  return puzzle.solution.every((row, cat) => row.every((value, house) => placed[cellIndex(n, cat, house)] === value));
 }

@@ -14,8 +14,9 @@
 // Optional: isLost(state), lostText, solvedText(state), labelText(state),
 // onContextMenu(event, ctx), onControl(button, ctx) for other buttons in the page.
 import {
-  createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, todayKey,
+  createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, shelvePuzzle, takeShelved, todayKey,
 } from "./puzzle-common.js";
+import { bindSolvedDialog } from "./puzzle-dialog.js";
 
 export function runPuzzle(root, game) {
   const find = (name) => root.querySelector(`[data-${name}]`);
@@ -26,6 +27,7 @@ export function runPuzzle(root, game) {
     undo: find("undo"), mistakes: find("mistakes"), showTimer: find("show-timer"),
   };
   const history = createHistory();
+  const dialog = bindSolvedDialog(el.solved);
   const preferences = loadPreferences();
   const ticker = createTicker(tick);
   let state = null;
@@ -71,21 +73,57 @@ export function runPuzzle(root, game) {
     render();
   }
 
-  function restore() {
-    const saved = loadSaved(game.storageKey);
+  function restore(saved = loadSaved(game.storageKey)) {
     if (!saved || !game.levels[saved.level]) return false;
     try {
       if (!game.isValidSave(saved)) return false;
     } catch {
       return false;
     }
+    preparing++; // A puzzle still being built for another level is no longer wanted.
+    el.board.removeAttribute("aria-busy");
     state = { ...saved, elapsed: Number(saved.elapsed) || 0, solved: Boolean(saved.solved) };
+    history.clear();
+    ticker.stop();
     setLevel(state.level);
     ctx.selected = 0;
     game.mount(ctx);
     announce(state.solved ? "Your last puzzle is solved. Start a new one when you are ready." : "Welcome back. Your puzzle is where you left it.");
     render();
     return true;
+  }
+
+  // Picking a level shows it at once: the puzzle you left there, or a new one.
+  function switchLevel(levelKey) {
+    if (!game.levels[levelKey]) return;
+    if (state?.level === levelKey) {
+      preparing++;
+      el.board.removeAttribute("aria-busy");
+      setLevel(levelKey);
+      render();
+      return;
+    }
+    if (state) shelvePuzzle(game.storageKey, state.level, state);
+    setLevel(levelKey);
+    const parked = takeShelved(game.storageKey, levelKey);
+    if (parked && !parked.solved && parked.level === levelKey && restore(parked)) {
+      persist();
+      announce(`Back to your ${game.levels[levelKey].label} puzzle.`);
+    } else {
+      start(levelKey);
+    }
+  }
+
+  // Links from the homepage end in #today: open today's puzzle, picking up
+  // where the player left it if they already started it.
+  function openToday() {
+    const today = todayKey();
+    const saved = loadSaved(game.storageKey);
+    if (saved?.daily === today && restore(saved)) return;
+    if (saved && game.levels[saved.level]) shelvePuzzle(game.storageKey, saved.level, saved);
+    const parked = takeShelved(game.storageKey, game.defaultLevel);
+    if (parked?.daily === today && restore(parked)) return persist();
+    start(game.defaultLevel, true);
   }
 
   function persist() {
@@ -138,6 +176,7 @@ export function runPuzzle(root, game) {
   }
 
   function afterMove(clearStatus = true) {
+    const justSolved = !state.solved && game.isSolved(state);
     if (game.isSolved(state)) {
       state.solved = true;
       ticker.stop();
@@ -151,6 +190,7 @@ export function runPuzzle(root, game) {
     }
     persist();
     render();
+    if (justSolved) dialog.show();
   }
 
   // ---- Rendering ----------------------------------------------------------
@@ -163,15 +203,15 @@ export function runPuzzle(root, game) {
     if (!state) return;
     game.render(ctx);
     const info = game.levels[state.level];
-    el.label.textContent = game.labelText ? game.labelText(state) : `${info.label}${state.daily ? ", today’s puzzle" : ""}`;
+    el.label.textContent = `${game.labelText ? game.labelText(state) : `${info.label}${state.daily ? ", today’s puzzle" : ""}`}${state.solved ? " · Solved" : ""}`;
     el.clock.textContent = formatDuration(state.elapsed);
     el.clockWrap.hidden = !preferences.showTimer;
     el.showTimer.checked = preferences.showTimer;
     el.undo.disabled = !history.size || state.solved;
-    el.solved.hidden = !state.solved;
     if (state.solved) {
-      const time = preferences.showTimer ? ` in ${formatDuration(state.elapsed)}` : "";
-      el.solvedDetail.textContent = game.solvedText ? game.solvedText(state, time) : `${info.label}${state.daily ? ", today’s puzzle," : ""} solved${time}.`;
+      const time = preferences.showTimer ? formatDuration(state.elapsed) : "";
+      const summary = [`${info.label} puzzle`, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · ");
+      el.solvedDetail.textContent = game.solvedText ? game.solvedText(state, time) : summary;
     }
   }
 
@@ -192,8 +232,7 @@ export function runPuzzle(root, game) {
     const button = event.target.closest("button");
     if (!button || !root.contains(button) || el.board.contains(button)) return;
     if (button.matches("[data-level]")) {
-      setLevel(button.dataset.level);
-      announce(`${game.levels[level].label} selected. Choose New puzzle or Today’s puzzle to play it.`);
+      switchLevel(button.dataset.level);
     } else if (button.matches("[data-new]")) {
       start(level);
     } else if (button.matches("[data-daily]")) {
@@ -215,9 +254,8 @@ export function runPuzzle(root, game) {
   });
   window.addEventListener("pagehide", persist);
 
-  // Links from the homepage end in #today: open today's puzzle unless it is already in progress.
-  const wantsToday = location.hash === "#today" && loadSaved(game.storageKey)?.daily !== todayKey();
-  if (wantsToday || !restore()) start(level, wantsToday);
+  if (location.hash === "#today") openToday();
+  else if (!restore()) start(level);
   return ctx;
 }
 

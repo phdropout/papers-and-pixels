@@ -58,6 +58,7 @@ export function createScratchpad(section, { context, colorFor, placeAll }) {
   const layer = section.querySelector("[data-scratch-nodes]");
   const svg = section.querySelector("[data-scratch-links]");
   const empty = section.querySelector("[data-scratch-empty]");
+  const key = section.querySelector("[data-scratch-key]");
   const panel = section.querySelector("[data-scratch-panel]");
   const note = section.querySelector("[data-scratch-note]");
   const clearButton = section.querySelector("[data-scratch-clear]");
@@ -191,11 +192,25 @@ export function createScratchpad(section, { context, colorFor, placeAll }) {
     return [cx + dx * t, cy + dy * t];
   }
 
+  // True when a box on the canvas would sit over any node.
+  function coversNode(x, y, w, h) {
+    const box = canvas.getBoundingClientRect();
+    return [...elements.values()].some((element) => {
+      const r = element.getBoundingClientRect();
+      const left = r.left - box.left - 2, top = r.top - box.top - 2;
+      return x < left + r.width + 4 && x + w > left && y < top + r.height + 4 && y + h > top;
+    });
+  }
+
+  // Lines show the relationship by their style (see the key in the corner).
+  // A label is added only for the selected node's links, and only when the
+  // line is long enough to hold it.
   function renderLinks() {
     const scratch = pad();
     const width = canvas.clientWidth, height = canvas.clientHeight;
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const parts = [`<defs><marker id="zs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="zs-arrowhead"/></marker></defs>`];
+    const labels = [];
     for (const link of scratch.links) {
       const from = nodeById(link.from), to = nodeById(link.to);
       if (!from || !to) continue;
@@ -206,11 +221,22 @@ export function createScratchpad(section, { context, colorFor, placeAll }) {
       const [x2, y2] = edge(to, -dx, -dy);
       const relation = RELATIONS[link.type];
       const mid = [(x1 + x2) / 2, (y1 + y2) / 2];
-      parts.push(`<line class="zs-link zs-link-${link.type}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"${relation.directed ? ' marker-end="url(#zs-arrow)"' : ""}/>`);
-      parts.push(`<text class="zs-link-label" x="${mid[0].toFixed(1)}" y="${(mid[1] - 6).toFixed(1)}">${relation.label}</text>`);
+      const length = Math.hypot(x2 - x1, y2 - y1);
+      const active = selected !== null && (link.from === selected || link.to === selected);
+      parts.push(`<line class="zs-link zs-link-${link.type}${active ? " is-active" : ""}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"${relation.directed ? ' marker-end="url(#zs-arrow)"' : ""}/>`);
+      if (link.type === "apart" && length > 22) {
+        parts.push(`<g class="zs-apart-mark" transform="translate(${mid[0].toFixed(1)} ${mid[1].toFixed(1)})"><circle r="8"/><text y="0.5">≠</text></g>`);
+      }
+      const offset = link.type === "apart" ? 14 : 7;
+      const labelWidth = relation.label.length * 6.2;
+      if (active && length > labelWidth + 24 && !coversNode(mid[0] - labelWidth / 2, mid[1] - offset - 11, labelWidth, 14)) {
+        labels.push(`<text class="zs-link-label" x="${mid[0].toFixed(1)}" y="${(mid[1] - offset).toFixed(1)}">${relation.label}</text>`);
+      }
     }
-    svg.innerHTML = parts.join("");
+    svg.innerHTML = parts.join("") + labels.join("");
+    key.hidden = scratch.links.length === 0;
   }
+
 
   // The panel below the canvas edits the selected node.
   function renderPanel() {
@@ -249,8 +275,8 @@ export function createScratchpad(section, { context, colorFor, placeAll }) {
     const others = scratch.nodes.filter((other) => other.id !== node.id);
     const linkForm = el("div", "zs-link-form");
     if (others.length) {
-      const type = select(Object.entries(RELATIONS).map(([key, relation]) => [key, relation.label]), "zs-link-type", "This node is");
-      const target = select(others.map((other) => [String(other.id), describe(other)]), "zs-link-target", "Other node");
+      const type = dropdown(Object.entries(RELATIONS).map(([key, relation]) => [key, relation.label]), "zs-link-type", "This node is");
+      const target = dropdown(others.map((other) => [String(other.id), describe(other)]), "zs-link-target", "Other node");
       linkForm.append(el("span", "", "This node is"), type, target, button("Add link", { act: "link", key: "link" }, "pz-secondary zs-small"));
     } else {
       linkForm.append(el("span", "zs-muted", "Add another node to link the two."));
@@ -312,7 +338,7 @@ export function createScratchpad(section, { context, colorFor, placeAll }) {
     return node;
   }
 
-  function select(options, name, label) {
+  function dropdown(options, name, label) {
     const node = document.createElement("select");
     node.dataset.key = name;
     node.dataset[name === "zs-link-type" ? "linkType" : "linkTarget"] = "";

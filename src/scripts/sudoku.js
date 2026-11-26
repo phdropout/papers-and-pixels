@@ -1,5 +1,6 @@
 import { CELLS, DIFFICULTIES, PEERS, boxOf, colOf, conflicts, generatePuzzle, isComplete, remainingCounts, rowOf } from "./sudoku-core.js";
-import { createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, todayKey } from "./puzzle-common.js";
+import { createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
+import { bindSolvedDialog } from "./puzzle-dialog.js";
 
 const root = document.querySelector("[data-sudoku]");
 if (root) setUp(root);
@@ -16,6 +17,7 @@ function setUp(root) {
     notes: find("notes"), undo: find("undo"), mistakes: find("mistakes"), clockWrap: find("clock-wrap"), showTimer: find("show-timer"),
   };
   const history = createHistory();
+  const dialog = bindSolvedDialog(el.solved);
   let game = null; // { seed, difficulty, daily, puzzle, solution, entries, notes, elapsed, solved }
   let selected = 0;
   let notesMode = false;
@@ -41,11 +43,12 @@ function setUp(root) {
     render();
   }
 
-  function restore() {
-    const saved = loadSaved(STORAGE_KEY);
+  function restore(saved = loadSaved(STORAGE_KEY)) {
     const valid = saved && DIFFICULTIES[saved.difficulty] && [saved.puzzle, saved.solution, saved.entries, saved.notes].every((list) => Array.isArray(list) && list.length === CELLS);
     if (!valid) return false;
     game = { ...saved, elapsed: Number(saved.elapsed) || 0, solved: Boolean(saved.solved) };
+    history.clear();
+    ticker.stop();
     setLevel(game.difficulty);
     selected = Math.max(0, game.puzzle.findIndex((value) => !value));
     if (game.solved) {
@@ -55,6 +58,31 @@ function setUp(root) {
     }
     render();
     return true;
+  }
+
+  // Picking a level shows it at once: the puzzle you left there, or a new one.
+  function switchLevel(difficulty) {
+    if (!DIFFICULTIES[difficulty] || game?.difficulty === difficulty) return;
+    if (game) shelvePuzzle(STORAGE_KEY, game.difficulty, game);
+    const parked = takeShelved(STORAGE_KEY, difficulty);
+    if (parked && !parked.solved && parked.difficulty === difficulty && restore(parked)) {
+      persist();
+      announce(`Back to your ${DIFFICULTIES[difficulty].label.toLowerCase()} puzzle.`);
+    } else {
+      start(difficulty);
+    }
+  }
+
+  // Links from the homepage end in #today: open today's puzzle, picking up
+  // where the player left it if they already started it.
+  function openToday() {
+    const today = todayKey();
+    const saved = loadSaved(STORAGE_KEY);
+    if (saved?.daily === today && restore(saved)) return;
+    if (saved && DIFFICULTIES[saved.difficulty]) shelvePuzzle(STORAGE_KEY, saved.difficulty, saved);
+    const parked = takeShelved(STORAGE_KEY, "medium");
+    if (parked?.daily === today && restore(parked)) return persist();
+    start("medium", true);
   }
 
   function persist() {
@@ -138,6 +166,7 @@ function setUp(root) {
 
   function afterMove(clearStatus = true) {
     const grid = game.puzzle.map((value, index) => value || game.entries[index]);
+    const justSolved = !game.solved && isComplete(grid, game.solution);
     if (isComplete(grid, game.solution)) {
       game.solved = true;
       ticker.stop();
@@ -148,6 +177,7 @@ function setUp(root) {
     }
     persist();
     render();
+    if (justSolved) dialog.show();
   }
 
   // ---- Rendering ----------------------------------------------------------
@@ -214,12 +244,12 @@ function setUp(root) {
       : `${DIFFICULTIES[game.difficulty].label} puzzle`;
     el.clock.textContent = formatDuration(game.elapsed);
     el.clockWrap.hidden = !preferences.showTimer;
+    if (game.solved) el.label.textContent += " · Solved";
     el.showTimer.checked = preferences.showTimer;
     el.notes.setAttribute("aria-pressed", String(notesMode));
     el.undo.disabled = !history.size || game.solved;
-    el.solved.hidden = !game.solved;
     if (game.solved) {
-      el.solvedDetail.textContent = `${DIFFICULTIES[game.difficulty].label}${game.daily ? ", today’s puzzle," : ""} solved${preferences.showTimer ? ` in ${formatDuration(game.elapsed)}` : ""}.`;
+      el.solvedDetail.textContent = [`${DIFFICULTIES[game.difficulty].label} Sudoku`, game.daily && "Today’s puzzle", preferences.showTimer && `Time ${formatDuration(game.elapsed)}`].filter(Boolean).join(" · ");
     }
   }
 
@@ -283,8 +313,7 @@ function setUp(root) {
       enter(Number(button.dataset.number));
       cellButtons[selected].focus();
     } else if (button.matches("[data-level]")) {
-      setLevel(button.dataset.level);
-      announce(`${DIFFICULTIES[level].label} selected. Choose New puzzle or Today’s puzzle to play it.`);
+      switchLevel(button.dataset.level);
     } else if (button.matches("[data-new]")) {
       start(level);
     } else if (button.matches("[data-daily]")) {
@@ -305,7 +334,6 @@ function setUp(root) {
   el.showTimer.addEventListener("change", () => showTimer(el.showTimer.checked));
   window.addEventListener("pagehide", persist);
 
-  // Links from the homepage end in #today: open today's puzzle unless it is already in progress.
-  const wantsToday = location.hash === "#today" && loadSaved(STORAGE_KEY)?.daily !== todayKey();
-  if (wantsToday || !restore()) start(level, wantsToday);
+  if (location.hash === "#today") openToday();
+  else if (!restore()) start(level);
 }

@@ -1,0 +1,22 @@
+---
+// The message shown when a puzzle is solved, over the blurred page.
+// Pages bind it with bindSolvedDialog() from src/scripts/puzzle-dialog.js.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<dialog class="pz-dialog" data-solved aria-labelledby={`${id}-solved-title`} aria-describedby={`${id}-solved-detail`}>
+  <div class="pz-dialog-body">
+    <span class="pz-dialog-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+    </span>
+    <h2 id={`${id}-solved-title`} data-solved-title>Puzzle solved</h2>
+    <p id={`${id}-solved-detail`} data-solved-detail></p>
+    <div class="pz-dialog-actions">
+      <button class="pz-primary" type="button" data-new>Play another</button>
+      <button class="pz-secondary" type="button" data-solved-close>Close</button>
+    </div>
+  </div>
+</dialog>

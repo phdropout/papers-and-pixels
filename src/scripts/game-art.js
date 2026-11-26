@@ -113,12 +113,15 @@ export const gameArt = {
   },
 
   bridges() {
-    const islands = [[14, 14, "3"], [50, 14, "2"], [14, 50, "2"], [36, 50, "3"], [50, 34, "2"]];
+    // A small, valid layout: bridges run only across or down, and each number
+    // matches its bridges (one double bridge across the top).
+    const islands = [[12, 14, "3"], [52, 14, "3"], [12, 50, "2"], [32, 50, "2"], [52, 50, "2"]];
     let body = `<rect class="ga-bg" x="4" y="4" width="56" height="56" rx="6"/>`;
-    body += `<path class="ga-line" d="M21 12.5H43M21 15.5H43M12.5 21V43M15.5 21V43M21 50H29M50 21V27M43 41L40 45"/>`;
-    for (const [x, y, n] of islands) body += `<circle class="${n === "3" ? "ga-hi-ring" : "ga-ring-solid"}" cx="${x}" cy="${y}" r="7"/>` + text(x, y + 0.5, n, `ga-text${n === "3" ? " ga-on-hi" : ""}`, 9);
+    body += `<path class="ga-line" d="M18 12.4H46M18 15.6H46M12 20V44M52 20V44M18 50H26M38 50H46"/>`;
+    for (const [x, y, n] of islands) body += `<circle class="${n === "3" ? "ga-hi-ring" : "ga-ring-solid"}" cx="${x}" cy="${y}" r="6"/>` + text(x, y + 0.5, n, `ga-text${n === "3" ? " ga-on-hi" : ""}`, 8);
     return svg(body);
   },
+
 
   "light-up"() {
     const g = frame(5);

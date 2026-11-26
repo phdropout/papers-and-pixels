@@ -1,6 +1,7 @@
 ---
 // The shared page for puzzle games run by src/scripts/puzzle-runner.js.
 // Each game page passes its name, levels, and rules, and adds its own script.
+import SolvedDialog from "./SolvedDialog.astro";
 import UsefulDetails from "./UsefulDetails.astro";
 import HowToUse from "./HowToUse.astro";
 import "../styles/puzzles.css";
@@ -48,6 +49,7 @@ const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boar
         <div class="pz-board-wrap">
           <p class="pz-label" data-label>Preparing a puzzle…</p>
           <div class={boardClass} role="group" aria-label={boardLabel} aria-describedby={keysId} data-board></div>
+          <slot name="under" />
         </div>
 
         <div class="pz-side">
@@ -63,13 +65,7 @@ const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boar
       </div>
 
       <p class="pz-status" data-status role="status" aria-live="polite"></p>
-      <div class="pz-solved" data-solved hidden>
-        <div>
-          <h2 data-solved-title>Puzzle solved</h2>
-          <p data-solved-detail></p>
-        </div>
-        <button class="pz-primary" type="button" data-new>Play another</button>
-      </div>
+      <SolvedDialog id={id} />
       <slot name="below" />
       <noscript><p>Enable JavaScript to play {title}.</p></noscript>
     </div>

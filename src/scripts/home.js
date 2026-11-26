@@ -1,6 +1,6 @@
 // Homepage: today's date, today's three games with the player's progress,
 // and the filter chips for the games grid.
-import { createRng, formatDuration, loadPreferences, loadSaved, shuffle, todayKey } from "./puzzle-common.js";
+import { createRng, formatDuration, loadPreferences, loadSaved, shelvedPuzzles, shuffle, todayKey } from "./puzzle-common.js";
 
 // The same three games for everyone on a given day; the set changes at local midnight.
 export function pickToday(ids, key = todayKey(), count = 3) {
@@ -28,7 +28,11 @@ export function initHome(doc) {
     card.style.order = String(Math.max(place, 0));
     card.classList.toggle("is-lead", place === 0);
     if (place < 0) continue;
-    const status = todayStatus(loadSaved(card.dataset.storageKey), todayKey(), showTimer);
+    // Today's puzzle may be the current one, or set aside while the player tried another level.
+    const key = card.dataset.storageKey;
+    const saves = [loadSaved(key), ...shelvedPuzzles(key)];
+    const today = saves.find((save) => save?.daily === todayKey()) || saves[0];
+    const status = todayStatus(today, todayKey(), showTimer);
     const pill = card.querySelector("[data-status]");
     pill.textContent = status.text;
     pill.className = `status-pill is-${status.tone}`;

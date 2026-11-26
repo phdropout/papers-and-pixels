@@ -45,6 +45,35 @@ if (root) {
     ctx.commit((s) => { s.counts[edgeIndex] = (s.counts[edgeIndex] + 1) % 3; });
   };
 
+  // A ring around each island with one segment per bridge it needs. Segments
+  // fill as bridges connect, so the ring shows how many are still to go.
+  const GAP = 6; // Gap between segments, out of a ring length of 100.
+  const dashes = (segments, filled) => {
+    if (segments <= 1) return filled ? "100 0" : "0 100";
+    const piece = 100 / segments;
+    const parts = [];
+    for (let i = 0; i < filled; i++) parts.push((piece - GAP).toFixed(2), String(GAP));
+    parts.push("0", "100");
+    return parts.join(" ");
+  };
+  const ring = () => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "br-ring");
+    svg.setAttribute("viewBox", "0 0 40 40");
+    svg.setAttribute("aria-hidden", "true");
+    for (const name of ["br-ring-track", "br-ring-fill"]) {
+      const circle = document.createElementNS(SVG_NS, "circle");
+      circle.setAttribute("class", name);
+      circle.setAttribute("cx", "20");
+      circle.setAttribute("cy", "20");
+      circle.setAttribute("r", "18");
+      circle.setAttribute("pathLength", "100");
+      circle.setAttribute("stroke-dashoffset", String(-GAP / 2));
+      svg.append(circle);
+    }
+    return svg;
+  };
+
   const focusIsland = (ctx, island) => {
     ctx.selected = island;
     buttons.forEach((button, index) => { button.tabIndex = index === island ? 0 : -1; });
@@ -78,7 +107,14 @@ if (root) {
         button.dataset.island = String(index);
         button.style.gridRow = String(Math.floor(island.cell / n) + 1);
         button.style.gridColumn = String((island.cell % n) + 1);
-        button.textContent = String(island.value);
+        const number = document.createElement("span");
+        number.className = "br-number";
+        number.textContent = String(island.value);
+        button.append(ring(), number);
+        const track = button.querySelector(".br-ring-track");
+        const segments = island.value;
+        const piece = 100 / segments;
+        track.setAttribute("stroke-dasharray", segments <= 1 ? "100 0" : `${(piece - GAP).toFixed(2)} ${GAP}`);
         return button;
       });
       ctx.board.replaceChildren(layer, ...buttons);
@@ -106,14 +142,16 @@ if (root) {
       });
       layer.replaceChildren(...lines);
       buttons.forEach((button, index) => {
-        const done = totals[index] === islands[index].value;
+        const need = islands[index].value;
+        const done = totals[index] === need;
+        button.querySelector(".br-ring-fill").setAttribute("stroke-dasharray", dashes(need, over.has(index) ? need : Math.min(totals[index], need)));
         button.classList.toggle("is-done", done);
         button.classList.toggle("is-wrong", over.has(index));
         button.classList.toggle("is-anchor", anchor === index);
         button.classList.toggle("is-selected", ctx.selected === index);
         button.tabIndex = index === ctx.selected ? 0 : -1;
         const { row, col } = posOf(state, index);
-        button.setAttribute("aria-label", `Island at row ${row + 1}, column ${col + 1}, needs ${islands[index].value}, has ${totals[index]}${over.has(index) ? ", too many" : ""}${anchor === index ? ", selected" : ""}`);
+        button.setAttribute("aria-label", `Island at row ${row + 1}, column ${col + 1}, needs ${need}, has ${totals[index]}${over.has(index) ? ", too many" : done ? ", complete" : `, ${need - totals[index]} to go`}${anchor === index ? ", selected" : ""}`);
       });
     },
     snapshot: (state) => [...state.counts],

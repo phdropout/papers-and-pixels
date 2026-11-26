@@ -1,5 +1,6 @@
 import { EMPTY, SIZES, generatePuzzle, isComplete, violations } from "./binary-core.js";
-import { createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, todayKey } from "./puzzle-common.js";
+import { createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
+import { bindSolvedDialog } from "./puzzle-dialog.js";
 
 const root = document.querySelector("[data-binary-puzzle]");
 if (root) setUp(root);
@@ -16,6 +17,7 @@ function setUp(root) {
     undo: find("undo"), mistakes: find("mistakes"), clockWrap: find("clock-wrap"), showTimer: find("show-timer"),
   };
   const history = createHistory();
+  const dialog = bindSolvedDialog(el.solved);
   let game = null; // { seed, size, daily, puzzle, solution, cells, elapsed, solved }
   let cellButtons = [];
   let selected = 0;
@@ -39,12 +41,13 @@ function setUp(root) {
     render();
   }
 
-  function restore() {
-    const saved = loadSaved(STORAGE_KEY);
+  function restore(saved = loadSaved(STORAGE_KEY)) {
     const size = Number(saved?.size);
     const valid = saved && SIZES[size] && [saved.puzzle, saved.solution, saved.cells].every((list) => Array.isArray(list) && list.length === size * size);
     if (!valid) return false;
     game = { ...saved, size, elapsed: Number(saved.elapsed) || 0, solved: Boolean(saved.solved) };
+    history.clear();
+    ticker.stop();
     buildBoard();
     setSize(size);
     selected = Math.max(0, game.puzzle.indexOf(EMPTY));
@@ -55,6 +58,31 @@ function setUp(root) {
     }
     render();
     return true;
+  }
+
+  // Picking a size shows it at once: the puzzle you left there, or a new one.
+  function switchSize(size) {
+    if (!SIZES[size] || game?.size === size) return;
+    if (game) shelvePuzzle(STORAGE_KEY, String(game.size), game);
+    const parked = takeShelved(STORAGE_KEY, String(size));
+    if (parked && !parked.solved && Number(parked.size) === size && restore(parked)) {
+      persist();
+      announce(`Back to your ${SIZES[size].label} puzzle.`);
+    } else {
+      start(size);
+    }
+  }
+
+  // Links from the homepage end in #today: open today's puzzle, picking up
+  // where the player left it if they already started it.
+  function openToday() {
+    const today = todayKey();
+    const saved = loadSaved(STORAGE_KEY);
+    if (saved?.daily === today && restore(saved)) return;
+    if (saved && SIZES[Number(saved.size)]) shelvePuzzle(STORAGE_KEY, String(saved.size), saved);
+    const parked = takeShelved(STORAGE_KEY, String(chosenSize));
+    if (parked?.daily === today && restore(parked)) return persist();
+    start(chosenSize, true);
   }
 
   function persist() {
@@ -131,6 +159,7 @@ function setUp(root) {
   }
 
   function afterMove(clearStatus = true) {
+    const justSolved = !game.solved && isComplete(game.cells, game.solution);
     if (isComplete(game.cells, game.solution)) {
       game.solved = true;
       ticker.stop();
@@ -141,6 +170,7 @@ function setUp(root) {
     }
     persist();
     render();
+    if (justSolved) dialog.show();
   }
 
   // ---- Rendering ----------------------------------------------------------
@@ -187,11 +217,11 @@ function setUp(root) {
     el.label.textContent = `${SIZES[n].label}, ${SIZES[n].level.toLowerCase()}${game.daily ? ", today’s puzzle" : ""}`;
     el.clock.textContent = formatDuration(game.elapsed);
     el.clockWrap.hidden = !preferences.showTimer;
+    if (game.solved) el.label.textContent += " · Solved";
     el.showTimer.checked = preferences.showTimer;
     el.undo.disabled = !history.size || game.solved;
-    el.solved.hidden = !game.solved;
     if (game.solved) {
-      el.solvedDetail.textContent = `${SIZES[n].label}${game.daily ? ", today’s puzzle," : ""} solved${preferences.showTimer ? ` in ${formatDuration(game.elapsed)}` : ""}.`;
+      el.solvedDetail.textContent = [`${SIZES[n].label} grid`, game.daily && "Today’s puzzle", preferences.showTimer && `Time ${formatDuration(game.elapsed)}`].filter(Boolean).join(" · ");
     }
   }
 
@@ -246,8 +276,7 @@ function setUp(root) {
     const button = event.target.closest("button");
     if (!button || !root.contains(button) || button.matches("[data-cell]")) return;
     if (button.matches("[data-size]")) {
-      setSize(Number(button.dataset.size));
-      announce(`${SIZES[chosenSize].label} selected. Choose New puzzle or Today’s puzzle to play it.`);
+      switchSize(Number(button.dataset.size));
     } else if (button.matches("[data-new]")) {
       start(chosenSize);
     } else if (button.matches("[data-daily]")) {
@@ -263,7 +292,6 @@ function setUp(root) {
   el.showTimer.addEventListener("change", () => showTimer(el.showTimer.checked));
   window.addEventListener("pagehide", persist);
 
-  // Links from the homepage end in #today: open today's puzzle unless it is already in progress.
-  const wantsToday = location.hash === "#today" && loadSaved(STORAGE_KEY)?.daily !== todayKey();
-  if (wantsToday || !restore()) start(chosenSize, wantsToday);
+  if (location.hash === "#today") openToday();
+  else if (!restore()) start(chosenSize);
 }
