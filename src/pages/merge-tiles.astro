@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PuzzlePage from "../components/PuzzlePage.astro";
+import { LEVELS } from "../scripts/merge-core.js";
+
+const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
+---
+
+<BaseLayout title="Merge Tiles — Slide and Combine Numbers to Reach 2048" description="Play Merge Tiles, a number game like 2048. Slide the tiles, merge equal numbers, and build the 2048 tile on a 4 × 4, 5 × 5, or 6 × 6 board, with undo, a best score, and a daily game.">
+  <PuzzlePage
+    id="merge-tiles"
+    title="Merge Tiles"
+    intro="Slide the tiles and merge matching numbers. Keep doubling until you make the 2048 tile."
+    levels={levels}
+    defaultLevel="classic"
+    levelsLabel="Board size"
+    boardLabel="Merge Tiles board"
+    boardClass="mt-board"
+    keysId="merge-tiles-keys"
+    mistakes={false}
+    newLabel="New game"
+    dailyLabel="Today’s game"
+    steps={[
+      { title: "Slide every tile", description: "Press an arrow key, or swipe on the board. All the tiles slide that way as far as they can go." },
+      { title: "Merge matching numbers", description: "Two tiles with the same number join into one with their sum, and that sum is added to your score. A new 2 or 4 appears after every move." },
+      { title: "Make 2048", description: "Keep merging until a tile reaches 2048. The game ends early if the board fills up and no tiles can merge." },
+    ]}
+  >
+    <div slot="side" class="mt-scores">
+      <div class="mt-score">
+        <span>Score</span>
+        <strong data-score>0</strong>
+        <em class="mt-gain" data-gain aria-hidden="true"></em>
+      </div>
+      <div class="mt-score">
+        <span>Best</span>
+        <strong data-best>0</strong>
+      </div>
+    </div>
+    <Fragment slot="keys">Use the arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to slide the tiles, or swipe on the board. <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes a move.</Fragment>
+    <Fragment slot="faq">
+      <details><summary>Is this the same as 2048?</summary><p>It plays the same way: slide the tiles, merge equal numbers, and aim for the 2048 tile. This version adds larger boards, undo, and a daily game.</p></details>
+      <details><summary>Any tips?</summary><p>Keep your highest tile in one corner and build a row of falling values beside it. Moving mostly in two directions, such as left and down, stops large tiles from drifting into the middle.</p></details>
+      <details><summary>Does undo let me change the next tile?</summary><p>No. The tile that appears after each move is fixed, so undo lets you try a different move but always brings the same new tile.</p></details>
+      <details><summary>Where is my best score kept?</summary><p>In this browser, with one best score for each board size.</p></details>
+    </Fragment>
+  </PuzzlePage>
+</BaseLayout>
+
+<script src="../scripts/merge-tiles.js"></script>

@@ -182,6 +182,17 @@ export const gameArt = {
     return svg(body);
   },
 
+  "merge-tiles"() {
+    // Two 2s ready to merge, above an 8 and a saffron 16.
+    const tiles = [[5, 5, "2", "ga-bg"], [33, 5, "2", "ga-bg"], [5, 33, "8", "ga-soft"], [33, 33, "16", "ga-hi"]];
+    let body = `<rect class="ga-closed" x="2" y="2" width="60" height="60" rx="8"/>`;
+    for (const [x, y, n, cls] of tiles) {
+      body += `<rect class="${cls} ga-tile" x="${x}" y="${y}" width="26" height="26" rx="5"/>`;
+      body += text(x + 13, y + 13.5, n, `ga-text${cls === "ga-hi" ? " ga-on-hi" : ""}`, n.length > 1 ? 11 : 13);
+    }
+    return svg(body);
+  },
+
   "flip-grid"() {
     const lit = new Set([1, 4, 5, 6, 9, 15]);
     let body = "";

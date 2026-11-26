@@ -33,9 +33,13 @@ const games = [
   { id: "light-up", title: "Light Up", blurb: "Light every white cell", category: "logic", storageKey: "papers-pixels-light-up-v1" },
   { id: "zebra", title: "Zebra Puzzle", blurb: "Who lives where? Follow the clues", category: "logic", storageKey: "papers-pixels-zebra-v1" },
   { id: "mines", title: "Mines", blurb: "Clear the board, no guessing", category: "quick", storageKey: "papers-pixels-mines-v1" },
+  { id: "merge-tiles", title: "Merge Tiles", blurb: "Double up to 2048", category: "quick", storageKey: "papers-pixels-merge-v1" },
   { id: "sliding-puzzle", title: "Sliding Puzzle", blurb: "Put the tiles in order", category: "quick", storageKey: "papers-pixels-sliding-v1" },
   { id: "flip-grid", title: "Flip Grid", blurb: "Switch every tile off", category: "quick", storageKey: "papers-pixels-flip-grid-v1" },
 ];
+// Wide cards that keep every row of the games grid full: the first at every
+// width, the second from three columns up, the third with four columns.
+const featured = ["sudoku", "zebra", "merge-tiles"];
 const categoryLabel = Object.fromEntries(categories.map((c) => [c.key, c.label]));
 
 // Without JavaScript, the first three games stand in for today's picks.
@@ -44,7 +48,7 @@ const defaultToday = ["sudoku", "nonogram", "mines"];
 
 <BaseLayout
   title="Daily Puzzles, Games & Everyday Tools"
-  description="Play a new Sudoku, Zebra puzzle, Nonogram, Kakuro, Star Battle, Mines, and more every day, and use simple tools to resize images, merge PDFs, and open large CSV, Excel, and Parquet files."
+  description="Play a new Sudoku, Zebra puzzle, Merge Tiles game, Nonogram, Kakuro, Star Battle, Mines, and more every day, and use simple tools to resize images, merge PDFs, and open large CSV, Excel, and Parquet files."
 >
   <section class="home-today" aria-labelledby="today-title">
     <div class="container">
@@ -95,7 +99,7 @@ const defaultToday = ["sudoku", "nonogram", "mines"];
       <ul class="game-grid" role="list">
         {
           games.map((game) => (
-            <li data-category={game.category}>
+            <li data-category={game.category} data-feature={featured.indexOf(game.id) + 1 || undefined}>
               <a class="game-card" href={sitePath(`/${game.id}/`)}>
                 <span class="game-pic" set:html={artFor(game.id)} />
                 <span class="game-text">

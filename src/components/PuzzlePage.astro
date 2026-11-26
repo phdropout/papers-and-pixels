@@ -18,9 +18,11 @@ interface Props {
   keysId: string;
   mistakes?: boolean;
   undoLabel?: string;
+  newLabel?: string;
+  dailyLabel?: string;
   steps: { title: string; description: string }[];
 }
-const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boardLabel, boardClass, keysId, mistakes = true, undoLabel = "Undo", steps } = Astro.props;
+const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boardLabel, boardClass, keysId, mistakes = true, undoLabel = "Undo", newLabel = "New puzzle", dailyLabel = "Today’s puzzle", steps } = Astro.props;
 ---
 
 <section class="pz-page">
@@ -39,8 +41,8 @@ const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boar
           ))}
         </div>
         <div class="pz-toolbar-actions">
-          <button class="pz-primary" type="button" data-new>New puzzle</button>
-          <button class="pz-secondary" type="button" data-daily>Today’s puzzle</button>
+          <button class="pz-primary" type="button" data-new>{newLabel}</button>
+          <button class="pz-secondary" type="button" data-daily>{dailyLabel}</button>
         </div>
         <p class="pz-clock" data-clock-wrap hidden><span>Time</span> <strong data-clock aria-label="Time on this puzzle">0:00</strong></p>
       </div>
