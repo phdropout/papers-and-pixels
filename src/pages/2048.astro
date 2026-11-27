@@ -6,17 +6,17 @@ import { LEVELS } from "../scripts/merge-core.js";
 const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level.label }));
 ---
 
-<BaseLayout title="Merge Tiles — Slide and Combine Numbers to Reach 2048" description="Play Merge Tiles, a number game like 2048. Slide the tiles, merge equal numbers, and build the 2048 tile on a 4 × 4, 5 × 5, or 6 × 6 board, with undo, a best score, and a daily game.">
+<BaseLayout title="2048 — Slide and Merge Numbers to Reach 2048" description="Play 2048 on a 4 × 4, 5 × 5, or 6 × 6 board. Slide the tiles, merge equal numbers, and build the 2048 tile, with undo, a best score, and a daily game.">
   <PuzzlePage
-    id="merge-tiles"
-    title="Merge Tiles"
+    id="2048"
+    title="2048"
     intro="Slide the tiles and merge matching numbers. Keep doubling until you make the 2048 tile."
     levels={levels}
     defaultLevel="classic"
     levelsLabel="Board size"
-    boardLabel="Merge Tiles board"
+    boardLabel="2048 board"
     boardClass="mt-board"
-    keysId="merge-tiles-keys"
+    keysId="game-2048-keys"
     mistakes={false}
     newLabel="New game"
     dailyLabel="Today’s game"
@@ -39,7 +39,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
     </div>
     <Fragment slot="keys">Use the arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to slide the tiles, or swipe on the board. <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes a move.</Fragment>
     <Fragment slot="faq">
-      <details><summary>Is this the same as 2048?</summary><p>It plays the same way: slide the tiles, merge equal numbers, and aim for the 2048 tile. This version adds larger boards, undo, and a daily game.</p></details>
+      <details><summary>What is different from the classic game?</summary><p>The rules are the same: slide the tiles, merge equal numbers, and aim for the 2048 tile. This version adds 5 × 5 and 6 × 6 boards, undo, and a daily game.</p></details>
       <details><summary>Any tips?</summary><p>Keep your highest tile in one corner and build a row of falling values beside it. Moving mostly in two directions, such as left and down, stops large tiles from drifting into the middle.</p></details>
       <details><summary>Does undo let me change the next tile?</summary><p>No. The tile that appears after each move is fixed, so undo lets you try a different move but always brings the same new tile.</p></details>
       <details><summary>Where is my best score kept?</summary><p>In this browser, with one best score for each board size.</p></details>

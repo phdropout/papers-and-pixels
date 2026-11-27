@@ -182,7 +182,7 @@ export const gameArt = {
     return svg(body);
   },
 
-  "merge-tiles"() {
+  "2048"() {
     // Two 2s ready to merge, above an 8 and a saffron 16.
     const tiles = [[5, 5, "2", "ga-bg"], [33, 5, "2", "ga-bg"], [5, 33, "8", "ga-soft"], [33, 33, "16", "ga-hi"]];
     let body = `<rect class="ga-closed" x="2" y="2" width="60" height="60" rx="8"/>`;

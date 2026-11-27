@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { pickToday, todayStatus } from "../src/scripts/home.js";
 import { artFor, gameArt } from "../src/scripts/game-art.js";
 
-const ids = ["sudoku", "kakuro", "calcudoku", "nonogram", "star-battle", "binary-puzzle", "bridges", "light-up", "zebra", "mines", "merge-tiles", "sliding-puzzle", "flip-grid"];
+const ids = ["sudoku", "kakuro", "calcudoku", "nonogram", "star-battle", "binary-puzzle", "bridges", "light-up", "zebra", "mines", "2048", "sliding-puzzle", "flip-grid"];
 
 test("today's games are three distinct games, the same for everyone on a day", () => {
   const picks = pickToday(ids, "2026-11-21");

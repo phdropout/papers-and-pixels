@@ -10,7 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="sliding"
     title="Sliding Puzzle"
-    intro="Slide the tiles into the gap until every number is back in order."
+    intro="Slide the tiles into the gap until the numbers run in order, 1 in the top-left corner and the gap in the bottom-right."
     levels={levels}
     defaultLevel="medium"
     levelsLabel="Grid size"
@@ -24,7 +24,12 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       { title: "Put the numbers in order", description: "Finish with 1 in the top-left corner, counting across each row, and the gap at the end." },
     ]}
   >
-    <p slot="side" class="pz-rules">Tiles already in their final place are shown in a lighter shade.</p>
+    <figure slot="side" class="sl-goal">
+      <figcaption>Goal</figcaption>
+      <div class="sl-goal-grid" data-goal aria-hidden="true"></div>
+      <p class="sl-goal-note">Put the numbers in order, left to right and top to bottom, with the gap last. Tiles already in their place turn grey.</p>
+      <p class="sl-goal-count" data-goal-count></p>
+    </figure>
     <Fragment slot="keys">The arrow keys slide the tile next to the gap in that direction.</Fragment>
     <Fragment slot="faq">
       <details><summary>Can every puzzle be solved?</summary><p>Yes. Each puzzle is shuffled by making real moves from the finished order, so it can always be put back.</p></details>

@@ -1,4 +1,4 @@
-// Merge Tiles: slide numbered tiles; two equal tiles that meet merge into one
+// 2048: slide numbered tiles; two equal tiles that meet merge into one
 // with their sum. Reach the 2048 tile to win. Free of DOM so it can be tested.
 import { createRng } from "./puzzle-common.js";
 

@@ -77,6 +77,20 @@
   --puzzle-region-7: #c08457;
   --puzzle-region-8: #94a3b8;
   --puzzle-region-9: #d4a5c9;
+  /* 2048 tiles: Terracotta, from warm sand through clay to brick. 2048 itself is charcoal with a saffron number. */
+  --tile-2: #ffd4af; --tile-ink-2: #312317;
+  --tile-4: #f7c097; --tile-ink-4: #322318;
+  --tile-8: #edab80; --tile-ink-8: #322219;
+  --tile-16: #e3956b; --tile-ink-16: #332219;
+  --tile-32: #d98058; --tile-ink-32: #33221a;
+  --tile-64: #cc6b48; --tile-ink-64: #33221a;
+  --tile-128: #bd583c; --tile-ink-128: #fdf9f8;
+  --tile-256: #ac4632; --tile-ink-256: #fdf9f8;
+  --tile-512: #97392c; --tile-ink-512: #fdf9f8;
+  --tile-1024: #822c27; --tile-ink-1024: #fdf9f8;
+  --tile-2048: #1b1a17; --tile-ink-2048: #f5c244;
+  /* Sliding Puzzle: a tile already in its final place turns grey. */
+  --slide-done: #cdc9c0; --slide-done-ink: #46433c;
   --site-font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --site-font-heading: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   font-family: var(--site-font-body);
@@ -130,6 +144,18 @@
   --site-night-cell: #1b1a16;
   --site-night-cell-ink: #f3efe4;
   --site-night-line: #4a463b;
+  --tile-2: #603f21; --tile-ink-2: #faf4ee;
+  --tile-4: #734825; --tile-ink-4: #fbf4ef;
+  --tile-8: #864f2b; --tile-ink-8: #fbf3ef;
+  --tile-16: #995732; --tile-ink-16: #fbf3ef;
+  --tile-32: #ad5f3b; --tile-ink-32: #fbf3f0;
+  --tile-64: #c06848; --tile-ink-64: #1e1310;
+  --tile-128: #d17257; --tile-ink-128: #1e1310;
+  --tile-256: #e07e68; --tile-ink-256: #1e1310;
+  --tile-512: #eb8c7d; --tile-ink-512: #1e1311;
+  --tile-1024: #f69b91; --tile-ink-1024: #1e1311;
+  --tile-2048: #f5c244; --tile-ink-2048: #1b1a17;
+  --slide-done: #4a4232; --slide-done-ink: #d8cdb2;
   --site-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23a9a291' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 

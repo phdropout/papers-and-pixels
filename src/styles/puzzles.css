@@ -232,7 +232,19 @@
 .sl-tile { position: absolute; top: 0; left: 0; width: calc(100% / var(--size)); height: calc(100% / var(--size)); padding: 4px; border: 0; background: transparent; color: var(--site-button-text); font-size: clamp(1.1rem, 5vw, 2rem); font-weight: 700; font-variant-numeric: tabular-nums; transition: transform 0.12s ease; }
 .sl-tile::before { content: ""; position: absolute; inset: 4px; z-index: -1; border-radius: 10px; background: var(--site-button); }
 .sl-tile { isolation: isolate; }
-.sl-tile.is-home::before { background: color-mix(in srgb, var(--site-button) 72%, var(--site-surface)); }
+/* A tile already in its final place turns grey, so the tiles still to solve stand out. */
+.sl-tile.is-home { color: var(--slide-done-ink); }
+.sl-tile.is-home::before { background: var(--slide-done); }
+.sl-tile.is-home:hover:not(:disabled)::before { background: color-mix(in srgb, var(--slide-done) 82%, var(--site-ink)); }
+/* The goal: a small finished board whose spots light up as tiles reach them. */
+.sl-goal { display: grid; gap: 8px; margin: 0; }
+.sl-goal figcaption { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--site-muted); }
+.sl-goal-grid { display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); gap: 3px; width: min(176px, 100%); padding: 4px; border: 1px solid var(--site-border); border-radius: 10px; background: var(--site-surface-soft); }
+.sl-goal-grid span { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--site-border-strong); border-radius: 5px; background: var(--site-surface); color: var(--site-muted); font-size: calc(2.4rem / var(--size)); font-weight: 700; font-variant-numeric: tabular-nums; transition: background-color 0.2s ease, color 0.2s ease; }
+.sl-goal-grid span.is-done { border-color: transparent; background: var(--site-saffron); color: var(--site-saffron-ink); }
+.sl-goal-grid span.is-gap { border-style: dashed; background: transparent; }
+.sl-goal-note { margin: 0; color: var(--site-muted); font-size: 0.85rem; line-height: 1.55; }
+.sl-goal-count { margin: 0; font-size: 0.9rem; font-weight: 600; }
 .sl-tile:hover:not(:disabled)::before { background: var(--site-button-hover); }
 .sl-tile:focus-visible { outline: 3px solid var(--site-accent); outline-offset: -3px; }
 .sl-tile:disabled { opacity: 1; cursor: default; }
@@ -264,7 +276,7 @@
 .fg-board > .fg-cell.is-selected { box-shadow: inset 0 0 0 3px var(--site-accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .sl-tile, .mn-cell, .fg-cell, .ng-clue, .br-island { transition: none; }
+  .sl-tile, .sl-goal-grid span, .mn-cell, .fg-cell, .ng-clue, .br-island { transition: none; }
 }
 
 /* Zebra puzzle: an answer grid of dropdowns, a clue list that follows the answers, and a floating scratchpad. */
@@ -375,17 +387,27 @@
   .zs-value-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 
-/* Merge Tiles: tiles glide across a square board; colors deepen toward saffron as values double. */
+/* 2048: tiles glide across a square board; Terracotta colors deepen as values double. */
 .mt-board { --gap: clamp(6px, calc(16px - var(--size) * 1.5px), 12px); position: relative; display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); gap: var(--gap); width: 100%; max-width: 520px; aspect-ratio: 1; padding: var(--gap); border-radius: 16px; background: var(--site-border-strong); touch-action: none; user-select: none; -webkit-user-select: none; }
 .mt-board:focus-visible { outline: 3px solid var(--site-accent); outline-offset: 3px; }
 .mt-cell { border-radius: 10px; background: var(--site-surface-soft); }
 .mt-layer { position: absolute; inset: var(--gap); container-type: size; }
-.mt-tile { --cell: calc((100% - (var(--size) - 1) * var(--gap)) / var(--size)); --fs: 1; position: absolute; left: calc(var(--col) * (var(--cell) + var(--gap))); top: calc(var(--row) * (var(--cell) + var(--gap))); z-index: 1; display: grid; place-items: center; width: var(--cell); height: var(--cell); border-radius: 10px; background: color-mix(in srgb, var(--site-saffron) calc(var(--level) * 11%), var(--site-surface)); color: var(--site-ink); font-family: var(--site-font-heading); font-size: calc(52cqmin / var(--size) * var(--fs)); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-ink) 8%, transparent); transition: left 0.11s ease, top 0.11s ease; }
+.mt-tile { --cell: calc((100% - (var(--size) - 1) * var(--gap)) / var(--size)); --fs: 1; position: absolute; left: calc(var(--col) * (var(--cell) + var(--gap))); top: calc(var(--row) * (var(--cell) + var(--gap))); z-index: 1; display: grid; place-items: center; width: var(--cell); height: var(--cell); border-radius: 10px; background: var(--tile-bg, var(--tile-1024)); color: var(--tile-ink, var(--tile-ink-1024)); font-family: var(--site-font-heading); font-size: calc(52cqmin / var(--size) * var(--fs)); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transition: left 0.11s ease, top 0.11s ease; }
 .mt-tile[data-digits="3"] { --fs: 0.8; }
 .mt-tile[data-digits="4"] { --fs: 0.64; }
 .mt-tile[data-digits="5"] { --fs: 0.52; }
-.mt-tile.is-high { background: var(--site-night); color: var(--site-saffron); box-shadow: none; }
-.mt-tile[data-value="2048"], .mt-tile[data-value="4096"], .mt-tile[data-value="8192"] { background: var(--site-saffron); color: var(--site-saffron-ink); box-shadow: 0 0 0 3px var(--site-night), 0 0 24px 2px color-mix(in srgb, var(--site-saffron) 60%, transparent); }
+.mt-tile[data-value="2"] { --tile-bg: var(--tile-2); --tile-ink: var(--tile-ink-2); }
+.mt-tile[data-value="4"] { --tile-bg: var(--tile-4); --tile-ink: var(--tile-ink-4); }
+.mt-tile[data-value="8"] { --tile-bg: var(--tile-8); --tile-ink: var(--tile-ink-8); }
+.mt-tile[data-value="16"] { --tile-bg: var(--tile-16); --tile-ink: var(--tile-ink-16); }
+.mt-tile[data-value="32"] { --tile-bg: var(--tile-32); --tile-ink: var(--tile-ink-32); }
+.mt-tile[data-value="64"] { --tile-bg: var(--tile-64); --tile-ink: var(--tile-ink-64); }
+.mt-tile[data-value="128"] { --tile-bg: var(--tile-128); --tile-ink: var(--tile-ink-128); }
+.mt-tile[data-value="256"] { --tile-bg: var(--tile-256); --tile-ink: var(--tile-ink-256); }
+.mt-tile[data-value="512"] { --tile-bg: var(--tile-512); --tile-ink: var(--tile-ink-512); }
+.mt-tile[data-value="1024"] { --tile-bg: var(--tile-1024); --tile-ink: var(--tile-ink-1024); }
+/* 2048 and beyond: a flat charcoal tile with a saffron number (flipped in dark mode). */
+.mt-tile[data-value="2048"], .mt-tile[data-value="4096"], .mt-tile[data-value="8192"] { --tile-bg: var(--tile-2048); --tile-ink: var(--tile-ink-2048); box-shadow: none; }
 .mt-tile.is-leaving { z-index: 0; }
 .mt-tile.is-new { animation: mt-appear 0.14s ease-out 0.09s both; }
 .mt-tile.is-merged { z-index: 2; animation: mt-pop 0.18s ease-out 0.09s both; }

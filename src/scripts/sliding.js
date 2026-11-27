@@ -4,6 +4,9 @@ import { runPuzzle } from "./puzzle-runner.js";
 const root = document.querySelector('[data-puzzle="sliding"]');
 if (root) {
   let tiles = new Map(); // Tile number -> button.
+  let goalCells = []; // The small finished board beside the puzzle.
+  const goal = root.querySelector("[data-goal]");
+  const goalCount = root.querySelector("[data-goal-count]");
 
   const move = (ctx, index) => ctx.commit((state) => {
     const next = slide(state.tiles, state.size, index);
@@ -40,21 +43,35 @@ if (root) {
         buttons.push(button);
       }
       ctx.board.replaceChildren(...buttons);
+      // The finished board: every number in order, with the gap last.
+      goal.style.setProperty("--size", String(n));
+      goalCells = Array.from({ length: n * n }, (_, index) => {
+        const cell = document.createElement("span");
+        if (index === n * n - 1) cell.className = "is-gap";
+        else cell.textContent = String(index + 1);
+        return cell;
+      });
+      goal.replaceChildren(...goalCells);
     },
     render(ctx) {
       const { size: n, tiles: order } = ctx.state;
       const gap = order.indexOf(0);
+      let home = 0;
       order.forEach((number, index) => {
         if (!number) return;
         const button = tiles.get(number);
         const row = Math.floor(index / n), col = index % n;
         button.style.transform = `translate(${col * 100}%, ${row * 100}%)`;
-        button.classList.toggle("is-home", number === index + 1);
+        const isHome = number === index + 1;
+        button.classList.toggle("is-home", isHome);
+        goalCells[number - 1]?.classList.toggle("is-done", isHome);
+        if (isHome) home++;
         // Any tile in line with the gap can slide (with the tiles between them).
         const movable = row === Math.floor(gap / n) || col === gap % n;
         button.disabled = ctx.state.solved;
-        button.setAttribute("aria-label", `Tile ${number}, row ${row + 1}, column ${col + 1}${movable ? ", can move" : ""}`);
+        button.setAttribute("aria-label", `Tile ${number}, row ${row + 1}, column ${col + 1}${isHome ? ", in place" : ""}${movable ? ", can move" : ""}`);
       });
+      goalCount.textContent = `${home} of ${n * n - 1} tiles in place`;
     },
     labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
     solvedText: (state, time) => [`Solved in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · "),

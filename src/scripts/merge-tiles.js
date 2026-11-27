@@ -6,7 +6,7 @@ const BEST_KEY = "papers-pixels-merge-best-v1";
 const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down" };
 const SLIDE_MS = 110;
 
-const root = document.querySelector('[data-puzzle="merge-tiles"]');
+const root = document.querySelector('[data-puzzle="2048"]');
 if (root) {
   const board = root.querySelector("[data-board]");
   const scoreEl = root.querySelector("[data-score]");
@@ -37,8 +37,6 @@ if (root) {
     if (element.dataset.value === String(value)) return;
     element.dataset.value = String(value);
     element.textContent = String(value);
-    element.style.setProperty("--level", String(Math.log2(value)));
-    element.classList.toggle("is-high", value >= 256);
     element.dataset.digits = String(String(value).length);
   }
 
@@ -66,7 +64,7 @@ if (root) {
   }
 
   current = runPuzzle(root, {
-    id: "merge-tiles",
+    id: "2048",
     storageKey: "papers-pixels-merge-v1",
     levels: LEVELS,
     defaultLevel: "classic",
