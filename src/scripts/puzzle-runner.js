@@ -14,7 +14,7 @@
 // Optional: isLost(state), lostText, solvedText(state), labelText(state),
 // onContextMenu(event, ctx), onControl(button, ctx) for other buttons in the page.
 import { createHistory, createRng, createTicker, dailyNumber, formatDuration, loadPreferences, loadSaved, randomSeed, savePreferences, saveProgress, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
-import { bindSolvedDialog } from "./puzzle-dialog.js";
+import { bindSolvedDialog, celebrate } from "./puzzle-dialog.js";
 
 export function runPuzzle(root, game) {
   const find = (name) => root.querySelector(`[data-${name}]`);
@@ -45,6 +45,7 @@ export function runPuzzle(root, game) {
 
   let preparing = 0;
   function start(levelKey, daily = false) {
+    dialog.cancel();
     // Larger puzzles take a moment to build: say so, and let the page paint first.
     const ticket = ++preparing;
     el.label.textContent = "Preparing a puzzle…";
@@ -79,6 +80,7 @@ export function runPuzzle(root, game) {
       return false;
     }
     preparing++; // A puzzle still being built for another level is no longer wanted.
+    dialog.cancel();
     el.board.removeAttribute("aria-busy");
     state = { ...saved, elapsed: Number(saved.elapsed) || 0, solved: Boolean(saved.solved) };
     history.clear();
@@ -154,8 +156,10 @@ export function runPuzzle(root, game) {
   }
 
   function undo() {
+    if (!state || state.solved) return;
     const snapshot = history.pop();
-    if (!snapshot || !state || state.solved) return;
+    if (!snapshot) return;
+    dialog.cancel();
     game.restore(state, snapshot);
     afterMove(false);
     announce("Undone.");
@@ -173,13 +177,18 @@ export function runPuzzle(root, game) {
     render();
   }
 
+  // Games that end without being solved (2048 with no moves left) can show
+  // a closing message too, by giving a lostTitle.
+  let lostShown = false;
+
   function afterMove(clearStatus = true) {
     const justSolved = !state.solved && game.isSolved(state);
+    const lost = !justSolved && Boolean(game.isLost?.(state));
     if (game.isSolved(state)) {
       state.solved = true;
       ticker.stop();
       announce("Solved.");
-    } else if (game.isLost?.(state)) {
+    } else if (lost) {
       ticker.stop();
       announce(game.lostText || "That ends this round. Undo to take it back, or start over.");
     } else {
@@ -188,7 +197,23 @@ export function runPuzzle(root, game) {
     }
     persist();
     render();
-    if (justSolved) dialog.show();
+    if (justSolved) {
+      celebrate(el.board);
+      dialog.show({ title: game.solvedTitle || "Puzzle solved", keepGoing: Boolean(game.keepGoing) && !state.extended });
+    } else if (lost && !lostShown && game.lostTitle) {
+      dialog.show({ title: game.lostTitle, detail: game.lostDetail ? game.lostDetail(state) : game.lostText, undo: true, mood: "over" });
+    }
+    lostShown = lost;
+  }
+
+  // After a win, some games let the player carry on with the same board.
+  function keepGoing() {
+    if (!state?.solved || !game.keepGoing) return;
+    state.solved = false;
+    state.extended = true;
+    persist();
+    render();
+    announce(game.keepGoingText || "Keep going.");
   }
 
   // ---- Rendering ----------------------------------------------------------
@@ -235,8 +260,10 @@ export function runPuzzle(root, game) {
       start(level);
     } else if (button.matches("[data-daily]")) {
       start(level, true);
-    } else if (button.matches("[data-undo]")) {
+    } else if (button.matches("[data-undo], [data-dialog-undo]")) {
       undo();
+    } else if (button.matches("[data-keep-going]")) {
+      keepGoing();
     } else if (button.matches("[data-restart]")) {
       restart();
     } else if (game.onControl) {

@@ -69,6 +69,12 @@ if (root) {
     levels: LEVELS,
     defaultLevel: "classic",
     lostText: "No moves left. Undo to try a different move, or start over.",
+    lostTitle: "No moves left",
+    lostDetail: (state) => [`Score ${state.score}`, `Highest tile ${highest(state.tiles)}`, state.score >= (best[state.level] || 0) && state.score > 0 ? "A new best" : `Best ${best[state.level] || 0}`].join(" · "),
+    // Making 2048 offers Keep going: the same board carries on until no moves are left.
+    keepGoing: true,
+    solvedTitle: "You made 2048",
+    keepGoingText: "Keep going. Aim for 4096.",
     create: (level, rng) => newGame(level, rng),
     isValidSave(saved) {
       const n = LEVELS[saved.level].size;
@@ -119,7 +125,7 @@ if (root) {
       board.setAttribute("aria-label", `${LEVELS[level].label} board. Score ${score}. Highest tile ${highest(tiles)}. Use the arrow keys or swipe to move the tiles.`);
     },
     labelText: (state) => `${LEVELS[state.level].label}${state.daily ? `, today’s game #${dailyNumber(state.daily)}` : ""}, highest tile ${highest(state.tiles)}`,
-    solvedText: (state, time) => [`You made the ${GOAL} tile`, `Score ${state.score}`, LEVELS[state.level].label, state.daily && `Today’s game #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
+    solvedText: (state, time) => [`Score ${state.score}`, LEVELS[state.level].label, state.daily && `Today’s game #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
     // Undo keeps the tiles, score, and how many tiles have appeared, so the next tile is the same.
     snapshot: (state) => ({ tiles: state.tiles.map(({ id, value, cell }) => ({ id, value, cell })), nextId: state.nextId, spawns: state.spawns, score: state.score }),
     restore: (state, snapshot) => Object.assign(state, snapshot),
@@ -127,7 +133,7 @@ if (root) {
       const fresh = newGame(state.level, () => (state.seed % 4294967296) / 4294967296);
       Object.assign(state, { tiles: fresh.tiles, nextId: fresh.nextId, spawns: fresh.spawns, score: 0 });
     },
-    isSolved: (state) => highest(state.tiles) >= GOAL,
+    isSolved: (state) => highest(state.tiles) >= GOAL && !state.extended,
     isLost: (state) => !canMove(state.tiles, state.size),
     onClick() {},
     onKey() {},

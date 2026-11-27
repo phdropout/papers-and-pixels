@@ -1,6 +1,6 @@
 import { CELLS, DIFFICULTIES, PEERS, boxOf, colOf, conflicts, generatePuzzle, isComplete, remainingCounts, rowOf } from "./sudoku-core.js";
 import { createHistory, createRng, createTicker, dailyNumber, formatDuration, loadPreferences, loadSaved, randomSeed, savePreferences, saveProgress, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
-import { bindSolvedDialog } from "./puzzle-dialog.js";
+import { bindSolvedDialog, celebrate } from "./puzzle-dialog.js";
 
 const root = document.querySelector("[data-sudoku]");
 if (root) setUp(root);
@@ -177,7 +177,10 @@ function setUp(root) {
     }
     persist();
     render();
-    if (justSolved) dialog.show();
+    if (justSolved) {
+      celebrate(board);
+      dialog.show();
+    }
   }
 
   // ---- Rendering ----------------------------------------------------------

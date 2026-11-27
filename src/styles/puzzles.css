@@ -52,13 +52,23 @@
 .pz-status { min-height: 1.5em; margin: 14px 0 0; color: var(--site-muted); font-size: 0.88rem; }
 .pz-dialog { width: min(420px, calc(100% - 32px)); max-width: none; padding: 0; border: 1px solid var(--site-border); border-radius: 24px; background: var(--site-surface); color: var(--site-ink); box-shadow: 0 40px 90px -30px var(--site-shadow); }
 .pz-dialog::backdrop { background: color-mix(in srgb, var(--site-background) 45%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.pz-dialog[open] { animation: pz-dialog-in 0.24s ease-out; }
+.pz-dialog[open] { animation: pz-dialog-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pz-dialog[open]::backdrop { animation: pz-backdrop-in 0.5s ease-out both; }
 .pz-dialog-body { display: grid; justify-items: center; gap: 6px; padding: 32px 28px 26px; text-align: center; }
 .pz-dialog-mark { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 10px; border-radius: 50%; background: var(--site-saffron); color: var(--site-saffron-ink); }
+.pz-dialog[open] .pz-dialog-mark { animation: pz-mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
+.pz-dialog .pz-mark-over, .pz-dialog[data-mood="over"] .pz-mark-solved { display: none; }
+.pz-dialog[data-mood="over"] .pz-mark-over { display: block; }
+.pz-dialog[data-mood="over"] .pz-dialog-mark { background: var(--site-surface-soft); color: var(--site-muted); }
+/* A short saffron glow around the board when a puzzle ends. */
+.pz-celebrate { animation: pz-celebrate 1.3s ease-out; }
+@keyframes pz-celebrate { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--site-saffron) 70%, transparent); } 35% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--site-saffron) 35%, transparent); } 100% { box-shadow: 0 0 0 22px transparent; } }
+@keyframes pz-backdrop-in { from { opacity: 0; } }
+@keyframes pz-mark-in { from { opacity: 0; transform: scale(0.6); } }
 .pz-dialog h2 { margin: 0; font-size: 1.9rem; letter-spacing: -0.03em; }
 .pz-dialog p { margin: 0 0 18px; color: var(--site-muted); }
 .pz-dialog-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-@keyframes pz-dialog-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes pz-dialog-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
 
 /* Shared cell states. */
 .pz-cell { position: relative; display: grid; place-items: center; min-width: 0; padding: 0; border: 0; background: var(--site-surface); color: var(--site-ink); font-variant-numeric: tabular-nums; transition: background-color 0.12s ease; }
@@ -107,7 +117,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pz-cell, .pz-levels button, .pz-primary, .pz-secondary, .sd-pad button { transition: none; }
-  .pz-dialog[open] { animation: none; }
+  .pz-dialog[open], .pz-dialog[open]::backdrop, .pz-dialog[open] .pz-dialog-mark, .pz-celebrate { animation: none; }
 }
 
 @media (max-width: 860px) {
