@@ -7,8 +7,10 @@ interface Props {
   title: string;
   description: string;
   eyebrow?: string;
+  backHref?: string;
+  backLabel?: string;
 }
-const { title, description, eyebrow = SITE_NAME } = Astro.props;
+const { title, description, eyebrow = SITE_NAME, backHref = "/#tools", backLabel = "Browse the tools" } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -19,7 +21,7 @@ const { title, description, eyebrow = SITE_NAME } = Astro.props;
       <p class="information-intro">{description}</p>
     </header>
     <div class="information-content"><slot /></div>
-    <a class="information-back" href={sitePath("/#tools")}>Browse the tools <span aria-hidden="true">→</span></a>
+    <a class="information-back" href={sitePath(backHref)}>{backLabel} <span aria-hidden="true">→</span></a>
   </article>
 </BaseLayout>
 
@@ -30,6 +32,7 @@ const { title, description, eyebrow = SITE_NAME } = Astro.props;
   .information-content { margin-top: 44px; }
   .information-content :global(section + section) { margin-top: 36px; }
   .information-content :global(h2) { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .information-content :global(h3) { font-size: 1.02rem; letter-spacing: -0.01em; margin: 26px 0 8px; }
   .information-content :global(p), .information-content :global(li) { color: var(--site-muted); line-height: 1.8; }
   .information-content :global(p) { margin: 0 0 16px; }
   .information-content :global(ul) { padding-left: 22px; }

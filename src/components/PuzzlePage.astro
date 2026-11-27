@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../scripts/site-path.js";
 // The shared page for puzzle games run by src/scripts/puzzle-runner.js.
 // Each game page passes its name, levels, and rules, and adds its own script.
 import SolvedDialog from "./SolvedDialog.astro";
@@ -75,9 +76,7 @@ const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boar
     <HowToUse steps={steps} />
     <UsefulDetails>
       <slot name="faq" />
-      <details><summary>What is today’s puzzle?</summary><p>A new puzzle for each level every day. Everyone gets the same one, so you can compare with friends. It changes at midnight on your device.</p></details>
-      <details><summary>Is there a timer?</summary><p>Only if you want one. Turn on Show timer to see how long a puzzle takes. It starts with your first move, pauses while the page is in the background, and your choice applies to every puzzle.</p></details>
-      <details><summary>Will I lose my progress if I close the page?</summary><p>No. Your current puzzle is saved in this browser, so you can pick up where you left off. Clearing your browser’s site data removes it.</p></details>
+      <p class="pz-help-link">The puzzle of the day, the timer, and saved progress work the same in every game. See <a href={sitePath("/puzzle-help/")}>puzzle help</a>.</p>
     </UsefulDetails>
   </div>
 </section>

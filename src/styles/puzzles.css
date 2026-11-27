@@ -45,6 +45,9 @@
 .pz-keys kbd { padding: 1px 6px; border: 1px solid var(--site-border-strong); border-radius: 5px; font: inherit; font-size: 0.75rem; color: var(--site-ink); }
 
 /* Status line, and the solved message over the blurred page. */
+.pz-help-link { margin: 0; padding-top: 20px; border-top: 1px solid var(--site-border); color: var(--site-muted); font-size: 0.9rem; line-height: 1.7; }
+.pz-help-link a { color: var(--site-accent); font-weight: 600; }
+.pz-help-link a:hover { color: var(--site-ink); }
 .pz-status { min-height: 1.5em; margin: 14px 0 0; color: var(--site-muted); font-size: 0.88rem; }
 .pz-dialog { width: min(420px, calc(100% - 32px)); max-width: none; padding: 0; border: 1px solid var(--site-border); border-radius: 24px; background: var(--site-surface); color: var(--site-ink); box-shadow: 0 40px 90px -30px var(--site-shadow); }
 .pz-dialog::backdrop { background: color-mix(in srgb, var(--site-background) 45%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }

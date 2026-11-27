@@ -2,47 +2,77 @@
 import { sitePath } from "../scripts/site-path.js";
 import { SITE_NAME } from "../site.js";
 import InformationLayout from "../layouts/InformationLayout.astro";
+
+const puzzles = [
+  { group: "Number puzzles", items: [
+    ["/sudoku/", "Sudoku", "the 9 × 9 classic, in three difficulties, with pencil notes."],
+    ["/kakuro/", "Kakuro", "a crossword where every run of digits adds up to its clue."],
+    ["/calcudoku/", "Calcudoku", "a Sudoku-style grid split into cages, each with a sum, difference, product, or quotient."],
+  ] },
+  { group: "Logic puzzles", items: [
+    ["/zebra/", "Zebra Puzzle", "work out who lives in which house from a list of clues. It has a scratchpad for linking facts you can’t place yet."],
+    ["/nonogram/", "Nonogram", "number clues tell you which cells to fill, and the filled cells make a picture."],
+    ["/star-battle/", "Star Battle", "one star in every row, column, and region, with no two stars touching."],
+    ["/binary-puzzle/", "Binary Puzzle", "fill a grid with two symbols under three rules."],
+    ["/bridges/", "Bridges", "connect numbered islands with the right number of bridges."],
+    ["/light-up/", "Light Up", "place bulbs until every white cell is lit."],
+  ] },
+  { group: "Quick games", items: [
+    ["/mines/", "Mines", "clear a board of hidden mines using the numbers. You never have to guess."],
+    ["/2048/", "2048", "slide and merge tiles until one reaches 2048."],
+    ["/sliding-puzzle/", "Sliding Puzzle", "slide numbered tiles back into order."],
+    ["/flip-grid/", "Flip Grid", "each tap flips a tile and its neighbours; switch them all off."],
+  ] },
+];
+
+const tools = [
+  ["/data-viewer/", "Data Viewer", "opens CSV, Excel, Parquet, and JSON files, including ones several gigabytes in size, and lets you sort, search, and export them."],
+  ["/image-tools/", "Image Tools", "resizes, compresses, and converts photos, including HEIC files from iPhones."],
+  ["/merge-pdf/", "Merge PDF", "combines PDFs and lets you pick and reorder their pages."],
+  ["/pdf-viewer/", "PDF Viewer", "reads PDFs and highlights text, including on scanned pages."],
+  ["/image-to-pdf/", "Image to PDF", "turns a set of photos or scans into one PDF."],
+  ["/media-viewer/", "Photo & Video Viewer", "browses a folder of photos and videos as a gallery or slideshow."],
+  ["/coloring-studio/", "Coloring Studio", "colours line drawings, or your own pictures, with brushes and palettes."],
+  ["/countdown-timer/", "Countdown Timer", "shows a large timer for talks, meetings, and study sessions."],
+];
 ---
 
-<InformationLayout title="About" description="Discover Papers & Pixels: daily puzzles and games, plus simple tools for images, PDFs, data, coloring, and everyday tasks, all in your browser.">
+<InformationLayout title="About" description="Papers & Pixels has a new set of logic puzzles every day and a handful of practical tools for images, PDFs, and data. Everything runs in your browser.">
   <section>
-    <h2>A little play, a little work</h2>
-    <p>{SITE_NAME} brings a new set of puzzles every day, from Sudoku and Nonogram to Mines and Star Battle, alongside practical tools for the jobs in between: resize an image, prepare a PDF, explore a spreadsheet, or set a countdown, without installing a separate app.</p>
-    <p>The aim is calm and clear: games with simple rules and no rush, tools with readable controls, and room to focus on what you came to do.</p>
+    <h2>What you need</h2>
+    <p>Just a web browser, on a computer, tablet, or phone. There is nothing to install and no account to create, and {SITE_NAME} works the same in light and dark mode.</p>
   </section>
+
   <section>
-    <h2>What you can do here</h2>
+    <h2>The puzzles</h2>
+    <p>Every game has a puzzle of the day, the same for everyone, which changes at midnight where you are. You can also start a new puzzle whenever you like.</p>
+    <p>All the puzzles are made by the site itself, not copied from books or other websites. Each logic puzzle is checked before you see it: it has exactly one answer, and you can reach it by reasoning from the clues.</p>
+    {puzzles.map(({ group, items }) => (
+      <>
+        <h3>{group}</h3>
+        <ul>
+          {items.map(([href, name, text]) => <li><a href={sitePath(href)}>{name}</a>: {text}</li>)}
+        </ul>
+      </>
+    ))}
+    <p>Questions about the timer, saved progress, or the puzzle of the day are answered on the <a href={sitePath("/puzzle-help/")}>puzzle help</a> page.</p>
+  </section>
+
+  <section>
+    <h2>The tools</h2>
     <ul>
-      <li><a href={sitePath("/data-viewer/")}>Data Viewer</a> — open large CSV, Excel, Parquet, and JSON files, then sort, search, query, and export.</li>
-      <li><a href={sitePath("/image-tools/")}>Image Tools</a> — resize, compress, convert, and inspect image metadata.</li>
-      <li><a href={sitePath("/image-to-pdf/")}>Image to PDF</a> — arrange images and turn them into a PDF.</li>
-      <li><a href={sitePath("/merge-pdf/")}>Merge PDF</a> — select, reorder, and combine pages from PDFs.</li>
-      <li><a href={sitePath("/pdf-viewer/")}>PDF Viewer</a> — read PDFs, highlight text, and brush over scanned content.</li>
-      <li><a href={sitePath("/coloring-studio/")}>Coloring Studio</a> — color starter pages or your own images with brushes and palettes.</li>
-      <li><a href={sitePath("/countdown-timer/")}>Countdown Timer</a> — keep track of time with a clear fullscreen display.</li>
-      <li><a href={sitePath("/media-viewer/")}>Photo &amp; Video Viewer</a> — browse local media, zoom into photos, and play slideshows.</li>
-      <li><a href={sitePath("/sudoku/")}>Sudoku</a> — play easy, medium, and hard puzzles, or the same daily puzzle as everyone else.</li>
-      <li><a href={sitePath("/binary-puzzle/")}>Binary Puzzle</a> — fill a grid with filled and open circles using three simple rules.</li>
-      <li><a href={sitePath("/star-battle/")}>Star Battle</a> — place one star in every row, column, and region, without stars touching.</li>
-      <li><a href={sitePath("/nonogram/")}>Nonogram</a> — fill cells from number clues to reveal a hidden picture.</li>
-      <li><a href={sitePath("/kakuro/")}>Kakuro</a> — fill runs of digits that add up to their clues.</li>
-      <li><a href={sitePath("/calcudoku/")}>Calcudoku</a> — fill a grid where every cage meets its arithmetic target.</li>
-      <li><a href={sitePath("/bridges/")}>Bridges</a> — connect islands with the right number of bridges.</li>
-      <li><a href={sitePath("/light-up/")}>Light Up</a> — place bulbs so every white cell is lit.</li>
-      <li><a href={sitePath("/zebra/")}>Zebra Puzzle</a> — work out who lives in each house from a set of clues, with a scratchpad for linking facts.</li>
-      <li><a href={sitePath("/mines/")}>Mines</a> — clear a board using the numbers, without guessing.</li>
-      <li><a href={sitePath("/2048/")}>2048</a> — slide and merge numbered tiles to build the 2048 tile.</li>
-      <li><a href={sitePath("/sliding-puzzle/")}>Sliding Puzzle</a> — slide numbered tiles back into order.</li>
-      <li><a href={sitePath("/flip-grid/")}>Flip Grid</a> — flip tiles and their neighbors until every tile is off.</li>
+      {tools.map(([href, name, text]) => <li><a href={sitePath(href)}>{name}</a> {text}</li>)}
     </ul>
   </section>
+
   <section>
-    <h2>Your files stay with you</h2>
-    <p>The current file tools process selected files in your browser. File contents are not sent to our servers for conversion, previews, or metadata reading. The media viewer reads only files or folders you choose.</p>
-    <p>You can use the tools without creating an account. Read the <a href={sitePath("/privacy/")}>Privacy Policy</a> for details about local storage and website requests.</p>
+    <h2>Your files</h2>
+    <p>The tools work on your files inside your browser. Photos, PDFs, and spreadsheets you open are not uploaded anywhere. The Photo &amp; Video Viewer only reads the files or folders you choose.</p>
+    <p>Puzzle progress is saved in your browser too, so it stays on that device. Visit statistics are collected only if you agree to them. The <a href={sitePath("/privacy/")}>privacy policy</a> has the details.</p>
   </section>
+
   <section>
-    <h2>Built for everyday use</h2>
-    <p>The tools are free to use and support light and dark themes. Available formats, playback, and performance depend on your browser and device. Keep a copy of your originals and check exported files before relying on them.</p>
+    <h2>Good to know</h2>
+    <p>Everything here is free. Which file types, videos, and sizes work depends on your browser and device, so keep your originals and check exported files before you rely on them.</p>
   </section>
 </InformationLayout>

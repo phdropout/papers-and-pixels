@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "../scripts/site-path.js";
 import SolvedDialog from "./SolvedDialog.astro";
 import UsefulDetails from "./UsefulDetails.astro";
 import HowToUse from "./HowToUse.astro";
@@ -77,9 +78,7 @@ import "../styles/puzzles.css";
       <details><summary>Where do I start?</summary><p>Look for two matching circles side by side: the cells on either end must be the other symbol. Two matching circles with one gap between them also force the gap. When a row has all of one symbol it needs, the rest of that row is the other symbol.</p></details>
       <details><summary>Will I ever need to guess?</summary><p>No. Every puzzle has exactly one solution, and you can reach it using only the three tips above. Larger grids take more steps, not more guesswork.</p></details>
       <details><summary>Is this the same as Takuzu or Binairo?</summary><p>Yes. This puzzle is also known as Takuzu, Binairo, or binary Sudoku. Some versions use 0 and 1 instead of filled and open circles; the rules are the same.</p></details>
-      <details><summary>Is there a timer?</summary><p>Only if you want one. Turn on Show timer to see how long a puzzle takes. It starts with your first move, pauses while the page is in the background, and your choice applies to every puzzle.</p></details>
-      <details><summary>What is today’s puzzle?</summary><p>A new puzzle for each grid size every day. Everyone gets the same one, and it changes at midnight on your device.</p></details>
-      <details><summary>Will I lose my progress if I close the page?</summary><p>No. Your current puzzle and time are saved in this browser, so you can pick up where you left off. Clearing your browser’s site data removes them.</p></details>
+      <p class="pz-help-link">The puzzle of the day, the timer, and saved progress work the same in every game. See <a href={sitePath("/puzzle-help/")}>puzzle help</a>.</p>
     </UsefulDetails>
   </div>
 </section>
