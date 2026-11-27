@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="bridges"
     title="Bridges"
+    eyebrow="Logic puzzle · Japan"
     intro="Connect the islands with bridges so each has as many bridges as its number, all joined together."
     levels={levels}
     defaultLevel="medium"
@@ -34,6 +35,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Where do I start?</summary><p>Look at islands with few neighbors. An island showing 4 with only two neighbors needs a double bridge to each. An island showing 1 in a corner with one neighbor must connect to it.</p></details>
       <details><summary>Is this the same as Hashi?</summary><p>Yes. Bridges is also known as Hashi or Hashiwokakero. The rules are the same.</p></details>
       <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one way to place the bridges.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Bridges comes from the Japanese puzzle publisher Nikoli, where it is called Hashiwokakero, meaning “build bridges”.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

@@ -13,9 +13,7 @@
 //   onClick(event, ctx), onKey(event, ctx) -> input on the board
 // Optional: isLost(state), lostText, solvedText(state), labelText(state),
 // onContextMenu(event, ctx), onControl(button, ctx) for other buttons in the page.
-import {
-  createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, shelvePuzzle, takeShelved, todayKey,
-} from "./puzzle-common.js";
+import { createHistory, createRng, createTicker, dailyNumber, formatDuration, loadPreferences, loadSaved, randomSeed, savePreferences, saveProgress, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
 import { bindSolvedDialog } from "./puzzle-dialog.js";
 
 export function runPuzzle(root, game) {
@@ -203,14 +201,14 @@ export function runPuzzle(root, game) {
     if (!state) return;
     game.render(ctx);
     const info = game.levels[state.level];
-    el.label.textContent = `${game.labelText ? game.labelText(state) : `${info.label}${state.daily ? ", today’s puzzle" : ""}`}${state.solved ? " · Solved" : ""}`;
+    el.label.textContent = `${game.labelText ? game.labelText(state) : `${info.label}${state.daily ? `, today’s puzzle #${dailyNumber(state.daily)}` : ""}`}${state.solved ? " · Solved" : ""}`;
     el.clock.textContent = formatDuration(state.elapsed);
     el.clockWrap.hidden = !preferences.showTimer;
     el.showTimer.checked = preferences.showTimer;
     el.undo.disabled = !history.size || state.solved;
     if (state.solved) {
       const time = preferences.showTimer ? formatDuration(state.elapsed) : "";
-      const summary = [`${info.label} puzzle`, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · ");
+      const summary = [`${info.label} puzzle`, state.daily && `Today’s puzzle #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · ");
       el.solvedDetail.textContent = game.solvedText ? game.solvedText(state, time) : summary;
     }
   }

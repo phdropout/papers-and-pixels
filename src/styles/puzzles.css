@@ -10,7 +10,8 @@
 .pz-intro h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 6vw, 3.6rem); line-height: 1.1; letter-spacing: -0.04em; }
 .pz-intro > p:not(.eyebrow) { margin: 0; color: var(--site-muted); font-size: 1.05rem; }
 
-.pz-tool { padding: 24px; border: 1px solid var(--site-border); border-radius: 20px; background: var(--site-surface); box-shadow: 0 12px 40px -24px var(--site-shadow); }
+/* No frame around the puzzle area: the board itself is the object on the page. */
+.pz-tool { padding: 0; }
 
 /* Toolbar: level, new puzzle, today's puzzle, and the clock. */
 .pz-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 20px; }
@@ -121,7 +122,6 @@
 @media (max-width: 560px) {
   .pz-page { padding: 44px 0 64px; }
   .pz-container { width: calc(100% - 28px); }
-  .pz-tool { padding: 12px; border-radius: 16px; }
   .pz-toolbar { gap: 10px; }
   .pz-levels { width: 100%; }
   .pz-levels button { flex: 1; padding-inline: 8px; }

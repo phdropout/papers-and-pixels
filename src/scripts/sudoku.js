@@ -1,5 +1,5 @@
 import { CELLS, DIFFICULTIES, PEERS, boxOf, colOf, conflicts, generatePuzzle, isComplete, remainingCounts, rowOf } from "./sudoku-core.js";
-import { createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
+import { createHistory, createRng, createTicker, dailyNumber, formatDuration, loadPreferences, loadSaved, randomSeed, savePreferences, saveProgress, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
 import { bindSolvedDialog } from "./puzzle-dialog.js";
 
 const root = document.querySelector("[data-sudoku]");
@@ -240,7 +240,7 @@ function setUp(root) {
     });
 
     el.label.textContent = game.daily
-      ? `${DIFFICULTIES[game.difficulty].label}, today’s puzzle`
+      ? `${DIFFICULTIES[game.difficulty].label}, today’s puzzle #${dailyNumber(game.daily)}`
       : `${DIFFICULTIES[game.difficulty].label} puzzle`;
     el.clock.textContent = formatDuration(game.elapsed);
     el.clockWrap.hidden = !preferences.showTimer;
@@ -249,7 +249,7 @@ function setUp(root) {
     el.notes.setAttribute("aria-pressed", String(notesMode));
     el.undo.disabled = !history.size || game.solved;
     if (game.solved) {
-      el.solvedDetail.textContent = [`${DIFFICULTIES[game.difficulty].label} Sudoku`, game.daily && "Today’s puzzle", preferences.showTimer && `Time ${formatDuration(game.elapsed)}`].filter(Boolean).join(" · ");
+      el.solvedDetail.textContent = [`${DIFFICULTIES[game.difficulty].label} Sudoku`, game.daily && `Today’s puzzle #${dailyNumber(game.daily)}`, preferences.showTimer && `Time ${formatDuration(game.elapsed)}`].filter(Boolean).join(" · ");
     }
   }
 

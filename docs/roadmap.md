@@ -98,4 +98,9 @@ Small uppercase label, big centred title, one centred sentence, the tool, "How t
 - Every card, panel, and button has the same radius, border, and shadow. Vary them by role: the game board can be bold, side panels can be plain with no border.
 - Give each game page one detail of its own, such as Kakuro's clue triangles echoed in its header or a short note about the puzzle's inventor.
 
-**Suggested first steps:** rewrite the About page in your own words (you write it; I can tidy it), remove the 01 / 02 / 03 step numbers, move the shared puzzle FAQs to one help page, and shorten the browser tab titles.
+**Done on 26 November 2026:** About page rewritten in plain language, step numbers removed, shared puzzle questions moved to Puzzle help, shorter tab titles, specific labels and a history note on every puzzle page, numbered daily puzzles, a What's new page, a custom 404 page, plainer copy, and no frame around the puzzle area.
+
+**Still open:**
+- A short "Who made this" note on the About page, written by the site's owner.
+- Worked examples for the trickier puzzles (Kakuro, Zebra) and a size table for Image Tools.
+- Varying the card styles on the tool pages and the homepage.

@@ -1,6 +1,6 @@
 // Homepage: today's date, today's three games with the player's progress,
 // and the filter chips for the games grid.
-import { createRng, formatDuration, loadPreferences, loadSaved, shelvedPuzzles, shuffle, todayKey } from "./puzzle-common.js";
+import { createRng, dailyNumber, formatDuration, loadPreferences, loadSaved, shelvedPuzzles, shuffle, todayKey } from "./puzzle-common.js";
 
 // The same three games for everyone on a given day; the set changes at local midnight.
 export function pickToday(ids, key = todayKey(), count = 3) {
@@ -17,7 +17,7 @@ export function todayStatus(saved, key = todayKey(), showTimer = false) {
 
 export function initHome(doc) {
   const date = doc.querySelector("[data-today-date]");
-  if (date) date.textContent = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+  if (date) date.textContent = `${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} · Daily puzzles #${dailyNumber()}`;
 
   const cards = [...doc.querySelectorAll("[data-today-card]")];
   const picks = pickToday(cards.map((card) => card.dataset.todayCard));

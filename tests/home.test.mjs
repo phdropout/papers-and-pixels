@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pickToday, todayStatus } from "../src/scripts/home.js";
+import { dailyNumber } from "../src/scripts/puzzle-common.js";
 import { artFor, gameArt } from "../src/scripts/game-art.js";
 
 const ids = ["sudoku", "kakuro", "calcudoku", "nonogram", "star-battle", "binary-puzzle", "bridges", "light-up", "zebra", "mines", "2048", "sliding-puzzle", "flip-grid"];
@@ -33,4 +34,12 @@ test("every game on the homepage has a drawing", () => {
   }
   assert.equal(Object.keys(gameArt).length, ids.length);
   assert.equal(artFor("no-such-game"), "");
+});
+
+test("daily puzzles are numbered from their first day", () => {
+  assert.equal(dailyNumber("2026-11-21"), 1);
+  assert.equal(dailyNumber("2026-11-26"), 6);
+  assert.equal(dailyNumber("2027-11-21"), 366);
+  assert.equal(dailyNumber("2027-03-29"), 129, "clock changes do not shift the count");
+  assert.equal(dailyNumber("2026-01-01"), 1, "days before the first puzzle count as #1");
 });

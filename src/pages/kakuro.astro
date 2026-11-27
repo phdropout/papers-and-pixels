@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="kakuro"
     title="Kakuro"
+    eyebrow="Number puzzle"
     intro="Fill each run of white cells with digits that add up to its clue, without repeating a digit."
     levels={levels}
     defaultLevel="medium"
@@ -36,6 +37,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Where do I start?</summary><p>Look for sums with only one set of digits. Two cells adding to 3 must be 1 and 2; two cells adding to 17 must be 8 and 9. Three cells adding to 6 must be 1, 2, and 3.</p></details>
       <details><summary>Why are some digits already filled in?</summary><p>A few bold digits are given in some puzzles so that there is exactly one solution. Every puzzle is checked to have one answer.</p></details>
       <details><summary>What does Highlight mistakes do?</summary><p>It marks every digit that does not match the solution. Repeated digits in a run, and full runs with the wrong total, are always marked.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Kakuro began in American puzzle magazines under the name Cross Sums and later became popular in Japan. Its Japanese name is a short form of the words for “addition” and “cross”.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

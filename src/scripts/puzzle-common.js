@@ -41,6 +41,17 @@ export function todayKey(date = new Date()) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+// Daily puzzles are numbered from the day they started: 21 November 2026 is #1.
+export const FIRST_DAILY = "2026-11-21";
+export function dailyNumber(key = todayKey()) {
+  const days = (text) => {
+    const [year, month, day] = String(text).split("-").map(Number);
+    return Date.UTC(year, month - 1, day) / 86400000;
+  };
+  const number = Math.round(days(key) - days(FIRST_DAILY)) + 1;
+  return Number.isFinite(number) && number > 0 ? number : 1;
+}
+
 export function formatDuration(totalSeconds) {
   const seconds = Math.max(0, Math.floor(totalSeconds));
   const hours = Math.floor(seconds / 3600);

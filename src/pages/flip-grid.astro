@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="flip-grid"
     title="Flip Grid"
+    eyebrow="Quick game"
     intro="Each tap flips a tile and its neighbors on or off. Switch every tile off."
     levels={levels}
     defaultLevel="medium"
@@ -33,6 +34,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Can every puzzle be solved?</summary><p>Yes. Each puzzle starts from a grid with every tile off and some tiles flipped, so it can always be undone.</p></details>
       <details><summary>What does the hint show?</summary><p>It marks a set of tiles that will clear the grid if you tap each one once, taking your earlier taps into account.</p></details>
       <details><summary>Is there a strategy?</summary><p>Work from the top row down: tap the tile below each lit tile to switch it off. When you reach the bottom, a few lit tiles may remain, and the hint can show which top-row tiles to tap first.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Puzzles where each press flips a light and its neighbours were made popular by handheld electronic games in the 1990s. Every grid here can be cleared, because each one is made by pressing tiles on an empty board.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

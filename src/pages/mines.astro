@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="mines"
     title="Mines"
+    eyebrow="Quick game"
     intro="Reveal every safe cell using the numbers. Every board can be cleared without guessing."
     levels={levels}
     defaultLevel="medium"
@@ -33,6 +34,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Will I ever have to guess?</summary><p>No. Every board is checked so that the numbers always tell you a safe next move, starting from the open area.</p></details>
       <details><summary>What does a number mean?</summary><p>It counts the mines in the eight cells around it, including the diagonals. A cell with no number has no mines next to it.</p></details>
       <details><summary>Where do I start?</summary><p>Look for a 1 touching only one hidden cell: that cell is a mine. Once a number has all its mines flagged, every other hidden cell around it is safe.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Games about clearing hidden mines with number clues go back to home computers in the early 1980s. Here every board can be solved by logic, so you never have to guess.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

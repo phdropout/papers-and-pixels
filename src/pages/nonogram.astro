@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="nonogram"
     title="Nonogram"
+    eyebrow="Logic puzzle · Japan, 1987"
     intro="Use the number clues to fill the right cells and reveal a hidden picture."
     levels={levels}
     defaultLevel="medium"
@@ -32,6 +33,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>How do I read a clue like 3 1?</summary><p>That line has a run of three filled cells, then at least one empty cell, then a single filled cell. A 0 means the whole line is empty.</p></details>
       <details><summary>Where do I start?</summary><p>Start with big clues. In a 10-cell line, a run of 8 must cover the middle six cells wherever it sits. Fill those, then use the columns to learn more.</p></details>
       <details><summary>Will I ever need to guess?</summary><p>No. Every puzzle can be solved one row or column at a time using only its clue and the cells you already know, and each has exactly one picture.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Nonograms were invented in Japan in 1987, separately by Non Ishida, a graphic editor, and Tetsuya Nishio, a puzzle maker. The name joins “Non” from Non Ishida with “diagram”.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

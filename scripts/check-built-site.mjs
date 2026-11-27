@@ -27,9 +27,15 @@ for (const page of pages) {
   const expectedCanonical = canonicalUrl(pageUrl.pathname, publicOrigin, base);
   const linksOnPage = tags(html, "link");
   const canonicalLinks = linksOnPage.filter((tag) => tag.rel === "canonical");
-  assert.equal(canonicalLinks.length, 1, `${page}: expected one canonical URL`);
-  assert.equal(canonicalLinks[0].href, expectedCanonical, `${page}: wrong canonical URL`);
-  canonicals.add(expectedCanonical);
+  // The not-found page has no preferred address and stays out of search results and the sitemap.
+  const errorPage = page === "404.html";
+  if (errorPage) {
+    assert.equal(canonicalLinks.length, 0, `${page}: error page should not have a canonical URL`);
+  } else {
+    assert.equal(canonicalLinks.length, 1, `${page}: expected one canonical URL`);
+    assert.equal(canonicalLinks[0].href, expectedCanonical, `${page}: wrong canonical URL`);
+    canonicals.add(expectedCanonical);
+  }
   assert(linksOnPage.some((tag) => tag.rel === "sitemap" && tag.href === sitemap), `${page}: missing sitemap discovery link`);
   const pageTitles = [...html.matchAll(/<title>([\s\S]*?)<\/title>/g)];
   assert.equal(pageTitles.length, 1, `${page}: expected one title`);
@@ -41,10 +47,11 @@ for (const page of pages) {
   assert.equal(descriptionTags.length, 1, `${page}: expected one description`);
   const description = descriptionTags[0].content?.trim();
   assert(description && !descriptions.has(description), `${page}: missing or duplicate description`); descriptions.add(description);
-  assert(meta.some((tag) => tag.property === "og:url" && tag.content === expectedCanonical), `${page}: sharing URL differs from canonical`);
+  if (!errorPage) assert(meta.some((tag) => tag.property === "og:url" && tag.content === expectedCanonical), `${page}: sharing URL differs from canonical`);
   assert(meta.some((tag) => tag.property === "og:title" && tag.content === title), `${page}: sharing title differs from page title`);
   assert(meta.some((tag) => tag.property === "og:description" && tag.content === description), `${page}: sharing description differs from page description`);
-  assert(!meta.some((tag) => tag.name === "robots" && /noindex/i.test(tag.content)), `${page}: public page is marked noindex`);
+  const noindex = meta.some((tag) => tag.name === "robots" && /noindex/i.test(tag.content));
+  assert.equal(noindex, errorPage, errorPage ? `${page}: error page should be marked noindex` : `${page}: public page is marked noindex`);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${page}: expected one main heading`);
   for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(value, pageUrl);

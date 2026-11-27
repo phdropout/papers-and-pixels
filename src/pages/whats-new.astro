@@ -1,0 +1,62 @@
+---
+import { sitePath } from "../scripts/site-path.js";
+import InformationLayout from "../layouts/InformationLayout.astro";
+
+// Newest first. Add an entry whenever something people will notice changes.
+const entries = [
+  { date: "2026-11-26", items: [
+    ["2048", "/2048/", "joins the quick games, with a 4 × 4, 5 × 5, or 6 × 6 board, undo, and a best score for each size."],
+    ["Daily puzzles are numbered", null, "so you can tell friends which one you solved."],
+    ["Sliding Puzzle", "/sliding-puzzle/", "now shows a picture of the finished board, and tiles turn grey once they reach their place."],
+    ["Zebra Puzzle", "/zebra/", "has dropdowns for answers, clues that cross themselves off, and a scratchpad window you can move and resize."],
+    ["Bridges", "/bridges/", "islands show a ring that fills as you add bridges, so you can see how many each one still needs."],
+    ["Switching level", null, "in any puzzle now shows that level straight away, and brings back the puzzle you left there."],
+    ["Puzzle help", "/puzzle-help/", "collects how the puzzle of the day, the timer, and saved progress work, in one place."],
+  ] },
+  { date: "2026-11-21", items: [
+    ["A new look", null, "with the homepage now opening on three of today’s puzzles."],
+    ["Zebra Puzzle", "/zebra/", "is added: work out who lives where from a list of clues."],
+    ["Eleven puzzle games", "/#play", "arrive, among them Sudoku, Nonogram, Kakuro, Star Battle, Mines, and Bridges, each with a puzzle of the day."],
+  ] },
+  { date: "2026-11-14", items: [
+    ["Data Viewer", "/data-viewer/", "opens CSV, Excel, Parquet, and JSON files, including very large ones, right in the browser."],
+  ] },
+  { date: "2026-11-01", items: [
+    ["PDF Viewer", "/pdf-viewer/", "displays more PDFs correctly."],
+  ] },
+  { date: "2026-10-30", items: [
+    ["Coloring Studio", "/coloring-studio/", "is added, for colouring line drawings or your own pictures."],
+    ["PDF Viewer", "/pdf-viewer/", "is added, with a highlighter for text and scanned pages."],
+  ] },
+  { date: "2026-10-28", items: [
+    ["Merge PDF, Image to PDF, and the Photo & Video Viewer", "/#tools", "are added."],
+  ] },
+  { date: "2026-10-27", items: [
+    ["Countdown Timer", "/countdown-timer/", "is added, with a large display for classrooms and talks."],
+  ] },
+  { date: "2026-09-12", items: [
+    ["Image Tools", "/image-tools/", "brings resizing and compressing together in one place."],
+  ] },
+  { date: "2026-09-11", items: [
+    ["Image Resizer", "/image-resizer/", "is the site’s first tool."],
+  ] },
+];
+
+const formatDate = (key: string) => {
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+};
+---
+
+<InformationLayout title="What’s new" description="Changes to Papers & Pixels, newest first." backHref="/" backLabel="Back to the homepage">
+  {entries.map(({ date, items }) => (
+    <section>
+      <h2><time datetime={date}>{formatDate(date)}</time></h2>
+      <ul>
+        {items.map(([name, href, text]) => (
+          <li>{href ? <a href={sitePath(href)}>{name}</a> : <strong>{name}</strong>} {text}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</InformationLayout>

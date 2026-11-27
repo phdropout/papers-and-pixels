@@ -1,3 +1,4 @@
+import { dailyNumber } from "./puzzle-common.js";
 import { LEVELS, generatePuzzle, isSolved, press } from "./flip-grid-core.js";
 import { arrowMove, buildCells, focusCell, runPuzzle } from "./puzzle-runner.js";
 
@@ -51,8 +52,8 @@ if (root) {
       const left = lit.reduce((sum, value) => sum + value, 0);
       root.querySelector("[data-lit-count]").textContent = `${left} ${left === 1 ? "tile" : "tiles"} still lit`;
     },
-    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
-    solvedText: (state, time) => [`Cleared in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · "),
+    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? `, today’s puzzle #${dailyNumber(state.daily)}` : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
+    solvedText: (state, time) => [`Cleared in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && `Today’s puzzle #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
     snapshot: (state) => ({ lit: [...state.lit], pressed: [...state.pressed], moves: state.moves }),
     restore: (state, snapshot) => Object.assign(state, snapshot),
     reset: (state) => Object.assign(state, { lit: [...state.start], pressed: [], moves: 0 }),

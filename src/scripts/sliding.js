@@ -1,3 +1,4 @@
+import { dailyNumber } from "./puzzle-common.js";
 import { LEVELS, generatePuzzle, isSolved, slide, tileForArrow } from "./sliding-core.js";
 import { runPuzzle } from "./puzzle-runner.js";
 
@@ -73,8 +74,8 @@ if (root) {
       });
       goalCount.textContent = `${home} of ${n * n - 1} tiles in place`;
     },
-    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
-    solvedText: (state, time) => [`Solved in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · "),
+    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? `, today’s puzzle #${dailyNumber(state.daily)}` : ""}, ${state.moves} ${state.moves === 1 ? "move" : "moves"}`,
+    solvedText: (state, time) => [`Solved in ${state.moves} ${state.moves === 1 ? "move" : "moves"}`, LEVELS[state.level].label, state.daily && `Today’s puzzle #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
     snapshot: (state) => ({ tiles: [...state.tiles], moves: state.moves }),
     restore: (state, snapshot) => { state.tiles = snapshot.tiles; state.moves = snapshot.moves; },
     reset: (state) => { state.tiles = [...state.start]; state.moves = 0; },

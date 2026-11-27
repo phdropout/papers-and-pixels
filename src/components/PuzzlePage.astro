@@ -21,15 +21,16 @@ interface Props {
   undoLabel?: string;
   newLabel?: string;
   dailyLabel?: string;
+  eyebrow?: string;
   steps: { title: string; description: string }[];
 }
-const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boardLabel, boardClass, keysId, mistakes = true, undoLabel = "Undo", newLabel = "New puzzle", dailyLabel = "Today’s puzzle", steps } = Astro.props;
+const { id, title, intro, levels, defaultLevel, levelsLabel = "Difficulty", boardLabel, boardClass, keysId, mistakes = true, undoLabel = "Undo", newLabel = "New puzzle", dailyLabel = "Today’s puzzle", eyebrow = "Puzzle", steps } = Astro.props;
 ---
 
 <section class="pz-page">
   <div class="container pz-container">
     <header class="pz-intro">
-      <p class="eyebrow">Puzzles</p>
+      <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p>{intro}</p>
     </header>

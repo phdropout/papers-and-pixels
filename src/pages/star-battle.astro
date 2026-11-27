@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="star-battle"
     title="Star Battle"
+    eyebrow="Logic puzzle"
     intro="Place one star in every row, column, and colored region, with no two stars touching."
     levels={levels}
     defaultLevel="medium"
@@ -33,6 +34,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Where do I start?</summary><p>Look for a small region, or one that sits in a single row or column: its star must go there, so you can mark × across the rest of that row or column. Around any star, mark the eight touching cells with ×.</p></details>
       <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one solution, so careful reasoning always gets you there.</p></details>
       <details><summary>Is this the same as the Queens puzzle?</summary><p>It follows the same rules as the popular queens-style puzzles: one per row, column, and region, never touching. Star Battle is the classic name for this kind of puzzle.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Star Battle is a modern grid puzzle and a regular at international puzzle championships. Its rules fit in one sentence, but large grids take careful reasoning.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

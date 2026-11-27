@@ -1,3 +1,4 @@
+import { dailyNumber } from "./puzzle-common.js";
 import { CATEGORIES, LEVELS, cellIndex, clueState, clueText, generatePuzzle, isComplete, valueOf } from "./zebra-core.js";
 import { runPuzzle } from "./puzzle-runner.js";
 import { createScratchpad } from "./zebra-scratch.js";
@@ -163,7 +164,7 @@ if (root) {
     },
     labelText: (state) => {
       const open = state.clues.filter((clue, index) => !state.used[index] && clueState(clue, state, state.placed) !== "done").length;
-      return `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}, ${open} of ${state.clues.length} clues still open`;
+      return `${LEVELS[state.level].label}${state.daily ? `, today’s puzzle #${dailyNumber(state.daily)}` : ""}, ${open} of ${state.clues.length} clues still open`;
     },
     snapshot: (state) => ({ placed: [...state.placed] }),
     restore: (state, snapshot) => Object.assign(state, snapshot),

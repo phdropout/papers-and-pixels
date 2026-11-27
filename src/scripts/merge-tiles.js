@@ -1,6 +1,6 @@
 import { GOAL, LEVELS, canMove, highest, newGame, play } from "./merge-core.js";
 import { runPuzzle } from "./puzzle-runner.js";
-import { loadSaved, saveProgress } from "./puzzle-common.js";
+import { dailyNumber, loadSaved, saveProgress } from "./puzzle-common.js";
 
 const BEST_KEY = "papers-pixels-merge-best-v1";
 const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down" };
@@ -118,8 +118,8 @@ if (root) {
       bestEl.textContent = String(best[level] || 0);
       board.setAttribute("aria-label", `${LEVELS[level].label} board. Score ${score}. Highest tile ${highest(tiles)}. Use the arrow keys or swipe to move the tiles.`);
     },
-    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s game" : ""}, highest tile ${highest(state.tiles)}`,
-    solvedText: (state, time) => [`You made the ${GOAL} tile`, `Score ${state.score}`, LEVELS[state.level].label, state.daily && "Today’s game", time && `Time ${time}`].filter(Boolean).join(" · "),
+    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? `, today’s game #${dailyNumber(state.daily)}` : ""}, highest tile ${highest(state.tiles)}`,
+    solvedText: (state, time) => [`You made the ${GOAL} tile`, `Score ${state.score}`, LEVELS[state.level].label, state.daily && `Today’s game #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
     // Undo keeps the tiles, score, and how many tiles have appeared, so the next tile is the same.
     snapshot: (state) => ({ tiles: state.tiles.map(({ id, value, cell }) => ({ id, value, cell })), nextId: state.nextId, spawns: state.spawns, score: state.score }),
     restore: (state, snapshot) => Object.assign(state, snapshot),

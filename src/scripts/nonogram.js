@@ -1,3 +1,4 @@
+import { dailyNumber } from "./puzzle-common.js";
 import { LEVELS, generatePuzzle, isSolved, satisfiedLines } from "./nonogram-core.js";
 import { arrowMove, focusCell, runPuzzle } from "./puzzle-runner.js";
 import { markIcon } from "./puzzle-icons.js";
@@ -97,8 +98,8 @@ if (root) {
     restore: (state, values) => { state.cells = values; },
     reset: (state) => state.cells.fill(0),
     isSolved: (state) => isSolved(state.cells, state.solution),
-    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? ", today’s puzzle" : ""}`,
-    solvedText: (state, time) => [`${LEVELS[state.level].label} picture complete`, state.daily && "Today’s puzzle", time && `Time ${time}`].filter(Boolean).join(" · "),
+    labelText: (state) => `${LEVELS[state.level].label}${state.daily ? `, today’s puzzle #${dailyNumber(state.daily)}` : ""}`,
+    solvedText: (state, time) => [`${LEVELS[state.level].label} picture complete`, state.daily && `Today’s puzzle #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
     onClick() {
       // Pointer events below do the painting; keyboard uses onKey.
     },

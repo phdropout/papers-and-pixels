@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="2048"
     title="2048"
+    eyebrow="Quick game · 2014"
     intro="Slide the tiles and merge matching numbers. Keep doubling until you make the 2048 tile."
     levels={levels}
     defaultLevel="classic"
@@ -43,6 +44,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Any tips?</summary><p>Keep your highest tile in one corner and build a row of falling values beside it. Moving mostly in two directions, such as left and down, stops large tiles from drifting into the middle.</p></details>
       <details><summary>Does undo let me change the next tile?</summary><p>No. The tile that appears after each move is fixed, so undo lets you try a different move but always brings the same new tile.</p></details>
       <details><summary>Where is my best score kept?</summary><p>In this browser, with one best score for each board size.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>2048 was made in 2014 by Gabriele Cirulli, an Italian developer, who shared it as open source. He based it on 1024, which in turn followed the sliding-tile game Threes.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

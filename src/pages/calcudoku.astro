@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="calcudoku"
     title="Calcudoku"
+    eyebrow="Number puzzle · Japan, 2004"
     intro="Fill the grid so each row and column has every number once, and every cage hits its target."
     levels={levels}
     defaultLevel="medium"
@@ -37,6 +38,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Where do I start?</summary><p>Single-cell cages are free answers. Then look for cages with few possibilities, such as 2÷ in a 4 × 4 grid (1 and 2, or 2 and 4) or a large product like 20× (4 and 5).</p></details>
       <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one solution.</p></details>
       <details><summary>Is this the same as KenKen?</summary><p>It follows the same kind of rules. Calcudoku is the general name for this style of arithmetic grid puzzle.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Puzzles of this kind were invented in 2004 by Tetsuya Miyamoto, a Japanese maths teacher, to help his students practise arithmetic and logical thinking together.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

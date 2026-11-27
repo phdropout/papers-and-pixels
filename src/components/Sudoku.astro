@@ -12,7 +12,7 @@ const cells = Array.from({ length: 81 }, (_, index) => ({ index, row: Math.floor
 <section class="pz-page">
   <div class="container pz-container">
     <header class="pz-intro">
-      <p class="eyebrow">Puzzles</p>
+      <p class="eyebrow">Number puzzle · USA, 1979</p>
       <h1>Sudoku</h1>
       <p>Fill the grid so every row, column, and box holds the numbers 1 to 9 once.</p>
     </header>
@@ -81,6 +81,7 @@ const cells = Array.from({ length: 81 }, (_, index) => ({ index, row: Math.floor
     <UsefulDetails>
       <details><summary>Can every puzzle be solved without guessing?</summary><p>Every puzzle has exactly one solution. Easy and Medium puzzles can be solved by spotting the one number that fits a cell, or the one cell where a number fits. Hard puzzles need a few more advanced techniques, such as pairs of candidates.</p></details>
       <details><summary>How do notes work?</summary><p>With Notes on, numbers you enter appear as small pencil marks instead of answers. Placing an answer removes that number from the notes in the same row, column, and box.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>The puzzle as we know it was created by Howard Garns and first printed in 1979 in an American puzzle magazine, under the name Number Place. It was given the name Sudoku in Japan in the 1980s and became a worldwide craze in 2005.</p></details>
       <p class="pz-help-link">The puzzle of the day, the timer, and saved progress work the same in every game. See <a href={sitePath("/puzzle-help/")}>puzzle help</a>.</p>
       <details><summary>What does Highlight mistakes do?</summary><p>It marks every number that does not match the solution, so you can correct it. Numbers that repeat in a row, column, or box are always marked, even with this option off.</p></details>
     </UsefulDetails>

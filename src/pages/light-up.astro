@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="light-up"
     title="Light Up"
+    eyebrow="Logic puzzle · Japan"
     intro="Place bulbs so every white cell is lit, without any bulb shining on another."
     levels={levels}
     defaultLevel="medium"
@@ -33,6 +34,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>Where do I start?</summary><p>A 4 has bulbs on all four sides, and a 0 has none, so dot the cells beside it. A 3 against the edge of the grid also tells you exactly where its bulbs go.</p></details>
       <details><summary>Is this the same as Akari?</summary><p>Yes. Light Up is also known as Akari. The rules are the same.</p></details>
       <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle is checked to have exactly one way to place the bulbs.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>Light Up comes from the Japanese puzzle publisher Nikoli, where it is called Akari, meaning “light”.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>

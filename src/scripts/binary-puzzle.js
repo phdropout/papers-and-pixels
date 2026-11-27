@@ -1,5 +1,5 @@
 import { EMPTY, SIZES, generatePuzzle, isComplete, violations } from "./binary-core.js";
-import { createHistory, createRng, createTicker, formatDuration, loadPreferences, loadSaved, randomSeed, saveProgress, savePreferences, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
+import { createHistory, createRng, createTicker, dailyNumber, formatDuration, loadPreferences, loadSaved, randomSeed, savePreferences, saveProgress, shelvePuzzle, takeShelved, todayKey } from "./puzzle-common.js";
 import { bindSolvedDialog } from "./puzzle-dialog.js";
 
 const root = document.querySelector("[data-binary-puzzle]");
@@ -214,14 +214,14 @@ function setUp(root) {
       const place = `Row ${Math.floor(index / n) + 1}, column ${(index % n) + 1}`;
       button.setAttribute("aria-label", `${place}, ${value === EMPTY ? "empty" : NAMES[value]}${given ? ", given" : ""}${wrong ? ", breaks a rule" : ""}`);
     });
-    el.label.textContent = `${SIZES[n].label}, ${SIZES[n].level.toLowerCase()}${game.daily ? ", today’s puzzle" : ""}`;
+    el.label.textContent = `${SIZES[n].label}, ${SIZES[n].level.toLowerCase()}${game.daily ? `, today’s puzzle #${dailyNumber(game.daily)}` : ""}`;
     el.clock.textContent = formatDuration(game.elapsed);
     el.clockWrap.hidden = !preferences.showTimer;
     if (game.solved) el.label.textContent += " · Solved";
     el.showTimer.checked = preferences.showTimer;
     el.undo.disabled = !history.size || game.solved;
     if (game.solved) {
-      el.solvedDetail.textContent = [`${SIZES[n].label} grid`, game.daily && "Today’s puzzle", preferences.showTimer && `Time ${formatDuration(game.elapsed)}`].filter(Boolean).join(" · ");
+      el.solvedDetail.textContent = [`${SIZES[n].label} grid`, game.daily && `Today’s puzzle #${dailyNumber(game.daily)}`, preferences.showTimer && `Time ${formatDuration(game.elapsed)}`].filter(Boolean).join(" · ");
     }
   }
 

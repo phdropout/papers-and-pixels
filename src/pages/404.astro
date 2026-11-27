@@ -1,0 +1,34 @@
+---
+import { sitePath } from "../scripts/site-path.js";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout indexable={false} title="Page not found" description="This page could not be found. Try today’s puzzles or one of the tools instead.">
+  <section class="missing container">
+    <div class="missing-tiles" role="img" aria-label="404, drawn as sliding puzzle tiles with the middle tile missing">
+      <span>4</span>
+      <span class="is-gap"></span>
+      <span>4</span>
+    </div>
+    <h1>This square is empty</h1>
+    <p>The page you were looking for has moved, or it never existed. Nothing slides into this gap, but these might help:</p>
+    <ul>
+      <li><a href={sitePath("/")}>Today’s puzzles</a> on the homepage</li>
+      <li><a href={sitePath("/#play")}>All the games</a></li>
+      <li><a href={sitePath("/#tools")}>The tools</a> for images, PDFs, and data</li>
+      <li><a href={sitePath("/whats-new/")}>What’s new</a> on the site</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .missing { max-width: 620px; padding-block: clamp(56px, 10vw, 110px); }
+  .missing-tiles { display: flex; gap: 10px; margin-bottom: 32px; }
+  .missing-tiles span { display: grid; place-items: center; width: clamp(64px, 18vw, 96px); aspect-ratio: 1; border-radius: 14px; background: var(--site-button); color: var(--site-button-text); font-family: var(--site-font-heading); font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; }
+  .missing-tiles span.is-gap { border: 2px dashed var(--site-border-strong); background: transparent; }
+  h1 { margin: 0 0 14px; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.04em; line-height: 1.1; }
+  p { margin: 0 0 18px; color: var(--site-muted); font-size: 1.05rem; line-height: 1.7; }
+  ul { margin: 0; padding-left: 20px; color: var(--site-muted); line-height: 1.9; }
+  a { color: var(--site-accent); font-weight: 600; }
+  a:hover { color: var(--site-ink); }
+</style>

@@ -1,3 +1,4 @@
+import { dailyNumber } from "./puzzle-common.js";
 import { LEVELS, generatePuzzle, neighbours, reveal } from "./mines-core.js";
 import { arrowMove, focusCell, runPuzzle } from "./puzzle-runner.js";
 import { flagIcon, mineIcon } from "./puzzle-icons.js";
@@ -94,9 +95,9 @@ if (root) {
     labelText: (state) => {
       const flags = state.flagged.reduce((sum, value) => sum + value, 0);
       const total = state.mines.reduce((sum, value) => sum + value, 0);
-      return `${LEVELS[state.level].label}${state.daily ? ", today’s board" : ""}, ${Math.max(0, total - flags)} mines left to flag`;
+      return `${LEVELS[state.level].label}${state.daily ? `, today’s board #${dailyNumber(state.daily)}` : ""}, ${Math.max(0, total - flags)} mines left to flag`;
     },
-    solvedText: (state, time) => [`${LEVELS[state.level].label} board cleared`, state.daily && "Today’s board", time && `Time ${time}`].filter(Boolean).join(" · "),
+    solvedText: (state, time) => [`${LEVELS[state.level].label} board cleared`, state.daily && `Today’s board #${dailyNumber(state.daily)}`, time && `Time ${time}`].filter(Boolean).join(" · "),
     snapshot: (state) => ({ revealed: [...state.revealed], flagged: [...state.flagged], lost: state.lost, exploded: state.exploded }),
     restore: (state, snapshot) => Object.assign(state, snapshot),
     reset: (state) => Object.assign(state, { revealed: [...state.opening], flagged: state.flagged.map(() => 0), lost: false, exploded: -1 }),

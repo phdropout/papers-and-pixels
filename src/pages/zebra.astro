@@ -10,6 +10,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
   <PuzzlePage
     id="zebra"
     title="Zebra Puzzle"
+    eyebrow="Logic puzzle · 1962"
     intro="Use the clues to work out who lives in each house, what they own, and what they like."
     levels={levels}
     defaultLevel="medium"
@@ -72,6 +73,7 @@ const levels = Object.entries(LEVELS).map(([key, level]) => ({ key, label: level
       <details><summary>What is the scratchpad for?</summary><p>For facts you know but cannot place yet. Open it with the Scratchpad button, then drag it wherever suits you and resize it from its corner. On phones it slides up from the bottom. If Ben drinks tea and the tea drinker lives next to the red house, make a node for Ben and Tea, another for Red, and link them with next to. A node holds one value from each category, and each value fits in only one node. The scratchpad never checks your nodes against the answer.</p></details>
       <details><summary>Is this the same as the Einstein puzzle?</summary><p>Yes. Zebra puzzles are also known as Einstein puzzles or Einstein’s riddle. Every puzzle here is new, with its own names and clues.</p></details>
       <details><summary>Does every puzzle have one answer?</summary><p>Yes. Every puzzle has exactly one answer, and you can reach it by reasoning from the clues, without guessing.</p></details>
+      <details><summary>Where does this puzzle come from?</summary><p>A puzzle like this, with five houses and a zebra, was printed in Life International magazine in 1962. It is often said that Albert Einstein wrote it as a boy, but there is no evidence for that.</p></details>
     </Fragment>
   </PuzzlePage>
 </BaseLayout>
